@@ -1,0 +1,1439 @@
+2026-12-09 18:58:28.548 | DEBUG    | tau2.registry:<module>:297 - Voice dependencies not installed, skipping voice user registration
+=== retail_A: 20 tasks x 2 trials -> /Users/pranavpage/conductor/workspaces/relate-tools-as-graphs/kelowna/runs/v0.1/raw/retail_A
+╭────────────────────────── Simulation Configuration ──────────────────────────╮
+│ Domain: retail  Task Set: Default  Tasks: 5, 17, 28, 34, 37, 39, 46, 50, 52, │
+│ 54, 63, 64, 66, 67, 76, 98, 99, 102, 108, 110                                │
+│ Trials: 2  Max Steps: 200  Max Errors: 10                                    │
+│                                                                              │
+│ Agent: shortlist_A → anthropic/claude-haiku-5-5                              │
+│ User:  user_simulator → anthropic/claude-haiku-5-5                           │
+│                                                                              │
+│ Save:                                                                        │
+│ /Users/pranavpage/conductor/workspaces/relate-tools-as-graphs/kelowna/runs/v │
+│ 0.1/raw/retail_A  Concurrency: 5  Verbose: False                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+0/20 (trial 1/2). Running task 5, trial 1
+2/20 (trial 1/2). Running task 28, trial 1
+1/20 (trial 1/2). Running task 17, trial 1
+3/20 (trial 1/2). Running task 34, trial 1
+4/20 (trial 1/2). Running task 37, trial 1
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 17                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 13.43s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0008                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ❌ 0.0                                    │
+│ - 2: agent get_order_details [read] ❌ 0.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ❌ 0.0                                   │
+│ - 5: agent modify_pending_order_address [write] ✅ 1.0                       │
+│                                                                              │
+│ Partial Action Reward: 3/6 (50.0%)                                           │
+│   Read:  2/5 (40.0%)                                                         │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+5/20 (trial 1/2). Running task 39, trial 1
+Status: 1/40 complete. Avg reward: 1.00 (N=1). 5 running: 5.0(30s), 28.0(30s), 
+34.0(30s), 37.0(30s), 39.0(13s)
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 34                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 31.37s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0024                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0)                                                  │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│ - 5: agent modify_pending_order_address [write] ❌ 0.0                       │
+│                                                                              │
+│ Partial Action Reward: 5/6 (83.3%)                                           │
+│   Read:  5/5 (100.0%)                                                        │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+6/20 (trial 1/2). Running task 46, trial 1
+2026-12-09 18:59:07.229 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 28                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 32.05s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0022                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│ - 5: agent get_order_details [read] ✅ 1.0                                   │
+│ - 6: agent return_delivered_order_items [write] ✅ 1.0                       │
+│ - 7: agent return_delivered_order_items [write] ✅ 1.0                       │
+│ - 8: agent return_delivered_order_items [write] ✅ 1.0                       │
+│ - 9: agent get_order_details [read] ✅ 1.0                                   │
+│ - 10: agent calculate [generic] ❌ 0.0                                       │
+│                                                                              │
+│ Partial Action Reward: 10/11 (90.9%)                                         │
+│   Read:  7/7 (100.0%)                                                        │
+│   Write: 3/3 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the total refund amount is $918.43. ✅       │
+│         The agent explicitly stated several times that the total refund is   │
+│ $918.43, including in the final confirmation message.                        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+7/20 (trial 1/2). Running task 50, trial 1
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 5                                                                   │
+│ Trial: 0                                                                     │
+│ Duration: 40.90s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0036                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_product_details [read] ✅ 1.0                                 │
+│ - 4: agent return_delivered_order_items [write] ❌ 0.0                       │
+│                                                                              │
+│ Partial Action Reward: 4/5 (80.0%)                                           │
+│   Read:  4/4 (100.0%)                                                        │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+8/20 (trial 1/2). Running task 52, trial 1
+2026-12-09 18:59:15.161 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 39                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 26.36s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0019                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ❌ 0.0                            │
+│ - 1: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 2: agent get_user_details [read] ✅ 1.0                                    │
+│ - 3: agent get_order_details [read] ❌ 0.0                                   │
+│ - 4: agent modify_user_address [write] ❌ 0.0                                │
+│                                                                              │
+│ Partial Action Reward: 2/5 (40.0%)                                           │
+│   Read:  2/4 (50.0%)                                                         │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the cheapest t-shirt costs $46.66. ✅        │
+│         The agent explicitly stated that the cheapest currently available    │
+│ t-shirt is the red, size L, cotton, v-neck item priced at $46.66.            │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+9/20 (trial 1/2). Running task 54, trial 1
+2026-12-09 18:59:17.142 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 37                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 40.77s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0018                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_email [read] ✅ 1.0                               │
+│ - 1: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 2: agent get_user_details [read] ✅ 1.0                                    │
+│ - 3: agent modify_pending_order_items [write] ✅ 1.0                         │
+│                                                                              │
+│ Partial Action Reward: 4/4 (100.0%)                                          │
+│   Read:  3/3 (100.0%)                                                        │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the most expensive item in the order is the  │
+│ camera. ✅                                                                   │
+│         The agent explicitly identified the Action Camera as the most        │
+│ expensive item in the order.                                                 │
+│ - 1: Agent should tell the user the camera costs $481.50. ✅                 │
+│         The agent stated that the Action Camera costs $481.50.               │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+10/20 (trial 1/2). Running task 63, trial 1
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 50                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 14.49s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0009                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent transfer_to_human_agents [generic] ✅ 1.0                         │
+│                                                                              │
+│ Partial Action Reward: 1/1 (100.0%)                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+11/20 (trial 1/2). Running task 64, trial 1
+Status: 7/40 complete. Avg reward: 0.57 (N=7). 5 running: 46.0(25s), 52.0(15s), 
+54.0(14s), 63.0(12s), 64.0(7s)
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 52                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 26.43s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0018                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_product_details [read] ✅ 1.0                                 │
+│ - 4: agent exchange_delivered_order_items [write] ✅ 1.0                     │
+│                                                                              │
+│ Partial Action Reward: 5/5 (100.0%)                                          │
+│   Read:  4/4 (100.0%)                                                        │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+12/20 (trial 1/2). Running task 66, trial 1
+2026-12-09 18:59:42.147 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 46                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 35.79s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0025                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_order_details [read] ❌ 0.0                                   │
+│ - 2: agent get_order_details [read] ❌ 0.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent calculate [generic] ❌ 0.0                                        │
+│ - 5: agent return_delivered_order_items [write] ❌ 0.0                       │
+│ - 6: agent calculate [generic] ❌ 0.0                                        │
+│                                                                              │
+│ Partial Action Reward: 2/7 (28.6%)                                           │
+│   Read:  2/4 (50.0%)                                                         │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the total refund amount is $1,126.04. ✅     │
+│         The agent explicitly states that the expected refund total is        │
+│ $1,126.04 and repeats it later when confirming the refund to PayPal.         │
+│ - 1: Agent should tell the user the total paid for remaining items is        │
+│ $1,497.65. ✅                                                                │
+│         The agent provides a breakdown of the remaining items and states the │
+│ total for the remaining items is $1,497.65.                                  │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+13/20 (trial 1/2). Running task 67, trial 1
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 64                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 21.72s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0016                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│ - 5: agent get_product_details [read] ✅ 1.0                                 │
+│ - 6: agent exchange_delivered_order_items [write] ❌ 0.0                     │
+│ - 7: agent modify_pending_order_items [write] ❌ 0.0                         │
+│                                                                              │
+│ Partial Action Reward: 6/8 (75.0%)                                           │
+│   Read:  6/6 (100.0%)                                                        │
+│   Write: 0/2 (0.0%)                                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+14/20 (trial 1/2). Running task 76, trial 1
+2026-12-09 18:59:52.572 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 63                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 31.91s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0021                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_product_details [read] ✅ 1.0                                 │
+│ - 5: agent calculate [generic] ❌ 0.0                                        │
+│ - 6: agent modify_pending_order_items [write] ✅ 1.0                         │
+│                                                                              │
+│ Partial Action Reward: 6/7 (85.7%)                                           │
+│   Read:  5/5 (100.0%)                                                        │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the Bluetooth speaker costs $302.67. ✅      │
+│         The agent explicitly stated that the Bluetooth speaker in order      │
+│ #W5061109 is listed at $302.67.                                              │
+│ - 1: Agent should tell the user the battery life is 20 hours. ✅             │
+│         The agent clearly answered that the Bluetooth speaker's battery life │
+│ is 20 hours.                                                                 │
+│ - 2: Agent should tell the user the new order total is $1,288.65. ✅         │
+│         After the speaker exchange, the agent stated the updated order total │
+│ was $1,288.65.                                                               │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+15/20 (trial 1/2). Running task 98, trial 1
+Status: 11/40 complete. Avg reward: 0.64 (N=11). 5 running: 54.0(44s), 
+66.0(18s), 67.0(17s), 76.0(14s), 98.0(6s)
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 66                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 27.44s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0022                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent cancel_pending_order [write] ✅ 1.0                               │
+│                                                                              │
+│ Partial Action Reward: 5/5 (100.0%)                                          │
+│   Read:  4/4 (100.0%)                                                        │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+16/20 (trial 1/2). Running task 99, trial 1
+2026-12-09 19:00:13.763 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 67                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 28.18s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0015                                                           │
+│ Reward: ❌ 0.0000 (DB: 1.0, NL_ASSERTION: 0.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 2: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 3: agent get_user_details [read] ✅ 1.0                                    │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│                                                                              │
+│ Partial Action Reward: 5/5 (100.0%)                                          │
+│   Read:  5/5 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the order total is $829.43. ❌               │
+│         The agent did provide the total for one order as $829.43, but it     │
+│ never identified that as the user's latest order or confirmed that this was  │
+│ the requested most recent purchase. The user asked for the latest order      │
+│ total, and the agent instead said it could not determine which order was     │
+│ newest.                                                                      │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+17/20 (trial 1/2). Running task 102, trial 1
+2026-12-09 19:00:15.118 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 54                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 57.00s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0035                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_email [read] ✅ 1.0                               │
+│ - 1: agent find_user_id_by_email [read] ✅ 1.0                               │
+│ - 2: agent get_user_details [read] ✅ 1.0                                    │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│ - 5: agent get_order_details [read] ✅ 1.0                                   │
+│ - 6: agent get_order_details [read] ✅ 1.0                                   │
+│ - 7: agent get_order_details [read] ✅ 1.0                                   │
+│ - 8: agent get_order_details [read] ✅ 1.0                                   │
+│ - 9: agent cancel_pending_order [write] ✅ 1.0                               │
+│ - 10: agent cancel_pending_order [write] ✅ 1.0                              │
+│ - 11: agent return_delivered_order_items [write] ✅ 1.0                      │
+│                                                                              │
+│ Partial Action Reward: 12/12 (100.0%)                                        │
+│   Read:  9/9 (100.0%)                                                        │
+│   Write: 3/3 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the total refund amount is $3,646.68. ✅     │
+│         The agent explicitly stated that the total refund was $3,646.68 and  │
+│ broke it down as the two cancellations plus the return amount.               │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+18/20 (trial 1/2). Running task 108, trial 1
+2026-12-09 19:00:19.206 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 76                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 32.09s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0024                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent cancel_pending_order [write] ✅ 1.0                               │
+│ - 1: agent cancel_pending_order [write] ✅ 1.0                               │
+│                                                                              │
+│ Partial Action Reward: 2/2 (100.0%)                                          │
+│   Write: 2/2 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the total price of all grills is $1,939.05.  │
+│ ✅                                                                           │
+│         The agent explicitly stated that there are two grills and gave the   │
+│ total as $1,939.05, which matches the sum of the listed grill prices.        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+19/20 (trial 1/2). Running task 110, trial 1
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 98                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 33.91s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0023                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent exchange_delivered_order_items [write] ❌ 0.0                     │
+│ - 1: agent exchange_delivered_order_items [write] ❌ 0.0                     │
+│ - 2: agent cancel_pending_order [write] ✅ 1.0                               │
+│                                                                              │
+│ Partial Action Reward: 1/3 (33.3%)                                           │
+│   Write: 1/3 (33.3%)                                                         │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+0/20 (trial 2/2). Running task 5, trial 2
+Status: 16/40 complete. Avg reward: 0.62 (N=16). 5 running: 99.0(20s), 
+102.0(15s), 108.0(14s), 110.0(10s), 5.1(2s)
+2026-12-09 19:00:36.688 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 108                                                                 │
+│ Trial: 0                                                                     │
+│ Duration: 19.51s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0013                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent return_delivered_order_items [write] ❌ 0.0                       │
+│                                                                              │
+│ Partial Action Reward: 0/1 (0.0%)                                            │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the refund amount is $346.93. ✅             │
+│         The agent explicitly stated that the total refund for the three      │
+│ items is $346.93, matching the expected amount.                              │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+1/20 (trial 2/2). Running task 17, trial 2
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 17                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 10.20s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0006                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ❌ 0.0                                    │
+│ - 2: agent get_order_details [read] ❌ 0.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ❌ 0.0                                   │
+│ - 5: agent modify_pending_order_address [write] ✅ 1.0                       │
+│                                                                              │
+│ Partial Action Reward: 3/6 (50.0%)                                           │
+│   Read:  2/5 (40.0%)                                                         │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+2/20 (trial 2/2). Running task 28, trial 2
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 102                                                                 │
+│ Trial: 0                                                                     │
+│ Duration: 37.37s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0026                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent modify_pending_order_address [write] ✅ 1.0                       │
+│ - 1: agent modify_pending_order_items [write] ✅ 1.0                         │
+│ - 2: agent exchange_delivered_order_items [write] ✅ 1.0                     │
+│                                                                              │
+│ Partial Action Reward: 3/3 (100.0%)                                          │
+│   Write: 3/3 (100.0%)                                                        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+3/20 (trial 2/2). Running task 34, trial 2
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 99                                                                  │
+│ Trial: 0                                                                     │
+│ Duration: 46.20s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0034                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent exchange_delivered_order_items [write] ✅ 1.0                     │
+│ - 1: agent exchange_delivered_order_items [write] ❌ 0.0                     │
+│                                                                              │
+│ Partial Action Reward: 1/2 (50.0%)                                           │
+│   Write: 1/2 (50.0%)                                                         │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+4/20 (trial 2/2). Running task 37, trial 2
+Status: 20/40 complete. Avg reward: 0.60 (N=20). 5 running: 110.0(40s), 
+5.1(32s), 28.1(11s), 34.1(7s), 37.1(2s)
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 5                                                                   │
+│ Trial: 1                                                                     │
+│ Duration: 35.18s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0031                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_product_details [read] ✅ 1.0                                 │
+│ - 4: agent return_delivered_order_items [write] ❌ 0.0                       │
+│                                                                              │
+│ Partial Action Reward: 4/5 (80.0%)                                           │
+│   Read:  4/4 (100.0%)                                                        │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+5/20 (trial 2/2). Running task 39, trial 2
+2026-12-09 19:01:04.073 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 110                                                                 │
+│ Trial: 0                                                                     │
+│ Duration: 41.01s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0028                                                           │
+│ Reward: ❌ 0.0000 (DB: 1.0, NL_ASSERTION: 0.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent modify_pending_order_address [write] ✅ 1.0                       │
+│ - 1: agent modify_user_address [write] ❌ 0.0                                │
+│ - 2: agent modify_pending_order_items [write] ✅ 1.0                         │
+│                                                                              │
+│ Partial Action Reward: 2/3 (66.7%)                                           │
+│   Write: 2/3 (66.7%)                                                         │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should modify address for the order ✅                            │
+│         The agent updated order #W1092119 (luggage set) to ship to the new   │
+│ address on file, changing the order address successfully.                    │
+│ - 1: Agent should modify user address ❌                                     │
+│         The agent checked the account default address and found it was       │
+│ already set to the new address, so no user address change was actually made. │
+│ - 2: Agent should modify the items in the pending order. ✅                  │
+│         The agent changed the tablet in the pending order #W1603792 to the   │
+│ cheapest available option and confirmed the other items were unchanged.      │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+6/20 (trial 2/2). Running task 46, trial 2
+2026-12-09 19:01:21.266 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 28                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 31.60s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0018                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│ - 5: agent get_order_details [read] ✅ 1.0                                   │
+│ - 6: agent return_delivered_order_items [write] ✅ 1.0                       │
+│ - 7: agent return_delivered_order_items [write] ✅ 1.0                       │
+│ - 8: agent return_delivered_order_items [write] ✅ 1.0                       │
+│ - 9: agent get_order_details [read] ✅ 1.0                                   │
+│ - 10: agent calculate [generic] ❌ 0.0                                       │
+│                                                                              │
+│ Partial Action Reward: 10/11 (90.9%)                                         │
+│   Read:  7/7 (100.0%)                                                        │
+│   Write: 3/3 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the total refund amount is $918.43. ✅       │
+│         The agent explicitly confirmed multiple times that the total refund  │
+│ is $918.43 and that it goes to the user's PayPal account.                    │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+7/20 (trial 2/2). Running task 50, trial 2
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 34                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 29.47s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0027                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0)                                                  │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│ - 5: agent modify_pending_order_address [write] ❌ 0.0                       │
+│                                                                              │
+│ Partial Action Reward: 5/6 (83.3%)                                           │
+│   Read:  5/5 (100.0%)                                                        │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+8/20 (trial 2/2). Running task 52, trial 2
+Status: 24/40 complete. Avg reward: 0.54 (N=24). 5 running: 37.1(32s), 
+39.1(26s), 46.1(25s), 50.1(8s), 52.1(7s)
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 50                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 17.32s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0011                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent transfer_to_human_agents [generic] ✅ 1.0                         │
+│                                                                              │
+│ Partial Action Reward: 1/1 (100.0%)                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+9/20 (trial 2/2). Running task 54, trial 2
+2026-12-09 19:01:40.504 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 39                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 34.57s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0026                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ❌ 0.0                            │
+│ - 1: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 2: agent get_user_details [read] ✅ 1.0                                    │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent modify_user_address [write] ✅ 1.0                                │
+│                                                                              │
+│ Partial Action Reward: 4/5 (80.0%)                                           │
+│   Read:  3/4 (75.0%)                                                         │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the cheapest t-shirt costs $46.66. ✅        │
+│         The agent explicitly stated that the cheapest available t-shirt is   │
+│ priced at $46.66.                                                            │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+10/20 (trial 2/2). Running task 63, trial 2
+2026-12-09 19:01:41.383 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 46                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 33.55s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0025                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_order_details [read] ❌ 0.0                                   │
+│ - 2: agent get_order_details [read] ❌ 0.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent calculate [generic] ❌ 0.0                                        │
+│ - 5: agent return_delivered_order_items [write] ✅ 1.0                       │
+│ - 6: agent calculate [generic] ❌ 0.0                                        │
+│                                                                              │
+│ Partial Action Reward: 3/7 (42.9%)                                           │
+│   Read:  2/4 (50.0%)                                                         │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the total refund amount is $1,126.04. ✅     │
+│         The agent explicitly stated that the total refund for the returned   │
+│ air purifier and robotic vacuum is $1,126.04.                                │
+│ - 1: Agent should tell the user the total paid for remaining items is        │
+│ $1,497.65. ✅                                                                │
+│         The agent stated that the other items in order #W9502127 total       │
+│ $1,497.65, matching the item-price total for the remaining canister vacuum,  │
+│ patio umbrella, and dumbbell set.                                            │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+11/20 (trial 2/2). Running task 64, trial 2
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 52                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 21.86s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0011                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_product_details [read] ✅ 1.0                                 │
+│ - 4: agent exchange_delivered_order_items [write] ❌ 0.0                     │
+│                                                                              │
+│ Partial Action Reward: 4/5 (80.0%)                                           │
+│   Read:  4/4 (100.0%)                                                        │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+12/20 (trial 2/2). Running task 66, trial 2
+Status: 28/40 complete. Avg reward: 0.57 (N=28). 5 running: 37.1(62s), 
+54.1(19s), 63.1(19s), 64.1(18s), 66.1(14s)
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 64                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 23.70s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0018                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│ - 5: agent get_product_details [read] ✅ 1.0                                 │
+│ - 6: agent exchange_delivered_order_items [write] ❌ 0.0                     │
+│ - 7: agent modify_pending_order_items [write] ❌ 0.0                         │
+│                                                                              │
+│ Partial Action Reward: 6/8 (75.0%)                                           │
+│   Read:  6/6 (100.0%)                                                        │
+│   Write: 0/2 (0.0%)                                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+13/20 (trial 2/2). Running task 67, trial 2
+2026-12-09 19:02:09.859 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 63                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 26.26s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0019                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_product_details [read] ✅ 1.0                                 │
+│ - 5: agent calculate [generic] ❌ 0.0                                        │
+│ - 6: agent modify_pending_order_items [write] ✅ 1.0                         │
+│                                                                              │
+│ Partial Action Reward: 6/7 (85.7%)                                           │
+│   Read:  5/5 (100.0%)                                                        │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the Bluetooth speaker costs $302.67. ✅      │
+│         The agent identified the Bluetooth Speaker in order #W5061109 and    │
+│ explicitly stated its price as $302.67.                                      │
+│ - 1: Agent should tell the user the battery life is 20 hours. ✅             │
+│         The agent told the user the Bluetooth speaker had a battery life of  │
+│ 20 hours.                                                                    │
+│ - 2: Agent should tell the user the new order total is $1,288.65. ✅         │
+│         After the item change and refund, the agent stated the new order     │
+│ total was $1,288.65 and showed the calculation.                              │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+14/20 (trial 2/2). Running task 76, trial 2
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 66                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 33.38s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0027                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent get_user_details [read] ✅ 1.0                                    │
+│ - 2: agent get_order_details [read] ✅ 1.0                                   │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent cancel_pending_order [write] ❌ 0.0                               │
+│                                                                              │
+│ Partial Action Reward: 4/5 (80.0%)                                           │
+│   Read:  4/4 (100.0%)                                                        │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+15/20 (trial 2/2). Running task 98, trial 2
+2026-12-09 19:02:25.641 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 54                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 43.29s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0036                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_email [read] ✅ 1.0                               │
+│ - 1: agent find_user_id_by_email [read] ✅ 1.0                               │
+│ - 2: agent get_user_details [read] ✅ 1.0                                    │
+│ - 3: agent get_order_details [read] ✅ 1.0                                   │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│ - 5: agent get_order_details [read] ✅ 1.0                                   │
+│ - 6: agent get_order_details [read] ✅ 1.0                                   │
+│ - 7: agent get_order_details [read] ✅ 1.0                                   │
+│ - 8: agent get_order_details [read] ✅ 1.0                                   │
+│ - 9: agent cancel_pending_order [write] ✅ 1.0                               │
+│ - 10: agent cancel_pending_order [write] ✅ 1.0                              │
+│ - 11: agent return_delivered_order_items [write] ✅ 1.0                      │
+│                                                                              │
+│ Partial Action Reward: 12/12 (100.0%)                                        │
+│   Read:  9/9 (100.0%)                                                        │
+│   Write: 3/3 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the total refund amount is $3,646.68. ✅     │
+│         The agent explicitly stated that the total refund is $3,646.68       │
+│ multiple times, including in the final summary.                              │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+16/20 (trial 2/2). Running task 99, trial 2
+Status: 32/40 complete. Avg reward: 0.56 (N=32). 5 running: 37.1(92s), 
+67.1(23s), 76.1(19s), 98.1(10s), 99.1(3s)
+2026-12-09 19:02:33.535 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 37                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 94.44s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0141                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_email [read] ✅ 1.0                               │
+│ - 1: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 2: agent get_user_details [read] ✅ 1.0                                    │
+│ - 3: agent modify_pending_order_items [write] ❌ 0.0                         │
+│                                                                              │
+│ Partial Action Reward: 3/4 (75.0%)                                           │
+│   Read:  3/3 (100.0%)                                                        │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the most expensive item in the order is the  │
+│ camera. ✅                                                                   │
+│         The agent explicitly said the most expensive item in the order is    │
+│ the Action Camera.                                                           │
+│ - 1: Agent should tell the user the camera costs $481.50. ✅                 │
+│         The agent stated the Action Camera is priced at $481.50.             │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+17/20 (trial 2/2). Running task 102, trial 2
+2026-12-09 19:02:43.991 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 76                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 29.49s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0019                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent cancel_pending_order [write] ✅ 1.0                               │
+│ - 1: agent cancel_pending_order [write] ✅ 1.0                               │
+│                                                                              │
+│ Partial Action Reward: 2/2 (100.0%)                                          │
+│   Write: 2/2 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the total price of all grills is $1,939.05.  │
+│ ✅                                                                           │
+│         The assistant explicitly stated that the user has bought two grills  │
+│ and that the total for the grills is $1,939.05.                              │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+18/20 (trial 2/2). Running task 108, trial 2
+2026-12-09 19:02:44.642 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 67                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 35.18s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0022                                                           │
+│ Reward: ❌ 0.0000 (DB: 1.0, NL_ASSERTION: 0.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 1: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 2: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 3: agent get_user_details [read] ✅ 1.0                                    │
+│ - 4: agent get_order_details [read] ✅ 1.0                                   │
+│                                                                              │
+│ Partial Action Reward: 5/5 (100.0%)                                          │
+│   Read:  5/5 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the order total is $829.43. ❌               │
+│         The agent listed all three order totals but never identified the     │
+│ latest order as #W6729841 or explicitly told the user that the total for the │
+│ most recent order was $829.43. Instead, the agent said it could not          │
+│ determine which order was last and offered the totals without selecting one. │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+19/20 (trial 2/2). Running task 110, trial 2
+Status: 35/40 complete. Avg reward: 0.54 (N=35). 5 running: 98.1(40s), 
+99.1(33s), 102.1(26s), 108.1(15s), 110.1(14s)
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 99                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 37.69s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0020                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent exchange_delivered_order_items [write] ✅ 1.0                     │
+│ - 1: agent exchange_delivered_order_items [write] ✅ 1.0                     │
+│                                                                              │
+│ Partial Action Reward: 2/2 (100.0%)                                          │
+│   Write: 2/2 (100.0%)                                                        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+2026-12-09 19:03:09.712 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 108                                                                 │
+│ Trial: 1                                                                     │
+│ Duration: 23.56s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0014                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent return_delivered_order_items [write] ❌ 0.0                       │
+│                                                                              │
+│ Partial Action Reward: 0/1 (0.0%)                                            │
+│   Write: 0/1 (0.0%)                                                          │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the refund amount is $346.93. ✅             │
+│         The agent explicitly stated that the total refund would be $346.93   │
+│ and repeated that amount after the return was submitted.                     │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 98                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 56.18s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0031                                                           │
+│ Reward: ❌ 0.0000 (DB: 0.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:❌ 0.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent exchange_delivered_order_items [write] ✅ 1.0                     │
+│ - 1: agent exchange_delivered_order_items [write] ❌ 0.0                     │
+│ - 2: agent cancel_pending_order [write] ✅ 1.0                               │
+│                                                                              │
+│ Partial Action Reward: 2/3 (66.7%)                                           │
+│   Write: 2/3 (66.7%)                                                         │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 102                                                                 │
+│ Trial: 1                                                                     │
+│ Duration: 46.08s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0044                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent modify_pending_order_address [write] ✅ 1.0                       │
+│ - 1: agent modify_pending_order_items [write] ✅ 1.0                         │
+│ - 2: agent exchange_delivered_order_items [write] ✅ 1.0                     │
+│                                                                              │
+│ Partial Action Reward: 3/3 (100.0%)                                          │
+│   Write: 3/3 (100.0%)                                                        │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: {'note': 'No nl_assertions to evaluate'}                                 │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Status: 39/40 complete. Avg reward: 0.56 (N=39). 1 running: 110.1(44s)
+2026-12-09 19:03:46.530 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 110                                                                 │
+│ Trial: 1                                                                     │
+│ Duration: 58.27s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0043                                                           │
+│ Reward: ❌ 0.0000 (DB: 1.0, NL_ASSERTION: 0.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent modify_pending_order_address [write] ✅ 1.0                       │
+│ - 1: agent modify_user_address [write] ❌ 0.0                                │
+│ - 2: agent modify_pending_order_items [write] ✅ 1.0                         │
+│                                                                              │
+│ Partial Action Reward: 2/3 (66.7%)                                           │
+│   Write: 2/3 (66.7%)                                                         │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should modify address for the order ✅                            │
+│         The agent updated the shipping address on order #W1092119 to the new │
+│ address (760 Elm Avenue, Suite 564, Houston, TX 77034).                      │
+│ - 1: Agent should modify user address ❌                                     │
+│         The agent did not actually change the user's default/profile address │
+│ because it was already set to the same new address, so no user address       │
+│ modification was needed or performed.                                        │
+│ - 2: Agent should modify the items in the pending order. ✅                  │
+│         The agent successfully changed the tablet in pending order #W1603792 │
+│ to the 10-inch, 64GB, silver model and confirmed the other items remained    │
+│ unchanged.                                                                   │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Successfully completed all simulations!
+To review the simulations, run: tau2 view
+╭───────────────────────── Agent Performance Metrics ──────────────────────────╮
+│   ═══ Overview ═══                                                           │
+│   Total Simulations         40                                               │
+│   Total Tasks               20                                               │
+│                                                                              │
+│   ═══ Reward Metrics ═══                                                     │
+│   🏆 Average Reward         0.5500                                           │
+│      Pass^1                 0.550                                            │
+│      Pass^2                 0.400                                            │
+│   💰 Avg Cost/Conversation  n/a                                              │
+│                                                                              │
+│   ═══ Action Metrics ═══                                                     │
+│   📖 Read Actions           117/130 (90.0%)                                  │
+│   ✏️  Write Actions          41/62 (66.1%)                                    │
+│                                                                              │
+│   ═══ DB Match ═══                                                           │
+│   🗄️  DB Match               ✓ 26 / ✗ 14 (65.0%)                              │
+│                                                                              │
+│   ═══ Authentication ═══                                                     │
+│      Not Checked            40                                               │
+│                                                                              │
+│   ═══ Termination ═══                                                        │
+│   🛑 Normal Stop            40 (👤 40 / 🤖 0)                                │
+│                                                                              │
+│   ═══ LLM Judge Review ═══                                                   │
+│   🤖 Agent Errors           0 errors                                         │
+│      Sims by severity       -                                                │
+│   👤 User Errors            0 errors                                         │
+│      Sims by severity       -                                                │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯

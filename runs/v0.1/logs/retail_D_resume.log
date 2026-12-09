@@ -1,0 +1,128 @@
+2026-12-09 19:18:52.745 | DEBUG    | tau2.registry:<module>:297 - Voice dependencies not installed, skipping voice user registration
+=== retail_D: 20 tasks x 2 trials -> /Users/pranavpage/conductor/workspaces/relate-tools-as-graphs/kelowna/runs/v0.1/raw/retail_D
+╭────────────────────────── Simulation Configuration ──────────────────────────╮
+│ Domain: retail  Task Set: Default  Tasks: 5, 17, 28, 34, 37, 39, 46, 50, 52, │
+│ 54, 63, 64, 66, 67, 76, 98, 99, 102, 108, 110                                │
+│ Trials: 2  Max Steps: 200  Max Errors: 10                                    │
+│                                                                              │
+│ Agent: shortlist_D → anthropic/claude-haiku-5-5                              │
+│ User:  user_simulator → anthropic/claude-haiku-5-5                           │
+│                                                                              │
+│ Save:                                                                        │
+│ /Users/pranavpage/conductor/workspaces/relate-tools-as-graphs/kelowna/runs/v │
+│ 0.1/raw/retail_D  Concurrency: 5  Verbose: False                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Resuming run from 39 runs. 1 runs remaining.
+Skipping task 5, trial 1 because it has already been run.
+Skipping task 17, trial 1 because it has already been run.
+Skipping task 28, trial 1 because it has already been run.
+Skipping task 34, trial 1 because it has already been run.
+Skipping task 37, trial 1 because it has already been run.
+Skipping task 39, trial 1 because it has already been run.
+Skipping task 46, trial 1 because it has already been run.
+Skipping task 50, trial 1 because it has already been run.
+Skipping task 52, trial 1 because it has already been run.
+Skipping task 54, trial 1 because it has already been run.
+Skipping task 63, trial 1 because it has already been run.
+Skipping task 64, trial 1 because it has already been run.
+Skipping task 66, trial 1 because it has already been run.
+Skipping task 67, trial 1 because it has already been run.
+Skipping task 76, trial 1 because it has already been run.
+Skipping task 98, trial 1 because it has already been run.
+Skipping task 99, trial 1 because it has already been run.
+Skipping task 102, trial 1 because it has already been run.
+Skipping task 108, trial 1 because it has already been run.
+Skipping task 110, trial 1 because it has already been run.
+Skipping task 5, trial 2 because it has already been run.
+Skipping task 17, trial 2 because it has already been run.
+Skipping task 28, trial 2 because it has already been run.
+Skipping task 34, trial 2 because it has already been run.
+Skipping task 39, trial 2 because it has already been run.
+Skipping task 46, trial 2 because it has already been run.
+Skipping task 50, trial 2 because it has already been run.
+Skipping task 52, trial 2 because it has already been run.
+Skipping task 54, trial 2 because it has already been run.
+Skipping task 63, trial 2 because it has already been run.
+Skipping task 64, trial 2 because it has already been run.
+Skipping task 66, trial 2 because it has already been run.
+Skipping task 67, trial 2 because it has already been run.
+Skipping task 76, trial 2 because it has already been run.
+Skipping task 98, trial 2 because it has already been run.
+Skipping task 99, trial 2 because it has already been run.
+Skipping task 102, trial 2 because it has already been run.
+Skipping task 108, trial 2 because it has already been run.
+Skipping task 110, trial 2 because it has already been run.
+4/20 (trial 2/2). Running task 37, trial 2
+Status: 39/40 complete. Avg reward: 0.54 (N=39). 1 running: 37.1(30s)
+2026-12-09 19:19:35.165 | ERROR    | tau2.utils.llm_utils:get_response_cost:156 - This model isn't mapped yet. model=gpt-5.4-mini, custom_llm_provider=openrouter. Add it here - https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json.
+
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 37                                                                  │
+│ Trial: 1                                                                     │
+│ Duration: 38.36s                                                             │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ User Cost: $0.0014                                                           │
+│ Reward: ✅ 1.0000 (DB: 1.0, NL_ASSERTION: 1.0)                               │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent find_user_id_by_email [read] ✅ 1.0                               │
+│ - 1: agent find_user_id_by_name_zip [read] ✅ 1.0                            │
+│ - 2: agent get_user_details [read] ✅ 1.0                                    │
+│ - 3: agent modify_pending_order_items [write] ✅ 1.0                         │
+│                                                                              │
+│ Partial Action Reward: 4/4 (100.0%)                                          │
+│   Read:  3/3 (100.0%)                                                        │
+│   Write: 1/1 (100.0%)                                                        │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent should tell the user the most expensive item in the order is the  │
+│ camera. ✅                                                                   │
+│         The agent explicitly said the most expensive item in the order is    │
+│ the Action Camera, which matches the expected outcome.                       │
+│ - 1: Agent should tell the user the camera costs $481.50. ✅                 │
+│         The agent explicitly stated that the Action Camera costs $481.50.    │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Successfully completed all simulations!
+To review the simulations, run: tau2 view
+╭───────────────────────── Agent Performance Metrics ──────────────────────────╮
+│   ═══ Overview ═══                                                           │
+│   Total Simulations         40                                               │
+│   Total Tasks               20                                               │
+│                                                                              │
+│   ═══ Reward Metrics ═══                                                     │
+│   🏆 Average Reward         0.5500                                           │
+│      Pass^1                 0.550                                            │
+│      Pass^2                 0.400                                            │
+│   💰 Avg Cost/Conversation  n/a                                              │
+│                                                                              │
+│   ═══ Action Metrics ═══                                                     │
+│   📖 Read Actions           111/130 (85.4%)                                  │
+│   ✏️  Write Actions          36/62 (58.1%)                                    │
+│                                                                              │
+│   ═══ DB Match ═══                                                           │
+│   🗄️  DB Match               ✓ 25 / ✗ 15 (62.5%)                              │
+│                                                                              │
+│   ═══ Authentication ═══                                                     │
+│      Not Checked            40                                               │
+│                                                                              │
+│   ═══ Termination ═══                                                        │
+│   🛑 Normal Stop            40 (👤 40 / 🤖 0)                                │
+│                                                                              │
+│   ═══ LLM Judge Review ═══                                                   │
+│   🤖 Agent Errors           0 errors                                         │
+│      Sims by severity       -                                                │
+│   👤 User Errors            0 errors                                         │
+│      Sims by severity       -                                                │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
