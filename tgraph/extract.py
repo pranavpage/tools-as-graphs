@@ -27,6 +27,15 @@ def _usage(msgs, role):
     return i, o
 
 
+def _cache(msgs, role="assistant"):
+    w = r = 0
+    for m in msgs:
+        if m["role"] == role and m.get("usage"):
+            w += m["usage"].get("cache_creation_input_tokens", 0) or 0
+            r += m["usage"].get("cache_read_input_tokens", 0) or 0
+    return w, r
+
+
 PREFIXED = {"B", "T", "G", "GF"}  # conditions whose model sees "<domain>_<tool>" names
 
 
@@ -63,6 +72,7 @@ def trace_rows(raw_dir: Path, domain: str = None, cond: str = None, run_dir: Pat
             for h in [h for h in hidden if h["hidden_round"] == "mixed"]:
                 calls.append(_hidden_call(h, domain))
         ai, ao = _usage(msgs, "assistant")
+        cw, cr = _cache(msgs)
         ui, uo = _usage(msgs, "user")
         yield {
             "run_id": sim["id"],
@@ -80,7 +90,11 @@ def trace_rows(raw_dir: Path, domain: str = None, cond: str = None, run_dir: Pat
             "agent_output_tokens": ao,
             "user_input_tokens": ui,
             "user_output_tokens": uo,
-            "agent_cost": round(ai * PRICE_IN + ao * PRICE_OUT, 6),
+            "agent_cache_write_tokens": cw,
+            "agent_cache_read_tokens": cr,
+            # cache writes bill at 1.25x input, cache reads at 0.1x
+            "agent_cost": round((ai - cw - cr + 1.25 * cw + 0.1 * cr) * PRICE_IN
+                                + ao * PRICE_OUT, 6),
             "user_cost": round(ui * PRICE_IN + uo * PRICE_OUT, 6),
             "duration_s": sim.get("duration"),
             "tool_calls": calls,

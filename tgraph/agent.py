@@ -88,6 +88,16 @@ def _renamed(tool, name: str):
     return tool.model_copy(update={"name": name})
 
 
+def _with_cache_usage(msg: AssistantMessage) -> AssistantMessage:
+    """tau keeps only prompt/completion tokens; copy Anthropic cache counts from raw."""
+    u = ((msg.raw_data or {}).get("usage") or {})
+    if msg.usage is not None:
+        msg.usage = {**msg.usage,
+                     "cache_creation_input_tokens": u.get("cache_creation_input_tokens") or 0,
+                     "cache_read_input_tokens": u.get("cache_read_input_tokens") or 0}
+    return msg
+
+
 def _sum_usage(a: Optional[dict], b: Optional[dict]) -> Optional[dict]:
     if not a:
         return dict(b) if b else b
@@ -225,9 +235,10 @@ class ShortlistAgent(LLMAgent):
         hidden: list[dict] = []
         extra_cost, extra_usage = 0.0, None
         for _round in range(MAX_HIDDEN_ROUNDS + 1):
-            llm_msg = generate(model=self.llm, tools=self.tools,
-                               messages=state.system_messages + state.messages,
-                               call_name="agent_response", **self.llm_args)
+            llm_msg = _with_cache_usage(generate(
+                model=self.llm, tools=self.tools,
+                messages=state.system_messages + state.messages,
+                call_name="agent_response", **self.llm_args))
             calls = llm_msg.tool_calls or []
             kinds = [self._classify(c) for c in calls]
             own_calls = [c for c, k in zip(calls, kinds) if k[0] == "own"]

@@ -67,7 +67,10 @@ def evaluate(router: Router, runs: list[dict], ks, ms, loo: bool, pws=(0.5, 1.0)
     for k in ks:
         configs = ([("text", None, None), ("popular", None, None)]
                    + [("graph", m, 0.0) for m in ms] + [("graph", m, pw) for m in ms for pw in pws])
-        for method, m, pw in configs:
+        configs += [("hybrid", m, pw, j) for m in ms for pw in pws[:1] for j in (2, 3)]
+        for cfg in configs:
+            method, m, pw = cfg[:3]
+            j = cfg[3] if len(cfg) > 3 else None
             rec, cov, dom = [], [], []
             per_domain = defaultdict(list)
             for run in runs:
@@ -76,6 +79,9 @@ def evaluate(router: Router, runs: list[dict], ks, ms, loo: bool, pws=(0.5, 1.0)
                     sl = router.shortlist_text(run["text"], k=k, emb=run["emb"])
                 elif method == "popular":
                     sl = popular_shortlist(router, run["emb"], k, exclude_task=ex)
+                elif method == "hybrid":
+                    sl = router.shortlist_hybrid(run["text"], k=k, j=j, m=m, emb=run["emb"],
+                                                 exclude_task=ex, prior_weight=pw)
                 else:
                     sl = router.shortlist_graph(run["text"], k=k, m=m, emb=run["emb"],
                                                 exclude_task=ex, prior_weight=pw)
@@ -84,7 +90,7 @@ def evaluate(router: Router, runs: list[dict], ks, ms, loo: bool, pws=(0.5, 1.0)
                 cov.append(run["needed"] <= set(sl))
                 dom.append(Counter(t.split("_")[0] for t in sl).most_common(1)[0][0] == run["domain"])
                 per_domain[run["domain"]].append(run["needed"] <= set(sl))
-            res.append({"k": k, "method": method + (f"(m={m}, prior={pw})" if m else ""),
+            res.append({"k": k, "method": method + (f"(m={m}, prior={pw}" + (f", j={j}" if j else "") + ")" if m else ""),
                         "recall": round(float(mean(rec)), 3), "cover": round(float(mean(cov)), 3),
                         "domain_ok": round(float(mean(dom)), 3),
                         **{f"cover_{d}": round(float(mean(v)), 3) for d, v in sorted(per_domain.items())},

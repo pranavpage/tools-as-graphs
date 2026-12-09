@@ -232,6 +232,29 @@ class Router:
             ranked += [n for n, _ in self.text_scores(text, emb=emb) if n not in ranked]
         return self._with_transfer(ranked, k, domain)
 
+    def shortlist_hybrid(self, text: str, k: Optional[int] = None, j: int = 2,
+                         exclude_task: Optional[str] = None, emb=None,
+                         m: Optional[int] = None,
+                         prior_weight: Optional[float] = None) -> list[str]:
+        """Graph for the workflow (lookups and what usually follows), text similarity
+        for the specific action asked for: graph top (k - j) + the j best text
+        matches inside the graph's predicted domain, then the transfer tool."""
+        k = k or self.k
+        emb = emb or embed([text])[0]
+        score, domain, _ = self.graph_scores(text, m=m, emb=emb, exclude_task=exclude_task,
+                                             prior_weight=prior_weight)
+        transfer = f"{domain}_transfer_to_human_agents"
+        g = [t for t in sorted(score, key=lambda t: -score[t]) if t != transfer]
+        txt = [n for n, _ in self.text_scores(text, emb=emb)
+               if self.tool_domain[n] == domain and n != transfer]
+        out = g[: k - 1 - j]
+        for n in txt + g:
+            if len(out) >= k - 1:
+                break
+            if n not in out:
+                out.append(n)
+        return out + [transfer]
+
     def find_tools(self, need: str, last_tool: Optional[str], exclude: set[str],
                    n: int = 5) -> list[str]:
         """For the find_tools meta-tool: text match on the need, plus graph

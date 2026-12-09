@@ -86,8 +86,11 @@ def main() -> None:
     ap.add_argument("--graph", default=str(RUN_DIR / "graph.rl"))
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--m", type=int, default=5)
+    ap.add_argument("--prior", type=float, default=0.5)
     ap.add_argument("--limit", type=int, default=0, help="first N tasks per domain (smoke)")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--cache", action="store_true",
+                    help="Anthropic prompt caching on the agent's tools + system prompt")
     args = ap.parse_args()
 
     from tau2.data_model.simulation import TextRunConfig
@@ -101,7 +104,7 @@ def main() -> None:
     judge_smoke_test()
     if any(c in ROUTED for c in args.conditions):
         from tgraph.graph import Router
-        set_router(Router(Path(args.graph), k=args.k, m=args.m))
+        set_router(Router(Path(args.graph), k=args.k, m=args.m, prior_weight=args.prior))
 
     for d in args.domains:
         ids = split[args.set][d]
@@ -110,12 +113,15 @@ def main() -> None:
         if not ids:
             continue
         for c in args.conditions:
-            name = f"{args.set}_{d}_{c}{args.tag}"
+            name = f"{args.set}_{d}_{c}{'c' if args.cache else ''}{args.tag}"
             save_to = str(RUN_DIR / "raw" / name)
             print(f"=== {name}: {len(ids)} tasks x {args.trials} trials", flush=True)
             run_domain(TextRunConfig(
                 domain=d, agent=f"shortlist_{c}",
-                llm_agent=MODEL, llm_args_agent={},
+                llm_agent=MODEL,
+                llm_args_agent=({"cache_control_injection_points":
+                                 [{"location": "message", "role": "system"}]}
+                                if args.cache else {}),
                 user="user_simulator", llm_user=MODEL, llm_args_user={},
                 task_ids=ids, num_trials=args.trials, max_concurrency=args.concurrency,
                 save_to=save_to, seed=300, auto_resume=True, max_retries=1,
