@@ -27,29 +27,35 @@ def _usage(msgs, role):
     return i, o
 
 
-def trace_rows(raw_dir: Path):
-    domain, cond = raw_dir.name.removeprefix("pilot_").rsplit("_", 1)
+PREFIXED = {"B", "T", "G", "GF"}  # conditions whose model sees "<domain>_<tool>" names
+
+
+def trace_rows(raw_dir: Path, domain: str = None, cond: str = None, run_dir: Path = RUN_DIR):
+    if domain is None:
+        domain, cond = raw_dir.name.removeprefix("pilot_").rsplit("_", 1)
     # Prefer re-graded results (tgraph.rescore) when they exist; raw stays untouched.
-    rescored = RUN_DIR / "rescored" / raw_dir.name / "results.json"
+    rescored = run_dir / "rescored" / raw_dir.name / "results.json"
     src = rescored if rescored.exists() else raw_dir / "results.json"
     data = json.loads(src.read_text())
     for sim in data["simulations"]:
         msgs = sim["messages"]
         results = {m["id"]: m for m in msgs if m["role"] == "tool"}
-        calls, llm_calls, assistant_turns = [], 0, 0
+        calls, llm_calls, assistant_turns, routing, visible = [], 0, 0, None, None
         for m in msgs:
             if m["role"] != "assistant":
                 continue
             assistant_turns += 1
             sl = (m.get("raw_data") or {}).get("shortlist") or {}
             llm_calls += sl.get("llm_calls", 1)
+            routing = routing or sl.get("routing")
+            visible = sl.get("visible_tools", visible)
             hidden = sl.get("hidden_calls", [])
             for h in [h for h in hidden if h["hidden_round"] != "mixed"]:
                 calls.append(_hidden_call(h, domain))
             for tc in m.get("tool_calls") or []:
                 r = results.get(tc["id"], {})
                 calls.append({"tool": tc["name"], "tool_domain": domain,
-                              "shown_as": (f"{domain}_{tc['name']}" if cond == "B"
+                              "shown_as": (f"{domain}_{tc['name']}" if cond in PREFIXED
                                            else tc["name"]),
                               "args": tc["arguments"], "ok": not r.get("error", False),
                               "executed_by": "tau", "wrong_domain": False,
@@ -78,6 +84,9 @@ def trace_rows(raw_dir: Path):
             "user_cost": round(ui * PRICE_IN + uo * PRICE_OUT, 6),
             "duration_s": sim.get("duration"),
             "tool_calls": calls,
+            "shortlist": (routing or {}).get("shortlist"),
+            "router_text": (routing or {}).get("router_text"),
+            "final_visible_tools": visible,
             "raw_file": str((raw_dir / "results.json").relative_to(ROOT)),
             "scored_file": str(src.relative_to(ROOT)),
         }
@@ -88,7 +97,8 @@ def _hidden_call(h, own_domain):
             "shown_as": h["name"], "args": h["arguments"], "ok": not h["error"],
             "executed_by": "agent_sandbox",
             "wrong_domain": h["kind"] == "foreign",
-            "unknown_tool": h["kind"] == "unknown"}
+            "unknown_tool": h["kind"] == "unknown",
+            "meta_tool": h["kind"] == "meta"}
 
 
 def main():

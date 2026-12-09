@@ -31,6 +31,7 @@ from loguru import logger
 from tau2.agent.llm_agent import LLMAgent, LLMAgentState
 from tau2.data_model.message import (
     AssistantMessage,
+    UserMessage,
     MultiToolMessage,
     ToolCall,
     ToolMessage,
@@ -47,7 +48,32 @@ MERGED_DOMAINS = ["airline", "retail", "telecom"]
 END_TOOLS = {"transfer_to_human_agents"}
 MAX_HIDDEN_ROUNDS = 8  # cap on consecutive foreign-only tool rounds per turn
 
-CONDITIONS = {"A": "own", "B": "merged", "C": "right", "D": "trace_oracle"}
+CONDITIONS = {"A": "own", "B": "merged", "C": "right", "D": "trace_oracle",
+              "T": "text_shortlist", "G": "graph_shortlist", "GF": "graph_shortlist+find_tools"}
+ROUTED = ("T", "G", "GF")
+# T/G/GF pick a fixed shortlist from the merged 43-tool pool on the user's first
+# message, using a tgraph.graph.Router set by the runner (set_router).
+ROUTER = None
+
+
+def set_router(router) -> None:
+    global ROUTER
+    ROUTER = router
+
+
+def find_tools(need: str) -> str:
+    """Search the full tool catalog for tools you do not currently have.
+
+    Use this when none of your current tools can do what you need. The tools it
+    returns are added to your toolset for the rest of the conversation.
+
+    Args:
+        need: A short description of what you need to do, for example "look up the status of a flight".
+
+    Returns:
+        The names and descriptions of the tools that were added.
+    """
+    raise RuntimeError("find_tools is handled inside ShortlistAgent")
 # D: right tools + every own-domain tool used by a successful A/B run of the same
 # task (written by tgraph.extract to runs/v0.1/oracle_tools.json).
 ORACLE_PATH = Path(__file__).resolve().parent.parent / "runs" / "v0.1" / "oracle_tools.json"
@@ -102,7 +128,7 @@ class ShortlistAgent(LLMAgent):
             missing = keep - {t.name for t in exposed}
             if missing:
                 logger.warning(f"task {task.id}: right tools not in env: {missing}")
-        else:  # B
+        else:  # B, T, G, GF: merged prefixed pool
             self.foreign_envs = {}
             for d in MERGED_DOMAINS:
                 if d == domain:
@@ -115,15 +141,57 @@ class ShortlistAgent(LLMAgent):
                     pname = f"{d}_{t.name}"
                     exposed.append(_renamed(t, pname))
                     self.name_map[pname] = (d, t.name)
+        self.pool = list(exposed)
+        self.shortlist: Optional[list[str]] = None
+        self._shortlist_info: Optional[dict] = None
+        self._last_tool: Optional[str] = None
         super().__init__(tools=exposed, domain_policy=domain_policy, llm=llm,
                          llm_args=llm_args)
         self._pending_foreign: dict[str, ToolMessage] = {}
         self._pending_order: list[str] = []
 
+    # ---------------------------------------------------------------- routing
+    def _route(self, text: str) -> None:
+        assert ROUTER is not None, "set_router() before running T/G/GF"
+        if self.condition == "T":
+            names = ROUTER.shortlist_text(text)
+        else:
+            names = ROUTER.shortlist_graph(text)
+        self.shortlist = names
+        by_name = {t.name: t for t in self.pool}
+        self.tools = [by_name[n] for n in names if n in by_name]
+        if self.condition == "GF":
+            from tau2.environment.tool import as_tool
+            self.tools.append(as_tool(find_tools))
+        own = [n for n in names if self.name_map.get(n, (None,))[0] == self.domain]
+        self._shortlist_info = {"router_text": text[:500], "shortlist": names,
+                                "n_own_domain": len(own)}
+
+    def _find_tools(self, call: ToolCall) -> ToolMessage:
+        need = str(call.arguments.get("need", ""))
+        visible = {t.name for t in self.tools}
+        found = ROUTER.find_tools(need, self._last_tool, exclude=visible)
+        by_name = {t.name: t for t in self.pool}
+        added = [by_name[n] for n in found if n in by_name]
+        self.tools = self.tools[:-1] + added + self.tools[-1:]  # keep find_tools last
+        desc = {d["name"]: d["description"] for d in ROUTER.describe([t.name for t in added])}
+        content = json.dumps([{"name": t.name, "description": desc.get(t.name, "")} for t in added])
+        return ToolMessage(id=call.id, role="tool", requestor="assistant", content=content)
+
+    def _resolve_private(self, c: ToolCall, kind: str, d, real) -> ToolMessage:
+        if kind == "foreign":
+            return self._run_foreign(c, d, real)
+        if kind == "meta":
+            return self._find_tools(c)
+        return ToolMessage(id=c.id, role="tool", requestor="assistant", error=True,
+                           content=f"Error: Tool '{c.name}' not found.")
+
     # ------------------------------------------------------------------ helpers
     def _classify(self, call: ToolCall) -> tuple[str, Optional[str], Optional[str]]:
-        """-> (kind, domain, real_name); kind in own|foreign|unknown."""
-        if call.name not in self.name_map:
+        """-> (kind, domain, real_name); kind in own|foreign|meta|unknown."""
+        if self.condition == "GF" and call.name == "find_tools":
+            return "meta", None, None
+        if call.name not in self.name_map or call.name not in {t.name for t in self.tools}:
             return "unknown", None, None
         d, real = self.name_map[call.name]
         return ("own" if d == self.domain else "foreign"), d, real
@@ -151,6 +219,9 @@ class ShortlistAgent(LLMAgent):
     # --------------------------------------------------------------- main hook
     def _generate_next_message(self, message, state: LLMAgentState) -> AssistantMessage:
         self._absorb_incoming(message, state)
+        if (self.condition in ROUTED and self.shortlist is None
+                and isinstance(message, UserMessage)):
+            self._route(message.content or "")
         hidden: list[dict] = []
         extra_cost, extra_usage = 0.0, None
         for _round in range(MAX_HIDDEN_ROUNDS + 1):
@@ -167,9 +238,9 @@ class ShortlistAgent(LLMAgent):
             extra_cost += llm_msg.cost or 0.0
             extra_usage = _sum_usage(extra_usage, llm_msg.usage)
             for c, (kind, d, real) in zip(calls, kinds):
-                tm = (self._run_foreign(c, d, real) if kind == "foreign" else
-                      ToolMessage(id=c.id, role="tool", requestor="assistant", error=True,
-                                  content=f"Error: Tool '{c.name}' not found."))
+                tm = self._resolve_private(c, kind, d, real)
+                if kind != "unknown":
+                    self._last_tool = c.name if kind != "meta" else self._last_tool
                 state.messages.append(tm)
                 hidden.append({"name": c.name, "domain": d, "real_name": real,
                                "kind": kind, "arguments": c.arguments,
@@ -185,11 +256,11 @@ class ShortlistAgent(LLMAgent):
                 if kind == "own":
                     out_calls.append(ToolCall(id=c.id, name=real, arguments=c.arguments,
                                               requestor=c.requestor))
+                    self._last_tool = c.name
                 else:
-                    tm = (self._run_foreign(c, d, real) if kind == "foreign" else
-                          ToolMessage(id=c.id, role="tool", requestor="assistant",
-                                      error=True,
-                                      content=f"Error: Tool '{c.name}' not found."))
+                    tm = self._resolve_private(c, kind, d, real)
+                    if kind == "foreign":
+                        self._last_tool = c.name
                     self._pending_foreign[c.id] = tm
                     hidden.append({"name": c.name, "domain": d, "real_name": real,
                                    "kind": kind, "arguments": c.arguments,
@@ -213,6 +284,11 @@ class ShortlistAgent(LLMAgent):
             "llm_calls": 1 + len({h["hidden_round"] for h in hidden
                                   if isinstance(h["hidden_round"], int)}),
         }
+        if self._shortlist_info is not None:
+            raw["shortlist"]["routing"] = self._shortlist_info
+            self._shortlist_info = None
+        if self.condition in ROUTED:
+            raw["shortlist"]["visible_tools"] = [t.name for t in self.tools]
         out.raw_data = raw
         self._last_llm_msg = llm_msg
         return out
