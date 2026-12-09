@@ -64,7 +64,8 @@ def trace_rows(raw_dir: Path, domain: str = None, cond: str = None, run_dir: Pat
             for tc in m.get("tool_calls") or []:
                 r = results.get(tc["id"], {})
                 calls.append({"tool": tc["name"], "tool_domain": domain,
-                              "shown_as": (f"{domain}_{tc['name']}" if cond in PREFIXED
+                              "shown_as": (f"{domain}_{tc['name']}"
+                                           if cond.split("_")[0].removesuffix("c") in PREFIXED
                                            else tc["name"]),
                               "args": tc["arguments"], "ok": not r.get("error", False),
                               "executed_by": "tau", "wrong_domain": False,
