@@ -29,7 +29,10 @@ def _usage(msgs, role):
 
 def trace_rows(raw_dir: Path):
     domain, cond = raw_dir.name.removeprefix("pilot_").rsplit("_", 1)
-    data = json.loads((raw_dir / "results.json").read_text())
+    # Prefer re-graded results (tgraph.rescore) when they exist; raw stays untouched.
+    rescored = RUN_DIR / "rescored" / raw_dir.name / "results.json"
+    src = rescored if rescored.exists() else raw_dir / "results.json"
+    data = json.loads(src.read_text())
     for sim in data["simulations"]:
         msgs = sim["messages"]
         results = {m["id"]: m for m in msgs if m["role"] == "tool"}
@@ -76,6 +79,7 @@ def trace_rows(raw_dir: Path):
             "duration_s": sim.get("duration"),
             "tool_calls": calls,
             "raw_file": str((raw_dir / "results.json").relative_to(ROOT)),
+            "scored_file": str(src.relative_to(ROOT)),
         }
 
 
@@ -164,7 +168,11 @@ def main():
                 oracle[f"{r['domain']}/{r['task_id']}"] |= {
                     c["tool"] for c in r["tool_calls"] if c["tool_domain"] == r["domain"]
                     and not c["unknown_tool"]}
-        (RUN_DIR / "oracle_tools.json").write_text(
+        # oracle_tools.json is what condition D actually ran with: never overwrite it.
+        oracle_path = RUN_DIR / "oracle_tools.json"
+        if oracle_path.exists():
+            oracle_path = RUN_DIR / "oracle_tools.recomputed.json"
+        oracle_path.write_text(
             json.dumps({k: sorted(v) for k, v in oracle.items()}, indent=1))
     print("total cost $", round(sum(r["agent_cost"] + r["user_cost"] for r in rows), 4),
           "runs", len(rows))
