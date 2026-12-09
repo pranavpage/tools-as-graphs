@@ -143,6 +143,29 @@ def main():
                     cnt.update(zip(seq, seq[1:]))
             big[f"{d}|{label}"] = [[a, b, n] for (a, b), n in cnt.most_common(10)]
     (RUN_DIR / f"{stem}bigrams.json").write_text(json.dumps(big, indent=1))
+    # Right-tool set per selected task (what condition C shows)
+    from tau2.registry import registry
+
+    from tgraph.agent import right_tool_names
+
+    sel = json.loads((RUN_DIR / "task_selection.json").read_text())
+    right = {}
+    for d, ids in sel.items():
+        tasks = {t.id: t for t in registry.get_tasks_loader(d)("base")}
+        for i in ids:
+            right[f"{d}/{i}"] = sorted(right_tool_names(tasks[i]))
+    (RUN_DIR / "right_tools.json").write_text(json.dumps(right, indent=1))
+    # Oracle shortlist for condition D: right tools + own-domain tools used by any
+    # successful A or B run of the task.
+    if not args.prefix:
+        oracle = {k: set(v) for k, v in right.items()}
+        for r in rows:
+            if r["condition"] in ("A", "B") and (r["reward"] or 0) >= 1:
+                oracle[f"{r['domain']}/{r['task_id']}"] |= {
+                    c["tool"] for c in r["tool_calls"] if c["tool_domain"] == r["domain"]
+                    and not c["unknown_tool"]}
+        (RUN_DIR / "oracle_tools.json").write_text(
+            json.dumps({k: sorted(v) for k, v in oracle.items()}, indent=1))
     print("total cost $", round(sum(r["agent_cost"] + r["user_cost"] for r in rows), 4),
           "runs", len(rows))
 

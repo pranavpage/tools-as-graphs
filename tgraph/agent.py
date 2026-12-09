@@ -22,6 +22,8 @@ token usage and cost are added to that message so tau's totals stay correct.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Optional
 
 from loguru import logger
@@ -45,7 +47,10 @@ MERGED_DOMAINS = ["airline", "retail", "telecom"]
 END_TOOLS = {"transfer_to_human_agents"}
 MAX_HIDDEN_ROUNDS = 8  # cap on consecutive foreign-only tool rounds per turn
 
-CONDITIONS = {"A": "own", "B": "merged", "C": "right"}
+CONDITIONS = {"A": "own", "B": "merged", "C": "right", "D": "trace_oracle"}
+# D: right tools + every own-domain tool used by a successful A/B run of the same
+# task (written by tgraph.extract to runs/v0.1/oracle_tools.json).
+ORACLE_PATH = Path(__file__).resolve().parent.parent / "runs" / "v0.1" / "oracle_tools.json"
 
 
 def right_tool_names(task: Task) -> set[str]:
@@ -85,8 +90,11 @@ class ShortlistAgent(LLMAgent):
             for t in tools:
                 exposed.append(t)
                 self.name_map[t.name] = (domain, t.name)
-        elif condition == "C":
+        elif condition in ("C", "D"):
             keep = right_tool_names(task)
+            if condition == "D":
+                oracle = json.loads(ORACLE_PATH.read_text())
+                keep |= set(oracle.get(f"{domain}/{task.id}", []))
             for t in tools:
                 if t.name in keep:
                     exposed.append(t)

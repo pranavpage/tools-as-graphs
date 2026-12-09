@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RUN_DIR = ROOT / "runs" / "v0.1"
 MODEL = "anthropic/claude-haiku-5-5"
+NL_JUDGE = "openrouter/openai/gpt-5.4-mini"  # tau's pinned judge model, via OpenRouter
 TASKS_PER_DOMAIN = 20
 SELECT_SEED = 0
 
@@ -53,6 +54,11 @@ def main() -> None:
     from tgraph.agent import register
 
     register()
+    # tau's NL-assertion judge (part of retail reward) is OpenAI gpt-5.4-mini; the
+    # local OpenAI key is expired, so route the same model through OpenRouter.
+    # Judge prompt, args and scoring stay tau's.
+    import tau2.evaluator.evaluator_nl_assertions as nl
+    nl.DEFAULT_LLM_NL_ASSERTIONS = NL_JUDGE
     sel_path = RUN_DIR / "task_selection.json"
     if sel_path.exists():
         selection = json.loads(sel_path.read_text())
