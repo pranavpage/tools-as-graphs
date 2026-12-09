@@ -40,7 +40,7 @@ def _tasks_with_actions(domain: str) -> list[str]:
 
 
 def make_split() -> dict:
-    path = RUN_DIR / "split.json"
+    path = ROOT / "runs" / "v0.2" / "split.json"  # shared by v0.2 and v0.3
     if path.exists():
         return json.loads(path.read_text())
     v01 = json.loads((ROOT / "runs" / "v0.1" / "task_selection.json").read_text())
@@ -83,7 +83,9 @@ def main() -> None:
     ap.add_argument("--conditions", nargs="+", required=True)
     ap.add_argument("--trials", type=int, default=2)
     ap.add_argument("--concurrency", type=int, default=5)
-    ap.add_argument("--graph", default=str(RUN_DIR / "graph.rl"))
+    ap.add_argument("--run-dir", default=str(RUN_DIR))
+    ap.add_argument("--toolbox", help="runs/v0.3/toolbox.json: add synthetic distractor tools")
+    ap.add_argument("--graph", default=None, help="default: <run-dir>/graph.rl")
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--m", type=int, default=5)
     ap.add_argument("--prior", type=float, default=0.5)
@@ -96,15 +98,19 @@ def main() -> None:
     from tau2.data_model.simulation import TextRunConfig
     from tau2.runner.batch import run_domain
 
-    from tgraph.agent import ROUTED, register, set_router
+    from tgraph.agent import ROUTED, register, set_router, set_toolbox
 
     register()
+    run_dir = Path(args.run_dir).resolve()
+    graph = Path(args.graph) if args.graph else run_dir / "graph.rl"
+    if args.toolbox:
+        set_toolbox(json.loads(Path(args.toolbox).read_text())["tools"])
     split = make_split()
     scoring = setup_judges()
     judge_smoke_test()
     if any(c in ROUTED for c in args.conditions):
         from tgraph.graph import Router
-        set_router(Router(Path(args.graph), k=args.k, m=args.m, prior_weight=args.prior))
+        set_router(Router(graph, k=args.k, m=args.m, prior_weight=args.prior))
 
     for d in args.domains:
         ids = split[args.set][d]
@@ -114,7 +120,7 @@ def main() -> None:
             continue
         for c in args.conditions:
             name = f"{args.set}_{d}_{c}{'c' if args.cache else ''}{args.tag}"
-            save_to = str(RUN_DIR / "raw" / name)
+            save_to = str(run_dir / "raw" / name)
             print(f"=== {name}: {len(ids)} tasks x {args.trials} trials", flush=True)
             run_domain(TextRunConfig(
                 domain=d, agent=f"shortlist_{c}",

@@ -27,6 +27,34 @@ def _usage(msgs, role):
     return i, o
 
 
+def _cost(msgs, role):
+    """Haiku 5.5: $0.10/$0.50 per M up to 100K prompt tokens, $0.50/$2.50 above.
+    Cache writes bill at 1.25x input, cache reads at 0.1x."""
+    total = 0.0
+    for m in msgs:
+        u = m.get("usage") if m["role"] == role else None
+        if not u:
+            continue
+        p, o = u.get("prompt_tokens", 0) or 0, u.get("completion_tokens", 0) or 0
+        w = u.get("cache_creation_input_tokens", 0) or 0
+        r = u.get("cache_read_input_tokens", 0) or 0
+        pin, pout = (PRICE_IN, PRICE_OUT) if p <= 100_000 else (5 * PRICE_IN, 5 * PRICE_OUT)
+        total += (p - w - r + 1.25 * w + 0.1 * r) * pin + o * pout
+    return total
+
+
+def _cost_uncached(msgs, role):
+    total = 0.0
+    for m in msgs:
+        u = m.get("usage") if m["role"] == role else None
+        if not u:
+            continue
+        p, o = u.get("prompt_tokens", 0) or 0, u.get("completion_tokens", 0) or 0
+        pin, pout = (PRICE_IN, PRICE_OUT) if p <= 100_000 else (5 * PRICE_IN, 5 * PRICE_OUT)
+        total += p * pin + o * pout
+    return total
+
+
 def _cache(msgs, role="assistant"):
     w = r = 0
     for m in msgs:
@@ -61,12 +89,14 @@ def trace_rows(raw_dir: Path, domain: str = None, cond: str = None, run_dir: Pat
             hidden = sl.get("hidden_calls", [])
             for h in [h for h in hidden if h["hidden_round"] != "mixed"]:
                 calls.append(_hidden_call(h, domain))
+            call_names = sl.get("call_names", {})
             for tc in m.get("tool_calls") or []:
                 r = results.get(tc["id"], {})
                 calls.append({"tool": tc["name"], "tool_domain": domain,
-                              "shown_as": (f"{domain}_{tc['name']}"
-                                           if cond.split("_")[0].removesuffix("c") in PREFIXED
-                                           else tc["name"]),
+                              "shown_as": call_names.get(tc["id"]) or (
+                                  f"{domain}_{tc['name']}"
+                                  if cond.split("_")[0].removesuffix("c") in PREFIXED
+                                  else tc["name"]),
                               "args": tc["arguments"], "ok": not r.get("error", False),
                               "executed_by": "tau", "wrong_domain": False,
                               "unknown_tool": False})
@@ -94,9 +124,11 @@ def trace_rows(raw_dir: Path, domain: str = None, cond: str = None, run_dir: Pat
             "agent_cache_write_tokens": cw,
             "agent_cache_read_tokens": cr,
             # cache writes bill at 1.25x input, cache reads at 0.1x
-            "agent_cost": round((ai - cw - cr + 1.25 * cw + 0.1 * cr) * PRICE_IN
-                                + ao * PRICE_OUT, 6),
-            "user_cost": round(ui * PRICE_IN + uo * PRICE_OUT, 6),
+            "agent_cost": round(_cost(msgs, "assistant"), 6),
+            "agent_cost_uncached": round(_cost_uncached(msgs, "assistant"), 6),
+            "max_prompt_tokens": max([(m.get("usage") or {}).get("prompt_tokens", 0) or 0
+                                      for m in msgs if m["role"] == "assistant"] or [0]),
+            "user_cost": round(_cost(msgs, "user"), 6),
             "duration_s": sim.get("duration"),
             "tool_calls": calls,
             "shortlist": (routing or {}).get("shortlist"),
@@ -113,7 +145,8 @@ def _hidden_call(h, own_domain):
             "executed_by": "agent_sandbox",
             "wrong_domain": h["kind"] == "foreign",
             "unknown_tool": h["kind"] == "unknown",
-            "meta_tool": h["kind"] == "meta"}
+            "meta_tool": h["kind"] == "meta",
+            "distractor": h["kind"] == "synthetic"}
 
 
 def main():

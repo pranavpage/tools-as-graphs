@@ -1,4 +1,4 @@
-Held-out runs: 640. All v0.2 runs (incl. train_extra): 680, model cost $9.12 (agent + user sim, cache-aware).
+Held-out runs: 640. All v0.2 runs (incl. train_extra): 680, model cost $9.70 (agent + user sim, cache-aware).
 
 ### Held-out: all domains
 
@@ -7,7 +7,7 @@ Held-out runs: 640. All v0.2 runs (incl. train_extra): 680, model cost $9.12 (ag
 | A own domain (14–16 tools) | 80 | 75% | 65%–84% | 116,535 | $0.0130 | 14–16 | 7.7 | 0 | 0 | 0 |
 | B all 43 tools | 80 | 81% | 72%–89% | 191,577 | $0.0205 | 43 | 7.5 | 0 | 0 | 7 |
 | B all 43 tools, prompt-cached | 80 | 78% | 68%–86% | 202,438 | $0.0076 | 43 | 8.1 | 0 | 0 | 4 |
-| T text-similarity top-8 | 80 | 21% | 14%–30% | 101,311 | $0.0111 | 8.0 | 2.9 | 19 | 0 | 3 |
+| T text-similarity top-8 | 80 | 21% | 14%–30% | 101,311 | $0.0184 | 8.0 | 2.9 | 19 | 0 | 3 |
 | G graph top-8 | 80 | 45% | 34%–56% | 80,239 | $0.0094 | 8.0 | 6.9 | 4 | 0 | 2 |
 | G graph top-8, prompt-cached | 80 | 45% | 34%–56% | 88,840 | $0.0060 | 8.0 | 7.6 | 4 | 0 | 5 |
 | G graph top-10 | 80 | 55% | 44%–66% | 94,031 | $0.0108 | 10.0 | 6.9 | 0 | 0 | 4 |
@@ -20,7 +20,7 @@ Held-out runs: 640. All v0.2 runs (incl. train_extra): 680, model cost $9.12 (ag
 | A own domain (14–16 tools) | 40 | 65% | 50%–80% | 122,405 | $0.0140 | 14–16 | 7.8 | 0 | 0 | 0 |
 | B all 43 tools | 40 | 65% | 50%–80% | 199,784 | $0.0217 | 43 | 7.7 | 0 | 0 | 6 |
 | B all 43 tools, prompt-cached | 40 | 68% | 52%–82% | 219,970 | $0.0091 | 43 | 8.7 | 0 | 0 | 2 |
-| T text-similarity top-8 | 40 | 32% | 18%–48% | 156,696 | $0.0170 | 8.0 | 4.5 | 3 | 0 | 2 |
+| T text-similarity top-8 | 40 | 32% | 18%–48% | 156,696 | $0.0315 | 8.0 | 4.5 | 3 | 0 | 2 |
 | G graph top-8 | 40 | 35% | 20%–50% | 83,234 | $0.0101 | 8.0 | 7.4 | 0 | 0 | 2 |
 | G graph top-8, prompt-cached | 40 | 38% | 22%–52% | 97,867 | $0.0071 | 8.0 | 8.7 | 0 | 0 | 5 |
 | G graph top-10 | 40 | 45% | 30%–60% | 97,499 | $0.0115 | 10.0 | 7.3 | 0 | 0 | 4 |
@@ -45,7 +45,7 @@ Held-out runs: 640. All v0.2 runs (incl. train_extra): 680, model cost $9.12 (ag
 |---|---|---|---|---|
 | A own domain (14–16 tools) | -6 (-18 to +5) | -39% (-48 to -30) | -36% (-45 to -28) | 40 |
 | B all 43 tools, prompt-cached | -4 (-14 to +6) | +6% (-3 to +15) | -63% (-71 to -55) | 40 |
-| T text-similarity top-8 | -60 (-74 to -45) | -47% (-73 to -7) | -46% (-71 to -7) | 40 |
+| T text-similarity top-8 | -60 (-74 to -45) | -47% (-73 to -7) | -10% (-71 to +99) | 40 |
 | G graph top-8 | -36 (-50 to -22) | -58% (-66 to -50) | -54% (-62 to -46) | 40 |
 | G graph top-8, prompt-cached | -36 (-50 to -22) | -54% (-62 to -46) | -71% (-79 to -63) | 40 |
 | G graph top-10 | -26 (-39 to -15) | -51% (-59 to -43) | -47% (-55 to -40) | 40 |

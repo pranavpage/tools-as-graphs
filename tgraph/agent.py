@@ -40,6 +40,7 @@ from tau2.data_model.tasks import Task
 from tau2.domains.airline.environment import get_environment as airline_env
 from tau2.domains.retail.environment import get_environment as retail_env
 from tau2.domains.telecom.environment import get_environment as telecom_env
+from tau2.environment.tool import BaseTool
 from tau2.registry import registry
 from tau2.utils.llm_utils import generate
 
@@ -49,8 +50,22 @@ END_TOOLS = {"transfer_to_human_agents"}
 MAX_HIDDEN_ROUNDS = 8  # cap on consecutive foreign-only tool rounds per turn
 
 CONDITIONS = {"A": "own", "B": "merged", "C": "right", "D": "trace_oracle",
-              "T": "text_shortlist", "G": "graph_shortlist", "GF": "graph_shortlist+find_tools"}
-ROUTED = ("T", "G", "GF")
+              "T": "text_shortlist", "G": "graph_shortlist", "GF": "graph_shortlist+find_tools",
+              "GFn": "graph_shortlist+find_tools+nudge"}
+ROUTED = ("T", "G", "GF", "GFn")
+FIND = ("GF", "GFn")
+FIND_NUDGE = (
+    "Your tool list is a shortlist picked for this conversation, not the full catalog. "
+    "If you need a capability that none of your listed tools provides, call find_tools "
+    "to get it before telling the user you cannot help or transferring them.")
+# v0.3: extra synthetic tools (aliases, decoys, unrelated systems) added to the
+# merged pool; see tgraph/toolbox.py. Set by the runner via set_toolbox().
+TOOLBOX: list[dict] = []
+
+
+def set_toolbox(tools: list[dict]) -> None:
+    global TOOLBOX
+    TOOLBOX = [t for t in tools if t["kind"] != "real"]
 # T/G/GF pick a fixed shortlist from the merged 43-tool pool on the user's first
 # message, using a tgraph.graph.Router set by the runner (set_router).
 ROUTER = None
@@ -86,6 +101,24 @@ def right_tool_names(task: Task) -> set[str]:
 
 def _renamed(tool, name: str):
     return tool.model_copy(update={"name": name})
+
+
+class SynthTool(BaseTool):
+    """A tool that only exists as a schema; calls are resolved inside the agent."""
+
+    schema: dict
+
+    @property
+    def openai_schema(self) -> dict:
+        return self.schema
+
+    def _call(self, *args, **kwargs):
+        raise RuntimeError("SynthTool calls are resolved by ShortlistAgent")
+
+
+def _synth(name: str, description: str, parameters: dict) -> SynthTool:
+    return SynthTool(name=name, schema={"type": "function", "function": {
+        "name": name, "description": description, "parameters": parameters}})
 
 
 def _with_cache_usage(msg: AssistantMessage) -> AssistantMessage:
@@ -151,6 +184,16 @@ class ShortlistAgent(LLMAgent):
                     pname = f"{d}_{t.name}"
                     exposed.append(_renamed(t, pname))
                     self.name_map[pname] = (d, t.name)
+            real_params = {t.name: t.openai_schema["function"]["parameters"] for t in exposed}
+            self.synth_errors: dict[str, str] = {}
+            for x in TOOLBOX:
+                if x["kind"] == "alias":  # another name for a real tool: route to it
+                    exposed.append(_synth(x["name"], x["description"], real_params[x["alias_of"]]))
+                    self.name_map[x["name"]] = (x["domain"], x["real_name"])
+                else:  # decoy / unrelated system: fixed backend error
+                    exposed.append(_synth(x["name"], x["description"], x["parameters"]))
+                    self.name_map[x["name"]] = ("synthetic", x["name"])
+                    self.synth_errors[x["name"]] = x.get("error_message") or "No matching record found."
         self.pool = list(exposed)
         self.shortlist: Optional[list[str]] = None
         self._shortlist_info: Optional[dict] = None
@@ -170,7 +213,7 @@ class ShortlistAgent(LLMAgent):
         self.shortlist = names
         by_name = {t.name: t for t in self.pool}
         self.tools = [by_name[n] for n in names if n in by_name]
-        if self.condition == "GF":
+        if self.condition in FIND:
             from tau2.environment.tool import as_tool
             self.tools.append(as_tool(find_tools))
         own = [n for n in names if self.name_map.get(n, (None,))[0] == self.domain]
@@ -193,17 +236,23 @@ class ShortlistAgent(LLMAgent):
             return self._run_foreign(c, d, real)
         if kind == "meta":
             return self._find_tools(c)
+        if kind == "synthetic":
+            msg = self.synth_errors[c.name]
+            return ToolMessage(id=c.id, role="tool", requestor="assistant", error=True,
+                               content=msg if msg.lower().startswith("error") else f"Error: {msg}")
         return ToolMessage(id=c.id, role="tool", requestor="assistant", error=True,
                            content=f"Error: Tool '{c.name}' not found.")
 
     # ------------------------------------------------------------------ helpers
     def _classify(self, call: ToolCall) -> tuple[str, Optional[str], Optional[str]]:
         """-> (kind, domain, real_name); kind in own|foreign|meta|unknown."""
-        if self.condition == "GF" and call.name == "find_tools":
+        if self.condition in FIND and call.name == "find_tools":
             return "meta", None, None
         if call.name not in self.name_map or call.name not in {t.name for t in self.tools}:
             return "unknown", None, None
         d, real = self.name_map[call.name]
+        if d == "synthetic":
+            return "synthetic", "synthetic", call.name
         return ("own" if d == self.domain else "foreign"), d, real
 
     def _run_foreign(self, call: ToolCall, d: str, real: str) -> ToolMessage:
@@ -291,6 +340,7 @@ class ShortlistAgent(LLMAgent):
         raw["shortlist"] = {
             "condition": self.condition,
             "visible_names": [c.name for c in calls],
+            "call_names": {c.id: c.name for c in calls},
             "hidden_calls": hidden,
             "llm_calls": 1 + len({h["hidden_round"] for h in hidden
                                   if isinstance(h["hidden_round"], int)}),
@@ -303,6 +353,13 @@ class ShortlistAgent(LLMAgent):
         out.raw_data = raw
         self._last_llm_msg = llm_msg
         return out
+
+    @property
+    def system_prompt(self) -> str:
+        base = super().system_prompt
+        if self.condition == "GFn":
+            base = base.replace("</instructions>", FIND_NUDGE + "\n</instructions>", 1)
+        return base
 
     def generate_next_message(self, message, state):
         out = self._generate_next_message(message, state)

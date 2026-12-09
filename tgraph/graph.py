@@ -68,7 +68,7 @@ def first_user_message(sim: dict) -> str:
 
 # ---------------------------------------------------------------------- build
 def build(trace_files: Iterable[Path], out: Path, conditions=("A", "B"),
-          exclude_tasks: Optional[set[str]] = None) -> dict:
+          exclude_tasks: Optional[set[str]] = None, toolbox: Optional[list[dict]] = None) -> dict:
     import relate
 
     exclude_tasks = exclude_tasks or set()
@@ -82,6 +82,16 @@ def build(trace_files: Iterable[Path], out: Path, conditions=("A", "B"),
             texts[sim["id"]] = first_user_message(sim)
 
     tools = all_tools()
+    extra_domains = []
+    if toolbox:  # v0.3: synthetic tools become Tool nodes too (no usage edges)
+        for x in toolbox:
+            if x["kind"] == "real":
+                continue
+            tools.append({"name": x["name"], "domain": x["domain"],
+                          "real_name": x["name"].split("_", 1)[1] if x["domain"] in DOMAINS
+                          else x["name"][len(x["domain"]) + 1:],
+                          "description": x["description"]})
+        extra_domains = sorted({x["domain"] for x in toolbox} - set(DOMAINS))
     if out.exists():
         import shutil
         shutil.rmtree(out) if out.is_dir() else out.unlink()
@@ -102,7 +112,7 @@ def build(trace_files: Iterable[Path], out: Path, conditions=("A", "B"),
             used.append({"run_id": r["run_id"], "tool": name, "n": n})
 
     temb = embed([f"{t['real_name'].replace('_', ' ')}: {t['description']}" for t in tools])
-    conn.execute("UNWIND $ds AS d CREATE (:Domain {name: d})", {"ds": DOMAINS})
+    conn.execute("UNWIND $ds AS d CREATE (:Domain {name: d})", {"ds": DOMAINS + extra_domains})
     conn.execute(
         "UNWIND $ts AS t MATCH (d:Domain {name: t.domain}) "
         "CREATE (:Tool {name: t.name, domain: t.domain, real_name: t.real_name, "
@@ -281,6 +291,7 @@ def main():
     b.add_argument("--out", required=True)
     b.add_argument("--conditions", nargs="+", default=["A", "B"])
     b.add_argument("--only-tasks", help="json file with list of domain/task keys to include")
+    b.add_argument("--toolbox", help="runs/v0.3/toolbox.json: add synthetic tools as nodes")
     args = ap.parse_args()
     if args.cmd == "build":
         only = None
@@ -290,8 +301,9 @@ def main():
             allkeys = {f"{json.loads(l)['domain']}/{json.loads(l)['task_id']}"
                        for f in args.traces for l in open(f)}
             excl = allkeys - only
+        tb = json.loads(Path(args.toolbox).read_text())["tools"] if args.toolbox else None
         print(build([Path(t) for t in args.traces], Path(args.out),
-                    tuple(args.conditions), excl))
+                    tuple(args.conditions), excl, tb))
 
 
 if __name__ == "__main__":

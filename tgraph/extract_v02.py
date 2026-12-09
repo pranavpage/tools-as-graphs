@@ -1,6 +1,6 @@
-"""runs/v0.2/raw/<set>_<domain>_<cond>/results.json -> runs/v0.2/traces.jsonl
+"""runs/<v>/raw/<set>_<domain>_<cond>/results.json -> runs/<v>/traces.jsonl
 
-  uv run python -m tgraph.extract_v02
+  uv run python -m tgraph.extract_v02 [runs/v0.3]
 """
 
 from __future__ import annotations
@@ -15,6 +15,11 @@ RUN_DIR = ROOT / "runs" / "v0.2"
 
 
 def main() -> None:
+    import sys
+
+    global RUN_DIR
+    if len(sys.argv) > 1:
+        RUN_DIR = Path(sys.argv[1]).resolve()
     rows = []
     for p in sorted((RUN_DIR / "raw").iterdir()):
         if not (p / "results.json").exists():

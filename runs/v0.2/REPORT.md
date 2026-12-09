@@ -16,7 +16,7 @@ Tables: [`analysis.md`](analysis.md) · offline recall: [`recall.md`](recall.md)
 | Router | Decides once per run, on the user's first message. **Graph** (G): the 5 most similar past successful runs (Relate vector index), the tools they used weighted by similarity, plus a 0.5× domain-frequency prior, plus one `FOLLOWED_BY` hop, then the top k (the domain's transfer tool is always included). **Text** (T): the k tools whose descriptions are closest to the message. **GF**: G plus a `find_tools(need)` meta-tool that adds up to 5 tools (text match on the need plus graph successors of the last tool) for the rest of the run |
 | Settings | m=5, prior=0.5 and k=8 were chosen on train with leave-one-task-out only (§3). A "hybrid" (graph plus the top text matches for the write action) did worse on train, so it was dropped before any held-out live run |
 | Runs | 8 conditions × 40 held-out tasks × 2 = **640 held-out runs**, plus 40 train runs; no infrastructure failures |
-| Cost | **$9.12** of Anthropic model spend (agent + user sim, cache-aware), plus OpenRouter judge calls (under $1) |
+| Cost | **$9.70** of Anthropic model spend (agent + user sim, cache-aware, with Haiku 5.5's higher rate above 100K prompt tokens), plus OpenRouter judge calls (under $1) |
 
 ## 2. Results on held-out tasks
 
@@ -25,7 +25,7 @@ Tables: [`analysis.md`](analysis.md) · offline recall: [`recall.md`](recall.md)
 | A own domain | 75% (65–84) | 117k | $0.0130 | 14–16 |
 | **B all 43 tools** | **81%** (72–89) | 192k | $0.0205 | 43 |
 | **B all 43 tools, prompt-cached** | **78%** (68–86) | 202k | **$0.0076** | 43 |
-| T text-similarity top-8 | 21% (14–30) | 101k | $0.0111 | 8 |
+| T text-similarity top-8 | 21% (14–30) | 101k | $0.0184* | 8 |
 | G graph top-8 | 45% (34–56) | 80k | $0.0094 | 8 |
 | G graph top-8, prompt-cached | 45% (34–56) | 89k | $0.0060 | 8 |
 | G graph top-10 | 55% (44–66) | 94k | $0.0108 | 10 |
@@ -37,11 +37,13 @@ Paired against B (bootstrap over 40 tasks):
 |---|---|---|---|
 | A own domain | −6 (−18 to +5) | −39% | −36% |
 | B, prompt-cached | −4 (−14 to +6) | +6% | **−63%** |
-| T text top-8 | −60 (−74 to −45) | −47% | −46% |
+| T text top-8 | −60 (−74 to −45) | −47% | −10%* |
 | G graph top-8 | −36 (−50 to −22) | −58% | −54% |
 | G graph top-8, cached | −36 (−50 to −22) | −54% | **−71%** |
 | G graph top-10 | −26 (−39 to −15) | −51% | −47% |
 | GF graph top-8 + find_tools | −9 (−19 to +1) | −48% | −44% |
+
+\* One text-shortlist run looped past 100K prompt tokens, which Haiku 5.5 bills at 5× the rate. That single run moves T's mean cost.
 
 By domain (success): airline B 65% · G 35% · G10 45% · GF 60%. Retail B 98% · G 55% · G10 65% · GF 85%.
 
