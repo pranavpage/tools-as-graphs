@@ -68,7 +68,7 @@ claude --plugin-dir plugin/toolgraph              # the plugin in your own Claud
 ```
 
 ## Links
-- Demo video (2 min): https://www.loom.com/share/a195de0afd9f442080e56bfc44d87fc4
+- Demo video (2 min): https://youtu.be/dgH-Chxru90 (also on Loom: https://www.loom.com/share/a195de0afd9f442080e56bfc44d87fc4)
 - Persistent Relate store: [`store/toolgraph.rl`](store/toolgraph.rl), with its picture at [`store/toolgraph.html`](store/toolgraph.html)
 - Slides (15): [`docs/explainer-video.html`](docs/explainer-video.html)
 - Explainer, with five trace reviews: [`docs/explainer.html`](docs/explainer.html)
