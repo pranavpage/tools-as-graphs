@@ -115,12 +115,14 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 1 · title -->
     <section class="slide" data-sec="12">
-      <h1>The second time,<br>skip the search</h1>
-      <p class="lede">Agents with hundreds of tools waste tokens hunting for the right ones every time. We give them a memory
-        of which tools each kind of job needed, kept as a small graph in Relate on your own machine.</p>
+      <h1>Tool uses are mostly linked</h1>
+      <p class="lede">The same kind of job calls the same tools, in the same order. We keep those links as a graph in Relate,
+        so the second time, an agent skips the search.</p>
+      <div class="term ap" style="--d:.4s; margin-top:1.1em; font-size:.66em; align-self:flex-start"><div><span class="c">release check →</span>  <span class="hl ap" style="--d:.7s">pypi_get_package</span> → <span class="hl ap" style="--d:1.0s">npm_get_package</span> → <span class="hl ap" style="--d:1.3s">npm_downloads</span> → <span class="hl ap" style="--d:1.6s">osv_query_vulns</span></div><div><span class="c">trip check    →</span>  <span class="b ap" style="--d:1.9s">weather_forecast</span> → <span class="b ap" style="--d:2.1s">holidays_public</span> → <span class="b ap" style="--d:2.3s">fx_convert</span> → <span class="b ap" style="--d:2.5s">weather_air_quality</span></div></div>
       <p class="byline">Tools as Graphs · a Claude Code plugin and a library for any agent · built on Relate</p>
-      <aside class="notes">Agents now have hundreds of tools, and they spend a lot of tokens just finding the right ones. But most
-        work repeats. So we give agents a memory of which tools each kind of job used, kept as a small graph in Relate.</aside>
+      <aside class="notes">Tool calls are mostly linked. The same kind of job calls the same tools, in the same order: a release check
+        always looks up the package, its downloads and its vulnerabilities. So we keep those links as a small graph in Relate, and
+        the second time, the agent skips the search.</aside>
     </section>
 
     <!-- 2 · problem -->
