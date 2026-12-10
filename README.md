@@ -65,8 +65,24 @@ The first run downloads a small embedding model (~70 MB). Expected output:
 ```bash
 uv run python -m demo.race                       # two agents race the same task live, with and without memory
 claude --plugin-dir plugin/toolgraph             # the plugin in your own Claude Code (learns into ~/.toolgraph/)
+uv run --extra sdk python examples/agent_sdk.py  # a Claude Agent SDK agent with the plugin
 uv run python -m experiments.realapis.bench run  # the real-API benchmark (writes runs/real/)
 ```
+
+**In your own Claude Agent SDK agent**, the integration is one line in the options
+([full example](examples/agent_sdk.py)):
+
+```python
+options = ClaudeAgentOptions(
+    plugins=[{"type": "local", "path": "plugin/toolgraph"}],   # tool memory
+    mcp_servers=my_servers,
+)
+async for msg in query(prompt=request, options=options): ...
+```
+
+**In any other agent loop**, call the graph directly: `g = LiveGraph(path)`, then `s = g.suggest(request)` before
+the job (preload `s["tools"]`), and `g.record_job(...)` after it. See
+[`experiments/realapis/bench.py`](experiments/realapis/bench.py).
 
 Every other experiment is in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
@@ -95,7 +111,7 @@ It learns a kind of job from one example.
 
 ## More
 
-- **Slides:** [`docs/explainer-video.html`](docs/explainer-video.html), 2 minutes. Press N for the script.
+- **Slides:** [`docs/explainer-video.html`](docs/explainer-video.html), 7 slides, 2 minutes. Press N for the script.
 - **Full explainer:** [`docs/explainer.html`](docs/explainer.html).
 - **Submission text:** [`SUBMISSION.md`](SUBMISSION.md).
 - **Code:**
