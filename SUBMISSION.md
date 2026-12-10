@@ -65,8 +65,8 @@ uv run python -m experiments.realapis.bench run   # real-API memory benchmark (n
 ```
 
 ## Links
-- Video slides (15 slides, with a script; press N): [`docs/explainer-video.html`](docs/explainer-video.html)
-- Plain-language explainer, with 5 trace deep dives: [`docs/explainer.html`](docs/explainer.html)
+- Slides (15): [`docs/explainer-video.html`](docs/explainer-video.html)
+- Explainer, with five trace reviews: [`docs/explainer.html`](docs/explainer.html)
 - Reports:
   - [real APIs](runs/real/REPORT.md)
   - [company benchmark](runs/sprawl/REPORT.md)
@@ -79,7 +79,7 @@ uv run python -m experiments.realapis.bench run   # real-API memory benchmark (n
 - **Our own benchmark.** We built the company benchmark ourselves.
 - **Small samples,** and mostly one model (Haiku 5.5).
 - **Small gain in Claude Code.**
-- **Can't fix bad tools.** Memory can't fix broken tools or API limits; the deep dives show both.
+- **Can't fix bad tools.** Memory can't fix broken tools or API limits; the trace reviews show both.
 
 ## What's next
 - Tool health that tells "unsupported input" apart from "tool is down".

@@ -110,7 +110,6 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 1 -->
     <section class="slide">
-      <p class="eyebrow">Relate hackathon · Tools as Graphs</p>
       <h1>A memory for which tools a job needs</h1>
       <p class="lede">Agents with hundreds of tools waste tokens hunting for the right ones every time. We give them a memory
         of which tools each kind of job needed, kept as a small graph in Relate on your own machine, so from the second
@@ -123,7 +122,6 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 2 -->
     <section class="slide">
-      <p class="eyebrow">The problem · first principles</p>
       <h2>An agent re-reads its whole tool menu on every step</h2>
       <div class="stats">
         <div class="stat a"><div class="v">294</div><div class="l">tools in our test company: Gmail, Slack, Payments, Jira, CRM…</div></div>
@@ -131,10 +129,9 @@ nav > button:disabled { color: var(--faint); cursor: default; }
         <div class="stat c"><div class="v">274k</div><div class="l">tokens for a typical 10-step job, mostly the same menu again and again</div></div>
       </div>
       <ul class="points">
-        <li>The model has no memory between steps: each step re-sends the conversation <b>and the menu</b>.</li>
-        <li>Cost ≈ what it reads per step × number of steps. Two levers: <b>read less</b>, or <b>take fewer steps</b>.</li>
+        <li>Each step re-sends the conversation <b>and the whole tool menu</b>.</li>
       </ul>
-      <aside class="notes">Let's start from first principles. An agent works in a loop: read, decide, call a tool, read the
+      <aside class="notes">An agent works in a loop: read, decide, call a tool, read the
         result, repeat. And the model has no memory between steps, so every step re-sends everything, including a
         description of every tool. In our test company that's 294 tools, about 54 thousand tokens, on every single step.
         A ten-step job reads it ten times.</aside>
@@ -142,7 +139,6 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 3 -->
     <section class="slide">
-      <p class="eyebrow">Today’s two options</p>
       <h2>Show every tool, or make the agent search</h2>
       <div class="cols">
         <div class="card">
@@ -170,8 +166,7 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 4 -->
     <section class="slide">
-      <p class="eyebrow">The insight</p>
-      <h2>Most work repeats. The second time, we already know the tools</h2>
+      <h2>Most work repeats</h2>
       <ul class="points">
         <li>A support lead does damaged-item refunds every morning.</li>
         <li>A developer runs the same release check every week.</li>
@@ -179,7 +174,7 @@ nav > button:disabled { color: var(--faint); cursor: default; }
       </ul>
       <p class="callout">A mechanic doing their hundredth oil change doesn’t search the whole garage. They grab the oil-change kit.
         We give the agent a kit for each kind of job, and keep the garage open for anything new.</p>
-      <aside class="notes">Here's the insight. Most work repeats: the same refund every morning, the same release check every
+      <aside class="notes">Most work repeats: the same refund every morning, the same release check every
         week. The first time, the agent has to discover which tools it needs. The second time, we already know. It's like a
         mechanic grabbing the oil-change kit instead of searching the garage. And the garage stays open for anything
         new.</aside>
@@ -187,7 +182,6 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 5 -->
     <section class="slide">
-      <p class="eyebrow">The idea · a graph in Relate</p>
       <h2>Jobs, the tools they used, and the order they used them in</h2>
       <div class="fig">
       <svg viewBox="0 0 900 300" role="img" aria-label="Jobs connected to tools">
@@ -223,7 +217,6 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 6 -->
     <section class="slide">
-      <p class="eyebrow">How it works</p>
       <h2>Before, during and after every job</h2>
       <div class="cols three">
         <div class="card is-new">
@@ -255,7 +248,7 @@ nav > button:disabled { color: var(--faint); cursor: default; }
         </div>
       </div>
       <p class="callout">Nothing is ever taken away: the agent can still search for anything new.</p>
-      <aside class="notes">Here's how it works. Before a job, we find past jobs that mean the same thing. They vote for the
+      <aside class="notes">Before a job, we find past jobs that mean the same thing. They vote for the
         tools they used, and we preload those in working order, plus any values that never change, like which Slack channel.
         During the job, we watch every tool call: if a tool keeps failing, say a login expired, we flag it. After the job, we
         record it, weighted by how it went and by the user's thumbs up or down. One example is enough to learn a job.</aside>
@@ -263,7 +256,6 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 7 -->
     <section class="slide">
-      <p class="eyebrow">In Claude Code · a hooks-only plugin</p>
       <h2>Install it with one flag. It tells you when it remembers</h2>
       <div class="split">
         <div class="term"><span class="c">$ claude --plugin-dir plugin/toolgraph</span>
@@ -293,7 +285,6 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 8 -->
     <section class="slide">
-      <p class="eyebrow">In any agent · four calls</p>
       <h2>The same memory is a few lines in your own agent</h2>
       <div class="term" style="font-size:.66em">g = LiveGraph("~/.my-agent/graph.rl")
 
@@ -305,15 +296,14 @@ for call in run_agent(request, tools):
 
 g.<span class="hl">record_job</span>(job_id, request, calls, signal)       <span class="c"># learn from this job</span>
 g.<span class="hl">feedback</span>(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)</div>
-      <p class="callout">This is exactly how we tested it with 69 real public APIs and Anthropic’s tool search.</p>
+      <p class="callout">Works with Anthropic’s tool search: suggested tools load up front, the rest stay deferred.</p>
       <aside class="notes">You don't need Claude Code. In your own agent it's four calls: suggest before the job, observe each
         tool call, record the job at the end, and optionally pass on the user's feedback. Suggested tools get loaded up front;
-        everything else stays behind search. That's exactly how we ran the real-API tests.</aside>
+        everything else stays behind search. That's how we ran the real-API tests.</aside>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <p class="eyebrow">Result 1 · 69 real public APIs, 363 tools</p>
       <h2>From the second time, repeat jobs need half the tokens</h2>
       <div class="split">
         <div>
@@ -336,7 +326,6 @@ g.<span class="hl">feedback</span>(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)
 
     <!-- 10 -->
     <section class="slide">
-      <p class="eyebrow">Result 2 · our 294-tool company benchmark</p>
       <h2>It finds the right tools where search misses them</h2>
       <div class="fig">
       <svg viewBox="0 0 900 230" role="img" aria-label="Success and tokens vs Anthropic tool search">
@@ -362,8 +351,7 @@ g.<span class="hl">feedback</span>(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)
 
     <!-- 11 -->
     <section class="slide">
-      <p class="eyebrow">Honest result · inside Claude Code</p>
-      <h2>Memory saves what finding tools would have cost, so it depends where you run it</h2>
+      <h2>Inside Claude Code the gain is small</h2>
       <div class="cols">
         <div class="card">
           <h3>Tool names hidden (search) <span class="tag">−53% tokens</span></h3>
@@ -384,16 +372,15 @@ g.<span class="hl">feedback</span>(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)
           </ul>
         </div>
       </div>
-      <p class="callout">The plugin is the easiest way to see it. The real win is agents whose tools sit behind search.</p>
-      <aside class="notes">Now the honest part. Inside Claude Code, the gain is small, about ten percent. Here's why, from
-        first principles: memory only saves what finding tools would have cost. Claude Code already shows the model every tool's
+      <p class="callout">Biggest gains where tool names are hidden behind search.</p>
+      <aside class="notes">Inside Claude Code, the gain is small, about ten percent. Memory only saves what finding tools
+        would have cost. Claude Code already shows the model every tool's
         name, so it finds tools cheaply on its own. Where names are hidden behind search, finding is expensive, and memory
         saves half the tokens.</aside>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <p class="eyebrow">When a tool breaks</p>
       <h2>It notices an expired login, stops retrying, and recovers by itself</h2>
       <div class="fig">
       <svg viewBox="0 0 900 200" role="img" aria-label="Gmail outage timeline">
@@ -420,8 +407,7 @@ g.<span class="hl">feedback</span>(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)
 
     <!-- 13 -->
     <section class="slide">
-      <p class="eyebrow">What reading the traces taught us</p>
-      <h2>Four lessons from the deep dives</h2>
+      <h2>What the traces show</h2>
       <ul class="points">
         <li><b>The saving is pure retrieval overhead.</b> Side by side, both agents made the same calls and wrote the same answer.
           Memory just skipped ~20 tool descriptions: 13.7k → 6.0k tokens.</li>
@@ -432,15 +418,14 @@ g.<span class="hl">feedback</span>(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)
         <li><b>“Same every time” isn’t always “intended”.</b> Values left over from retries got remembered too. Next: only remember
           first-try values.</li>
       </ul>
-      <aside class="notes">We read the traces job by job, and four lessons stood out. One: the saving is pure retrieval overhead,
+      <aside class="notes">Reading the traces job by job, four things stand out. One: the saving is pure retrieval overhead,
         the same calls and the same answer with a smaller pile to read. Two: memory can't fix a bad tool. Three: a thumbs-down is
         usually about the answer, not the tools, so it shouldn't erase memory. Four: not everything that repeats is intended.</aside>
     </section>
 
     <!-- 14 -->
     <section class="slide">
-      <p class="eyebrow">Honest limits · what’s next</p>
-      <h2>What we can claim, and what we can’t yet</h2>
+      <h2>Limits and next steps</h2>
       <div class="cols">
         <div class="card">
           <h3>Limits</h3>
@@ -461,14 +446,13 @@ g.<span class="hl">feedback</span>(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)
           </ul>
         </div>
       </div>
-      <aside class="notes">To be clear about the limits: our users were AI agents playing people, the company benchmark is our
+      <aside class="notes">The limits: our users were AI agents playing people, the company benchmark is our
         own, and the samples are small. Next, we'd teach it the difference between "this input isn't supported" and "this tool
         is down", have it learn tool limits, offer it as an MCP tool, and try it with real users.</aside>
     </section>
 
     <!-- 15 -->
     <section class="slide">
-      <p class="eyebrow">Tools as Graphs</p>
       <h1>The second time, skip the search</h1>
       <div class="stats" style="margin-top:.4em">
         <div class="stat b"><div class="v">−53%</div><div class="l">tokens on repeat jobs, 363 tools</div></div>
