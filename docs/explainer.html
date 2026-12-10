@@ -99,7 +99,7 @@
 <nav class="toc">
   <div class="t">Contents</div>
   <a href="#short">The short version</a>
-  <a href="#fp">1. First principles: what an agent pays for</a>
+  <a href="#fp">1. What an agent pays for</a>
   <a href="#idea">2. The idea: a graph of jobs and tools</a>
   <a class="sub" href="#similar">How “similar” works</a>
   <a class="sub" href="#recipe">The recipe, step by step</a>
@@ -115,9 +115,7 @@
   <a class="sub" href="#curve">The learning curve</a>
   <a class="sub" href="#outage">When a tool breaks</a>
   <a class="sub" href="#sure">How sure are we?</a>
-  <a href="#judge">6. Judgement calls (yours)</a>
-  <a href="#mine">Your judgement, collected</a>
-  <a href="#appx">Appendix: 5 deep dives</a>
+  <a href="#appx">Appendix: five traces</a>
   <a class="sub" href="#dd1">A. Where the savings come from</a>
   <a class="sub" href="#dd2">B. Memory can’t fix a bad tool</a>
   <a class="sub" href="#dd3">C. The regression that wasn’t</a>
@@ -128,12 +126,12 @@
 </nav>
 
 <main>
-<div class="kicker">Tools as Graphs · Relate hackathon · Dec 10, 2026 · about 30 minutes</div>
+<div class="kicker">Tools as Graphs · Relate hackathon · Dec 10, 2026</div>
 <h1>A memory for which tools a job needs</h1>
 <p class="lede">An AI agent with hundreds of tools spends a lot of effort working out which few it needs for the job in
-front of it. People repeat their work, though. This page explains, from the ground up, a small graph that remembers
+front of it. People repeat their work, though. This page explains a small graph that remembers
 which tools each kind of job used, hands the agent those tools next time, and learns as it goes. It also covers
-what we measured, where it does and doesn’t help, and the decisions that are still yours to make.</p>
+what we measured, and where it does and doesn’t help.</p>
 
 <div class="tiles">
   <div class="tile"><div class="v">−53%</div><div class="l">tokens per repeat job, agent with 363 tools and hidden tool names</div></div>
@@ -155,11 +153,11 @@ what we measured, where it does and doesn’t help, and the decisions that are s
   <li><b>Results:</b> it helps a lot when tool names are hidden behind search (−53% tokens, −97% searches on repeat
     jobs), and only a little inside Claude Code, which already shows the agent every tool name.</li>
   <li><b>What it isn’t:</b> it doesn’t make the agent smarter, and it can’t fix a broken tool or an API that simply
-    doesn’t have the data. The <a href="#appx">deep dives</a> show both.</li>
+    doesn’t have the data. The <a href="#appx">appendix</a> shows both.</li>
 </ul>
 
 <!-- ============================================================ 1 -->
-<h2 id="fp">1. First principles: what an agent pays for</h2>
+<h2 id="fp">1. What an agent pays for</h2>
 
 <h3>An agent is a loop, and it rereads everything each time</h3>
 <p>An AI agent works in a loop. It reads the conversation, decides what to do, calls a tool (look up an order,
@@ -173,7 +171,7 @@ hundred or so tokens. (A token is roughly ¾ of a word, and you pay per token.) 
 its menu alone was about <b>54,000 tokens per step</b>. A typical 10-step job re-sent it 10 times, which came to
 about <b>274,000 tokens per job</b>, measured.</p>
 
-<div class="box fp"><div class="bt">First principles</div>
+<div class="box fp"><div class="bt">Why</div>
 <p>Cost ≈ (size of what the model reads per step) × (number of steps). There are exactly two levers: make each step
 smaller (show fewer tools), or take fewer steps (don’t waste steps hunting for tools). Prompt caching makes re-reading
 about ten times cheaper, but it’s still paid on every step.</p></div>
@@ -200,7 +198,7 @@ costs of its own:</p>
 releases every week. The first time, the agent has to discover which tools a job needs. The second time, we already
 know.</p>
 
-<div class="box plain"><div class="bt">In plain words</div>
+<div class="box plain"><div class="bt">Analogy</div>
 <p>A mechanic doing an oil change for the hundredth time doesn’t look through the whole garage. They grab the oil-change
 kit. We give the agent a kit for each kind of job it has done before, and keep the garage open in case something new
 comes up.</p></div>
@@ -255,7 +253,7 @@ needs a refund for a broken item” share almost no words. So we compare <b>mean
 (bge-small) turns any text into a list of 384 numbers, an <i>embedding</i>, built so that texts that mean similar
 things get similar lists. Relate can find the stored jobs whose lists are closest to the new one, and scores each
 match between 0 and 1.</p>
-<div class="box warn"><div class="bt">A lesson we learned the hard way</div>
+<div class="box warn"><div class="bt">Calibration</div>
 <p>Our first similarity cut-off was 0.8, and it matched a “refund a damaged item” job to a “reship a missing item” job.
 It turned out Relate’s score is (1 + cosine) / 2, so 0.8 was far looser than it looked. Measured on our requests, the
 same kind of job scores 0.90 or higher and different kinds at most 0.86. We now use <b>0.88</b>. The gap is narrow,
@@ -286,7 +284,7 @@ were called in, and saves short argument values. It also gets a <b>weight</b> fo
   <tr><td>Some errors, but every failing tool later worked</td><td class="num">0.7</td><td>The agent recovered; the tools were right.</td></tr>
   <tr><td>Some tool never worked (an expired login, say)</td><td class="num">0.3</td><td>Probably not a good template.</td></tr>
   <tr><td>User says 👍</td><td class="num">1.0</td><td>Overrides the automatic weight.</td></tr>
-  <tr><td>User says 👎</td><td class="num">0.4</td><td>Weakens the job without erasing it. A 👎 is usually about the answer, not the tools (<a href="#dd5">deep dive E</a>).</td></tr>
+  <tr><td>User says 👎</td><td class="num">0.4</td><td>Weakens the job without erasing it. A 👎 is usually about the answer, not the tools (<a href="#dd5">appendix E</a>).</td></tr>
 </table>
 
 <h3 id="health">Tool health</h3>
@@ -384,11 +382,10 @@ rm -rf ~/.toolgraph</code></pre>
     “🧠 preloading” line. <code>BROKEN=gmail demo/claude.sh 5</code> simulates an expired Gmail login.</li>
 </ul>
 
-<div class="box warn"><div class="bt">Honest limit</div>
+<div class="box warn"><div class="bt">Limit</div>
 <p>Inside Claude Code the gain is small (about −10% tokens, and noisy). Claude Code already lists every tool’s
 <i>name</i> for the model, so on a familiar job it can load the right tools in one search by itself. The plugin mostly
-saves the second and third searches. <a href="#why-differ">Section 5</a> explains why the same memory saves half the
-tokens elsewhere.</p></div>
+saves the second and third searches. <a href="#why-differ">Section 5</a> covers why the same memory saves half the tokens elsewhere.</p></div>
 
 <!-- ============================================================ 4 -->
 <h2 id="custom">4. With your own agent</h2>
@@ -448,7 +445,7 @@ plus one check with DeepSeek.</p>
       <td>Yes, from the second job of a kind. Small saving (~−10% tokens, −28% searches). Handled a Gmail outage well.</td></tr>
   <tr><td>Real public APIs (363 tools)</td><td>Does memory help an agent whose tool names are hidden?</td>
       <td>Yes: −53% tokens, −35% cost, −97% searches on repeat jobs.</td></tr>
-  <tr><td>Deep dives</td><td>Where does it help, fail or mislead?</td><td>See the <a href="#appx">appendix</a>.</td></tr>
+  <tr><td>Trace reviews</td><td>Where does it help, fail or mislead?</td><td>See the <a href="#appx">appendix</a>.</td></tr>
 </table>
 
 <figure>
@@ -472,7 +469,7 @@ of success; the other two were already at the same success rate with and without
 </figure>
 
 <h3 id="why-differ">Why the same memory saves 53% in one place and 10% in another</h3>
-<div class="box fp"><div class="bt">First principles</div>
+<div class="box fp"><div class="bt">Why</div>
 <p>Memory can only save what the agent would otherwise have spent <i>finding</i> tools. So the payoff depends on how
 expensive finding is in each setting.</p></div>
 <ul>
@@ -495,7 +492,7 @@ tokens per job, by how many times that kind of job had been seen:</p>
 <svg id="curve-svg" viewBox="0 0 760 280" width="100%" role="img" aria-label="Tokens per job by repeat number"></svg>
 <figcaption>The first job of each kind costs the same either way: memory has nothing to offer yet. From the second job,
 memory roughly halves the tokens. The bump at repeat 6 is Bangkok, where the holidays API had no data for Thailand
-(<a href="#dd3">deep dive C</a>). Hover over the points for numbers.</figcaption>
+(<a href="#dd3">appendix C</a>). Hover over the points for numbers.</figcaption>
 </figure>
 <table>
   <tr><th>Job (repeats 2–6)</th><th class="num">Tokens without memory</th><th class="num">With memory</th><th class="num">Searches without → with</th></tr>
@@ -529,107 +526,9 @@ memory roughly halves the tokens. The bump at repeat 6 is Bangkok, where the hol
 single jobs and 24 queue-days in Claude Code). Success is checked by whether each part of the request was covered, not by
 judging answer quality. Total spend for everything on this page was a few dollars.</p>
 
-<!-- ============================================================ 6 -->
-<h2 id="judge">6. Judgement calls (yours)</h2>
-<p>These are the decisions the data doesn’t settle. Each has the evidence, the options and my lean. Pick your own and
-add notes, and the page collects them at the end. <span class="small">(Nothing is saved: copy the summary before closing.)</span></p>
-
-<div class="box judge" data-j="1"><div class="bt">Judgement 1 · What is this, really?</div>
-<p><b>The question:</b> is this a Claude Code plugin, or memory for custom agents with big toolboxes?</p>
-<p><b>Evidence:</b> −53% tokens for an agent with hidden tool names; ~−10% inside Claude Code. The same code serves both.</p>
-<p><b>My lean:</b> lead with memory for custom agents. That’s where the measured gain is. The plugin is the easiest
-way to <i>see</i> it, not the headline.</p>
-<div class="choice">
-  <label><input type="radio" name="j1" value="Lead with memory for custom agents"><span>Memory for custom agents</span></label>
-  <label><input type="radio" name="j1" value="Lead with the Claude Code plugin"><span>Claude Code plugin</span></label>
-  <label><input type="radio" name="j1" value="Present both equally"><span>Both equally</span></label>
-  <label><input type="radio" name="j1" value="Unsure"><span>Unsure</span></label>
-</div><textarea placeholder="Your reasoning…"></textarea></div>
-
-<div class="box judge" data-j="2"><div class="bt">Judgement 2 · What should teach the memory?</div>
-<p><b>The question:</b> which signals should change how much a past job is trusted?</p>
-<p><b>Evidence:</b> the pretend user’s 👍/👎 matched our automatic check on only about half the jobs. Most 👎 were about
-missing data (an air-quality forecast that doesn’t reach far enough), not wrong tools. Tool errors are precise but narrow.</p>
-<p><b>My lean:</b> learn mostly from tool-level signals: errors, and whether the agent had to search again. Count 👍
-as a boost and 👎 as a weak dent.</p>
-<div class="choice">
-  <label><input type="radio" name="j2" value="Tool-level signals first; 👍/👎 weak"><span>Tool signals first</span></label>
-  <label><input type="radio" name="j2" value="User 👍/👎 should dominate"><span>User feedback first</span></label>
-  <label><input type="radio" name="j2" value="Ask a judge model to grade each job"><span>An AI judge</span></label>
-  <label><input type="radio" name="j2" value="Unsure"><span>Unsure</span></label>
-</div><textarea placeholder="Your reasoning…"></textarea></div>
-
-<div class="box judge" data-j="3"><div class="bt">Judgement 3 · Should it remember argument values?</div>
-<p><b>The question:</b> pass on values that were the same across past jobs, like a Slack channel or a sort order?</p>
-<p><b>Evidence:</b> it saves lookups such as listing Slack channels. But it also remembered coincidences
-(<code>warehouse=WH-EAST</code>, which depends on stock) and leftovers from retries (<code>max_results=10</code>). See
-<a href="#dd4">deep dive D</a>.</p>
-<p><b>My lean:</b> keep it as a hint, but only for values used on the first try and not tied to changing state.</p>
-<div class="choice">
-  <label><input type="radio" name="j3" value="Keep, with stricter rules"><span>Keep, stricter</span></label>
-  <label><input type="radio" name="j3" value="Keep as is"><span>Keep as is</span></label>
-  <label><input type="radio" name="j3" value="Drop it; tools only"><span>Drop it</span></label>
-  <label><input type="radio" name="j3" value="Unsure"><span>Unsure</span></label>
-</div><textarea placeholder="Your reasoning…"></textarea></div>
-
-<div class="box judge" data-j="4"><div class="bt">Judgement 4 · Automatic, or the agent’s choice?</div>
-<p><b>The question:</b> should memory always be applied (hooks), or offered as a tool the agent can call when it wants?</p>
-<p><b>Evidence:</b> automatic preloading produced every saving we measured. Agents also sometimes skip optional tools.</p>
-<p><b>My lean:</b> automatic preload, plus an optional <code>recall_tools</code> tool for inspection and odd cases.</p>
-<div class="choice">
-  <label><input type="radio" name="j4" value="Automatic (hooks / library)"><span>Automatic</span></label>
-  <label><input type="radio" name="j4" value="Agent-called tool"><span>Agent’s choice</span></label>
-  <label><input type="radio" name="j4" value="Both"><span>Both</span></label>
-  <label><input type="radio" name="j4" value="Unsure"><span>Unsure</span></label>
-</div><textarea placeholder="Your reasoning…"></textarea></div>
-
-<div class="box judge" data-j="5"><div class="bt">Judgement 5 · Private, or shared across a team?</div>
-<p><b>The question:</b> each person’s memory stays local, or a team shares one?</p>
-<p><b>Evidence:</b> one example is enough to learn a job, so a shared memory would help newcomers on day one. But job
-text can be sensitive (customer names, ticket contents).</p>
-<p><b>My lean:</b> local by default. If shared, share only tool-level knowledge (which tools go together, which are
-broken), never the request text.</p>
-<div class="choice">
-  <label><input type="radio" name="j5" value="Local only"><span>Local only</span></label>
-  <label><input type="radio" name="j5" value="Share tool-level knowledge only"><span>Share tool knowledge</span></label>
-  <label><input type="radio" name="j5" value="Share everything within a team"><span>Share all</span></label>
-  <label><input type="radio" name="j5" value="Unsure"><span>Unsure</span></label>
-</div><textarea placeholder="Your reasoning…"></textarea></div>
-
-<div class="box judge" data-j="6"><div class="bt">Judgement 6 · Is the evidence enough to claim?</div>
-<p><b>The question:</b> what can we say out loud?</p>
-<p><b>Evidence:</b> see the <a href="#sure">strength table</a>. The real-API result is solid but uses pretend users. The
-company benchmark is ours.</p>
-<p><b>My lean:</b> claim the mechanism and the real-API numbers, with their ranges. Say plainly that the Claude Code
-gain is small, and that no real users have tried it yet.</p>
-<div class="choice">
-  <label><input type="radio" name="j6" value="Claim as leaned, with caveats"><span>Claim with caveats</span></label>
-  <label><input type="radio" name="j6" value="Need a real-user pilot first"><span>Real users first</span></label>
-  <label><input type="radio" name="j6" value="Need a stronger model / more tasks first"><span>More tests first</span></label>
-  <label><input type="radio" name="j6" value="Unsure"><span>Unsure</span></label>
-</div><textarea placeholder="Your reasoning…"></textarea></div>
-
-<div class="box judge" data-j="7"><div class="bt">Judgement 7 · What to build next?</div>
-<p><b>Options:</b></p>
-<ul>
-  <li>Make tool health tell “this input isn’t supported” apart from “this tool is down” (<a href="#dd3">deep dive C</a>).</li>
-  <li>Learn each tool’s limits, like “the forecast only goes 5 days ahead, so don’t retry”.</li>
-  <li>A memory-as-a-tool MCP server.</li>
-  <li>A pilot with real users.</li>
-</ul>
-<div class="choice">
-  <label><input type="radio" name="j7" value="Smarter tool health"><span>Smarter health</span></label>
-  <label><input type="radio" name="j7" value="Learn tool limits"><span>Tool limits</span></label>
-  <label><input type="radio" name="j7" value="MCP memory tool"><span>MCP memory tool</span></label>
-  <label><input type="radio" name="j7" value="Real-user pilot"><span>Real-user pilot</span></label>
-</div><textarea placeholder="Your reasoning…"></textarea></div>
-
-<h3 id="mine">Your judgement, collected</h3>
-<div class="box"><div id="summary">Pick options above; your choices and notes appear here.</div></div>
-
 <!-- ============================================================ APPENDIX -->
 <div class="appx">
-<h2 id="appx">Appendix: 5 deep dives</h2>
+<h2 id="appx">Appendix: five traces</h2>
 <p>Five traces, read step by step. Each one taught something the averages hide. All five are from the first real-API
 run, before the fixes. That run is where the problems showed up, and the fixes were then measured in the second run.
 Any job can be replayed with <code>uv run python -m experiments.realapis.bench trace &lt;run&gt; &lt;job&gt;</code>.</p>
@@ -727,7 +626,7 @@ making things worse.</p>
     <ul>
       <li><b>Contradictory hints</b> (<code>days=9</code> and <code>days=16</code>). Now fixed: one value per argument.</li>
       <li><b>Health that’s too coarse.</b> Two failures for one unsupported country would flag the holidays tool as broken
-        for <i>every</i> country. Not fixed yet (<a href="#judge">Judgement 7</a>).</li>
+        for <i>every</i> country. Not fixed yet.</li>
     </ul></li>
 </ul></div>
 
@@ -751,7 +650,7 @@ and flagged the noisy arXiv results instead of retrying.</p>
     looks stable too.</li>
   <li><b>A better test:</b> remember a value only if it was used on the <i>first</i> try, and not when it came from a
     lookup of changing state (stock levels, today’s rate).</li>
-  <li><b>Done:</b> one value per argument. <b>Still open:</b> the first-try rule (<a href="#judge">Judgement 3</a>).</li>
+  <li><b>Done:</b> one value per argument. <b>Still open:</b> the first-try rule.</li>
 </ul></div>
 
 <h3 id="dd5">E. The 👎 that erased memory</h3>
@@ -763,8 +662,8 @@ memory never kicked in for them. Only release checks, which mostly got 👍, wer
 <table>
   <tr><th>Complaint</th><th class="num">Mentions</th><th>Whose fault?</th></tr>
   <tr><td>Air quality only forecast to Dec 14, trip runs to Dec 18</td><td class="num">21</td><td>The API’s limit (~5 days ahead)</td></tr>
-  <tr><td>Fewer than 5 relevant arXiv papers</td><td class="num">17</td><td>Our tool’s bug (<a href="#dd2">deep dive B</a>)</td></tr>
-  <tr><td>No holidays for Thailand</td><td class="num">16</td><td>The API’s coverage (<a href="#dd3">deep dive C</a>)</td></tr>
+  <tr><td>Fewer than 5 relevant arXiv papers</td><td class="num">17</td><td>Our tool’s bug (<a href="#dd2">appendix B</a>)</td></tr>
+  <tr><td>No holidays for Thailand</td><td class="num">16</td><td>The API’s coverage (<a href="#dd3">appendix C</a>)</td></tr>
   <tr><td>Hacker News past week empty</td><td class="num">10</td><td>Real data: few stories that week</td></tr>
   <tr><td>Exchange rate is Dec 9’s, not today’s</td><td class="num">5</td><td>How the ECB publishes rates</td></tr>
 </table>
@@ -776,10 +675,10 @@ memory never kicked in for them. Only release checks, which mostly got 👍, wer
   <li><b>It agreed with our automatic check on only about half the jobs</b> (37 of 72 in the second run). Pretend users
     were strict, and real users would be different again.</li>
   <li><b>Lesson:</b> to learn <i>which tools</i>, listen to tool-level evidence; use opinions to learn <i>what the
-    user wants</i> (<a href="#judge">Judgement 2</a>).</li>
+    user wants</i>.</li>
 </ul></div>
 
-<p class="small">Three more findings are in <code>runs/real/REPORT.md</code>. On the first job of a kind, memory costs nothing
+<p class="small">More findings are in <code>runs/real/REPORT.md</code>. On the first job of a kind, memory costs nothing
 extra. Search pulled ~3 look-alike company tools into each job, and none were ever called. The air-quality horizon is the
 kind of limit memory could learn, but doesn’t yet.</p>
 </div>
@@ -804,7 +703,7 @@ kind of limit memory could learn, but doesn’t yet.</p>
 <table>
   <tr><th>Number</th><th>File</th></tr>
   <tr><td>−53% tokens, −35% cost, −97% searches; learning curve</td><td><code>runs/real/REPORT.md</code>, <code>runs/real/analysis.md</code></td></tr>
-  <tr><td>Deep dives A–E</td><td><code>runs/real/*/raw/NN.json</code> (first run: <code>search</code>, <code>search_mem</code>, <code>*_r2</code>)</td></tr>
+  <tr><td>Appendix A–E</td><td><code>runs/real/*/raw/NN.json</code> (first run: <code>search</code>, <code>search_mem</code>, <code>*_r2</code>)</td></tr>
   <tr><td>+28 points / −59% vs Anthropic search; 54k tokens per step; 274k per job</td><td><code>runs/sprawl/REPORT.md</code></td></tr>
   <tr><td>Claude Code: −28% searches, ~−10% tokens; Gmail outage</td><td><code>runs/live/REPORT.md</code></td></tr>
   <tr><td>Not confused at 277 tools; DeepSeek check</td><td><code>runs/v0.3/REPORT.md</code>, <code>runs/v0.4/REPORT.md</code></td></tr>
@@ -836,19 +735,6 @@ const noMem = [16, 17, 19, 14, 17, 18], mem = [19, 8, 6, 7, 8, 11];
   svg.innerHTML = s;
 })();
 
-// ---------- judgement summary
-function updateSummary() {
-  const out = [];
-  document.querySelectorAll(".judge").forEach(box => {
-    const title = box.querySelector(".bt").textContent;
-    const pick = box.querySelector("input:checked");
-    const note = box.querySelector("textarea").value.trim();
-    if (pick || note) out.push(`${title}\n  choice: ${pick ? pick.value : "(none)"}${note ? `\n  notes: ${note}` : ""}`);
-  });
-  document.getElementById("summary").textContent = out.length ? out.join("\n\n") : "Pick options above; your choices and notes appear here.";
-}
-document.querySelectorAll(".judge input, .judge textarea").forEach(el => el.addEventListener("input", updateSummary));
-document.querySelectorAll(".judge input").forEach(el => el.addEventListener("change", updateSummary));
 </script>
 </body>
 </html>

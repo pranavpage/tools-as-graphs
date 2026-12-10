@@ -45,12 +45,12 @@ That's 18 jobs per stream, 2 independent streams per condition, 72 jobs in all.
   tool definitions per need. In Claude Code ([`runs/live`](../live/REPORT.md)) every tool name is listed, and
   the same memory saved only ~10–15%.
 - **The first run** (before the fixes below; `*_r2` and un-suffixed folders) gave −44% tokens (−54% to −33%)
-  and −28% cost. The deep dives below come from that run, because that's where the problems showed up.
+  and −28% cost. The trace reviews below come from that run, because that's where the problems showed up.
   Tables: [`analysis.md`](analysis.md) (fixed) and [`analysis_first_run.md`](analysis_first_run.md).
 
 Readable timeline of any job: `uv run python -m experiments.realapis.bench trace search_mem_v2 4`.
 
-## Deep dives (8 traces, first run)
+## Trace reviews (8 traces, first run)
 
 **1. Release check #2, fastapi + express (`search` vs `search_mem`, job 4): the clean A/B.**
 Both agents made the same 5 calls with the same arguments, in the same 3 model calls, and wrote the same

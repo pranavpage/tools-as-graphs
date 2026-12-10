@@ -4,7 +4,7 @@
 which tools each kind of job needed, kept as a small graph in [Relate](https://github.com/relatedb/relate) on your
 own machine, so from the second time on they skip the search.**
 
-📖 **New here?** Watch-along slides: [`docs/explainer-video.html`](docs/explainer-video.html). Full plain-language
+📖 **New here?** Slides: [`docs/explainer-video.html`](docs/explainer-video.html). Full
 explainer: [`docs/explainer.html`](docs/explainer.html) (download and open in a browser). Or the [submission summary](SUBMISSION.md).
 
 ## The problem
@@ -43,7 +43,7 @@ The same code runs three ways: as a router for our benchmarks, as a **Claude Cod
   searching.
 - **A 👎 is usually about the answer, not the tools.** Treat it as a weak signal. Our first version let it
   erase good tool memory.
-- **Memory can't fix bad tools or API limits**: see the [trace deep dives](runs/real/REPORT.md#deep-dives-8-traces-first-run).
+- **Memory can't fix bad tools or API limits**: see the [trace reviews](runs/real/REPORT.md#trace-reviews-8-traces-first-run).
 
 ## Try it
 
