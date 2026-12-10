@@ -72,6 +72,7 @@ svg .muted { fill: var(--muted-foreground); }
 .term .s { color: var(--warning); } .term .b { color: var(--s1); font-weight: 600; }
 .term > div { min-height: 1.6em; }
 .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; }
+.panes > *, .cols > *, .pane { min-width: 0; }
 .pane .hd { font: 600 0.62em/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5em; }
 .pane.a .hd { color: var(--s1); } .pane.b .hd { color: var(--s2); }
 .pane .big { font-size: 1.9em; font-weight: 650; letter-spacing: -.02em; }
@@ -219,15 +220,16 @@ nav > button:disabled { color: var(--faint); cursor: default; }
 
     <!-- 7 · add it to your agent (last) -->
     <section class="slide" data-sec="18">
-      <h2>Add it to your agent</h2>
-      <div class="panes" style="grid-template-columns:1.25fr 1fr">
-        <div class="pane"><div class="hd" style="color:var(--s2)">Claude Agent SDK</div>
-          <div class="term" style="font-size:.66em"><div class="ap" style="--d:.2s">options = ClaudeAgentOptions(</div><div class="ap" style="--d:.5s">    plugins=[{"type": "local", "path": "plugin/toolgraph"}],  <span class="hl"># ← tool memory</span></div><div class="ap" style="--d:.8s">    mcp_servers=my_servers,</div><div class="ap" style="--d:.8s">)</div><div class="ap" style="--d:1.1s">async for msg in query(prompt=request, options=options): ...</div></div>
-        </div>
+            <h2>Add it to your agent</h2>
+      <div class="pane"><div class="hd" style="color:var(--s2)">Claude Agent SDK</div>
+        <div class="term" style="font-size:.7em"><div class="ap" style="--d:.2s">options = ClaudeAgentOptions(</div><div class="ap" style="--d:.5s">    plugins=[{"type": "local", "path": "plugin/toolgraph"}],  <span class="hl"># tool memory</span></div><div class="ap" style="--d:.8s">    mcp_servers=my_servers,</div><div class="ap" style="--d:.8s">)</div><div class="ap" style="--d:1.1s">async for msg in query(prompt=request, options=options): ...</div></div>
+      </div>
+      <div class="panes" style="margin-top:.9em">
         <div class="pane"><div class="hd" style="color:var(--s1)">Claude Code</div>
-          <div class="term" style="font-size:.66em"><div class="ap" style="--d:1.5s">claude --plugin-dir plugin/toolgraph</div></div>
-          <div class="hd" style="color:var(--muted-foreground); margin-top:1em">Any other agent loop</div>
-          <div class="term" style="font-size:.66em"><div class="ap" style="--d:1.9s">g = LiveGraph(path); s = g.<span class="hl">suggest</span>(request)</div><div class="c ap" style="--d:2.1s"># preload s["tools"], then</div><div class="ap" style="--d:2.3s">g.<span class="hl">record_job</span>(id, request, calls, signal)</div></div>
+          <div class="term" style="font-size:.7em"><div class="ap" style="--d:1.5s">claude --plugin-dir plugin/toolgraph</div></div>
+        </div>
+        <div class="pane"><div class="hd" style="color:var(--muted-foreground)">Any other agent loop</div>
+          <div class="term" style="font-size:.7em"><div class="ap" style="--d:1.9s">g = LiveGraph(path)</div><div class="ap" style="--d:2.1s">s = g.<span class="hl">suggest</span>(request)  <span class="c"># preload s["tools"]</span></div><div class="ap" style="--d:2.3s">g.<span class="hl">record_job</span>(id, request, calls, signal)</div></div>
         </div>
       </div>
       <p class="callout ap" style="--d:2.8s">The second time, skip the search. · github.com/pranavpage/tools-as-graphs · built on Relate</p>
@@ -271,7 +273,17 @@ function show(i) {
   document.getElementById("notes-s").textContent = s.dataset.sec || "?";
   document.getElementById("notes-t").textContent = `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
   document.getElementById("notes-text").textContent = n ? n.textContent.replace(/\s+/g, " ").trim() : "";
+  requestAnimationFrame(() => fitTerms(slides[current]));
 }
+// shrink any code block that doesn't fit its box (fonts differ between viewers)
+function fitTerms(slide) {
+  slide.querySelectorAll(".term").forEach(el => {
+    el.style.fontSize = el.dataset.fs || (el.dataset.fs = getComputedStyle(el).fontSize);
+    let px = parseFloat(el.style.fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && px > 7) { px *= 0.94; el.style.fontSize = px + "px"; }
+  });
+}
+addEventListener("resize", () => fitTerms(slides[current]));
 const toggleNotes = () => document.body.classList.toggle("show-notes");
 document.getElementById("toggle-notes").addEventListener("click", toggleNotes);
 auto("prev").addEventListener("click", () => show(current - 1));
