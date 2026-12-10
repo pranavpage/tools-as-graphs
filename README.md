@@ -4,7 +4,7 @@ Agents with hundreds of tools waste tokens hunting for the right ones every time
 tools each kind of job needed, kept as a small graph in [Relate](https://github.com/relatedb/relate) on your own
 machine, so from the second time on they skip the search.
 
-🎥 **Demo video (2 min):** https://www.loom.com/share/a195de0afd9f442080e56bfc44d87fc4
+🎥 **Demo video (2 min):** [YouTube](https://youtu.be/dgH-Chxru90) · [Loom](https://www.loom.com/share/a195de0afd9f442080e56bfc44d87fc4)
 
 ## Use case
 
