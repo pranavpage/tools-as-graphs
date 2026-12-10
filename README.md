@@ -9,6 +9,22 @@ Checkpoints: [`runs/v0.1/REPORT.md`](runs/v0.1/REPORT.md) (is there a gap?), [`r
 
 **v0.2:** on tau3 (airline + retail, 43 merged tools, Haiku 5.5), a fixed per-task shortlist from the Relate graph loses ~36 pts of success vs showing all tools. It still beats a text-similarity shortlist by ~24 pts. With a graph-backed `find_tools` fallback it comes within ~9 pts at about half the tokens, but prompt caching the full tool list saves more (−63% cost, no measurable success loss).
 
+## Demo
+
+[`docs/graph-vs-search-chat.html`](docs/graph-vs-search-chat.html) replays one real job from the sprawl bench as two phone chats: the graph shortlist finishes it with 10 tools, while Anthropic's built-in tool search never finds the Gmail "send" tool. Open the file in a browser. (It's built for Conductor's artifact viewer; it also works standalone, just without the theme colors.)
+
+## Next: a live-updating graph
+
+So far the graph is built **once**, from a batch of practice runs, and then frozen for testing. The more interesting version learns as it goes: after each successful job, add that job and the tools it used to the graph straight away. The next similar job then gets the shortcut.
+
+What to measure, on a stream of jobs where **similar kinds of jobs keep recurring** (the realistic case):
+- How many successful examples of a job type it takes before the graph's shortlist covers it (on our bench, 2–3 seemed enough).
+- How success, tokens and search calls change over the stream, against Anthropic's tool search, which doesn't learn.
+- What happens when a brand-new kind of job appears (it should fall back to `find_tools`), and when tools are renamed or retired (old links need to fade).
+- Which success signal to trust before adding a job (checker, user feedback, no errors).
+
+Not built yet.
+
 ## Setup (v0.1)
 
 ```bash
