@@ -4,6 +4,8 @@ Agents with hundreds of tools waste tokens hunting for the right ones every time
 tools each kind of job needed, kept as a small graph in [Relate](https://github.com/relatedb/relate) on your own
 machine, so from the second time on they skip the search.
 
+🎥 **Demo video (2 min):** https://www.loom.com/share/a195de0afd9f442080e56bfc44d87fc4
+
 ## Use case
 
 Coding and ops agents now connect to dozens of MCP servers and hundreds of tools. An agent either reads every tool
