@@ -168,7 +168,8 @@ class Toolbox:
         self.td.cleanup()
 
 
-def run_job(job, cond: str, graph_path: Path | None, broken=frozenset()) -> dict:
+def run_job(job, cond: str, graph_path: Path | None, broken=frozenset(), on_event=None, feedback=True) -> dict:
+    """One job. on_event(kind, data) is called as it runs (for live displays); feedback=False skips the pretend user."""
     import anthropic
 
     from toolgraph.graph import LiveGraph
@@ -193,6 +194,8 @@ def run_job(job, cond: str, graph_path: Path | None, broken=frozenset()) -> dict
         if note:
             system += "\n\n" + "\n".join(note)
     preload = set(sugg["tools"])
+    emit = on_event or (lambda kind, data: None)
+    emit("suggest", {"tools": sorted(preload), "match": max((j["score"] for j in sugg["jobs"]), default=None)})
     api_tools = [{"type": "tool_search_tool_bm25_20251119", "name": "tool_search_tool_bm25"}] + [
         {"name": t["name"], "description": t["description"], "input_schema": openai_schema(t)["function"]["parameters"],
          "defer_loading": t["name"] not in preload} for t in tb.specs]
@@ -217,9 +220,14 @@ def run_job(job, cond: str, graph_path: Path | None, broken=frozenset()) -> dict
             for b in r.content:
                 if b.type == "server_tool_use":
                     searches += 1
+                    emit("search", {"query": (b.input or {}).get("query", "")})
                 elif b.type == "tool_search_tool_result":
                     refs = (b.model_dump().get("content") or {}).get("tool_references") or []
-                    discovered |= {x.get("tool_name") for x in refs if x.get("tool_name")}
+                    found = [x.get("tool_name") for x in refs if x.get("tool_name")]
+                    discovered |= set(found)
+                    emit("found", {"tools": found})
+            emit("usage", {"tokens": sum(x["p"] for x in usage), "steps": len(usage), "searches": searches,
+                           "loaded": len(discovered)})
             if r.stop_reason == "pause_turn":
                 continue
             uses = [b for b in r.content if b.type == "tool_use"]
@@ -234,6 +242,7 @@ def run_job(job, cond: str, graph_path: Path | None, broken=frozenset()) -> dict
                               "service": tb.service.get(b.name), "error": out[:200] if err else ""})
                 if g:
                     g.observe_call(b.name, not err, out[:200] if err else "")
+                emit("call", {"tool": b.name, "args": dict(b.input), "ok": not err})
                 results.append({"type": "tool_result", "tool_use_id": b.id, "content": out[:6000], "is_error": err})
             msgs.append({"role": "user", "content": results})
     finally:
@@ -242,13 +251,16 @@ def run_job(job, cond: str, graph_path: Path | None, broken=frozenset()) -> dict
     ok_tools = {c["tool"] for c in calls if c["ok"]}
     covered = {k: bool(v & ok_tools) for k, v in need.items()}
     success = final is not None and all(covered.values())
-    fb = user_feedback(job, job["request"], final or "(no reply)")
+    fb = (user_feedback(job, job["request"], final or "(no reply)") if feedback
+          else {"verdict": "up" if success else "down", "reply": None})
+    emit("done", {"success": success, "final": final})
     if g:
         from toolgraph.hooks import implicit_signal
 
         jid = f"{cond}:{job['idx']}"
         g.record_job(jid, job["request"], calls, implicit_signal(calls))
-        g.feedback(jid, 1.0 if fb["verdict"] == "up" else LiveGraph.DOWN)
+        if feedback:
+            g.feedback(jid, 1.0 if fb["verdict"] == "up" else LiveGraph.DOWN)
         g.close()
     p = sum(x["p"] for x in usage)
     cost = sum(((x["p"] - x["cr"] - x["cw"]) * 0.10 + x["cw"] * 0.125 + x["cr"] * 0.01 + x["o"] * 0.50) / 1e6 for x in usage)

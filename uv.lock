@@ -1771,6 +1771,7 @@ dependencies = [
     { name = "litellm" },
     { name = "mcp" },
     { name = "relate-db" },
+    { name = "rich" },
 ]
 
 [package.optional-dependencies]
@@ -1786,6 +1787,7 @@ requires-dist = [
     { name = "litellm", specifier = "==1.81.11" },
     { name = "mcp", specifier = ">=1.20" },
     { name = "relate-db", specifier = ">=1.6" },
+    { name = "rich", specifier = ">=15.0.0" },
     { name = "tau2", marker = "extra == 'tau3'", git = "https://github.com/sierra-research/tau2-bench?rev=d9222900" },
 ]
 provides-extras = ["tau3"]
