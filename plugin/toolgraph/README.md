@@ -11,7 +11,7 @@ How it works (hooks only, no extra tools in the prompt):
 - `PostToolUse` / `PostToolUseFailure` on `mcp__*` tools: logs the call and updates the tool's health.
 - `Stop`: adds the finished job to the graph with an implicit signal (1 if no errors, 0.7 if the
   agent recovered from errors, 0.3 if some tool never worked).
-- `python -m toolgraph.cli feedback <session_id> up|down`: user feedback overrides that signal.
+- `python -m toolgraph.hooks feedback <session_id> up|down`: user feedback overrides that signal.
 
 The graph starts empty and lives at `$TOOLGRAPH_DB` (default `~/.toolgraph/graph.rl`). Nothing is shipped in it.
 

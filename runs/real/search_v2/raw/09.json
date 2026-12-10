@@ -1,0 +1,313 @@
+{
+ "request": "Morning. Quick brief on diffusion models before the reading group, please.\n\nFour things:\n\n1. The 5 newest arXiv papers on diffusion models. Titles, authors, and dates if you have them.\n2. Hacker News stories about diffusion models from the past week. Titles and links.\n3. The most-starred GitHub repository for diffusion models. Name, URL, star count.\n4. A short Wikipedia summary of \"Diffusion model.\"\n\nKeep it tight. I'm reading on the way in.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Quick brief on diffusion models before the reading group, please.\n\nFour things:\n\n1. The 5 newest arXiv papers on diffusion models. Titles, authors, and dates if you have them.\n2. Hacker News stories about diffusion models from the past week. Titles and links.\n3. The most-starred GitHub repository for diffusion models. Name, URL, star count.\n4. A short Wikipedia summary of \"Diffusion model.\"\n\nKeep it tight. I'm reading on the way in."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSuwUKEAgUGAI4AUIIdGhpbmtpbmcSDIgYiXfVWhJDYZ6gTRoMll9VU3AqqeT90BCfIjBshc5HFyEXzhPq+wL+jjehmPRm6NfCBL7ot6674HT9Cu18PkHaRL9UC+w7mUGiPN0q2ASjZWIxyKqh356JSbGyUz4c4U1HafRxdQvFX97eNpICFYA5qXl7gjp76mOk0WJfMLxpfThk+I5nbVVprLnH1Vjp7BSsXSd8TFESLmzvMyI/RYX1oBgqrQD5s3RDmFioXrC1ETic1ZD7k+1W0Ivcd+TB+rMDhYiGLkct8jTI28id4B9RNoR/GZW6fxtg4qrUW5l0hkBvwmSxPh0tS3pXZ1xR+9Q5+1T0Cv//Nh1FXGJAVYJ99WZoO7PRDKNWpWlDqAiA4QWva3Rwv2jT+oGqqoyG4rM7OyyPeGnGlFJwlg51vn2QSYY+UR6Li4YsRBjGXGkA8sSxHaSZZOY1WeIOSaaLjx8k4MH3gGMenvc1/Vz+Rn29ZJBIzs5w0C/e4iK1+Hbj63B2AEUHusCsZANo6SPRUxNsYz7zLgobhSJO5s9rGiQdRFcnIDcvPVwpf3L1AuOWLoXIqkaiFnQfRbAQP1WVtk19HuZRsMOIS/ZbHxfHSN5PMS9hcDyiHD5BlBqMRT/KpyPBV9ZE0yzmY0Y+L07KQb+fA0KdnHRUqZTUkifFbEgzHTa8wpReq7OiIYaXvYMhYa1cE3qlTdzIRGKFfoveVj5AF/k7/MkvFUbfcjQw9RVmsQO1khS2JfkvgbcUlrhasea2uuJ2/RSLe25oflTY7t5YZkB4tefLEgQehFsNgOP+bx03UYF5biXG5PBkN5Kp5nqZStBBMivRWrh6gP7tSZbdHSWL4XYWBPr8yQTxnr8Edhamfh7JJ+H8rYVsgWHUnKhu7y9flfAZ+WCveGwUXkbfb4Rnk+oYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_016cEcYBx9cVAoFEobarPKGW",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01JGEUu1z6DDbxqfruyamJqc",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_0148NdsnzkBw8KfpmZsZpJ4u",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_017fWvxUUVsMeiyuzYRTyeho",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia summary article"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_016cEcYBx9cVAoFEobarPKGW",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01JGEUu1z6DDbxqfruyamJqc",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_0148NdsnzkBw8KfpmZsZpJ4u",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_017fWvxUUVsMeiyuzYRTyeho",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_018pxboYdibHYy6ZAkMVtXA3",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion models",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_019vUFKXDkGK577XEtSyY6wa",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion models",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01U1wT3mYc94YiT5iNWYK1ne",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion models",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01Gujb5UMb32ynXtWNN3Su66",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Diffusion model"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_018pxboYdibHYy6ZAkMVtXA3",
+     "content": "[{\"id\": \"2612.15428v1\", \"title\": \"$\\u03c0^2$-Flow: Analyzing and Improving $\\u03c0$-Flow\", \"published\": \"2026-12-09\", \"authors\": [\"Yong-Hyun Park\", \"Guande He\", \"Jiatao Gu\", \"Xun Huang\"], \"abstract\": \"Few-step distillation of diffusion models is widely performed with distribution matching distillation (DMD), which achieves high visual quality at the cost of sample diversity. Recently, $\\u03c0$-Flow has emerged as a promising alternative that preserves diversity by training a velocity policy to imitate the teacher along student-generated trajectories, yet it still lags behind DMD in visual quality, e\\u2026\"}, {\"id\": \"2612.15362v1\", \"title\": \"Quantum Reservoir Computing as a Denoiser for Diffusion-Based Quantum-State Reconstruction and Image Generation\", \"published\": \"2026-12-09\", \"authors\": [\"Giovanni S. Franco\", \"Felipe Mahlow\", \"Rafael Sim\\u00f5es do Carmo\", \"Pedro M. Prado\", \"Renato Dias de Souza\"], \"abstract\": \"Diffusion models have emerged as an alternative for generating quantum-state ensembles and synthetic images. They rely on progressively corrupting the data and training a neural-network denoiser to guide the reverse process. We propose a denoiser based on quantum reservoir computing, in which a fixed reservoir extracts features from the noisy input and the diffusion time step, and a trained classi\\u2026\"}, {\"id\": \"2612.14925v1\", \"title\": \"DIFFSCHED: Closed-Loop Semantic Computation Scheduling for Efficient Compositional Text-to-Image Generation\", \"published\": \"2026-12-09\", \"authors\": [\"Hongze Liu\", \"Zhiyuan Zhang\", \"Yan Wu\", \"Mengru Wang\", \"Jiong Lou\"], \"abstract\": \"Text-to-image diffusion models still struggle with prompts that combine multiple objects, attributes, counts, and relations. Regional control can improve compositional accuracy, but fixed schedules may waste computation on resolved requirements while providing insufficient intervention for difficult ones. We propose , a closed-loop scheduling framework that adapts regional computation and semantic\\u2026\"}, {\"id\": \"2612.14903v1\", \"title\": \"PCD: Reference-Free Detection of Impactful Hallucinations in Super-Resolved MRI\", \"published\": \"2026-12-09\", \"authors\": [\"Jaivardhan Biyani\", \"Vadivu G\"], \"abstract\": \"Super-resolution (SR) turns a fast, low-resolution MRI scan into a sharper image that can be used for diagnosis. However, an SR model has to predict fine detail that the scanner did not measure. This prediction can be wrong while the image still looks normal, for example when a lesion is erased, and such an error can change the diagnosis (impactful hallucination). These errors are difficult to det\\u2026\"}, {\"id\": \"2612.14849v1\", \"title\": \"DACE: Dynamic and Adaptive Concept Erasure for Text-to-Image Diffusion Models\", \"published\": \"2026-12-09\", \"authors\": [\"Renyang Liu\", \"Shenyang Wei\", \"Yongliang Wu\", \"Wenbin Guo\", \"Li Tang\"], \"abstract\": \"Text-to-image diffusion models may reproduce copyrighted, sensitive, or harmful concepts, motivating concept-erasure methods that suppress target concepts while limiting degradation to non-target generation. Existing approaches often apply fixed editing scopes across concepts or rely on limited target representations, overlooking concept-dependent module responses and the multifaceted structure of\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_019vUFKXDkGK577XEtSyY6wa",
+     "content": "[{\"id\": \"50817417\", \"title\": \"The Bass Diffusion Model: Formula, Intuition, and Implementation in Python\", \"points\": 2, \"comments\": 1, \"created\": \"2026-12-09\", \"url\": \"https://www.pymc-marketing.io/en/stable/notebooks/bass/bass_example.html\"}, {\"id\": \"50782852\", \"title\": \"Alibaba Cloud unveils HappyWan, a 45-second native audio-video diffusion model\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-06\", \"url\": \"https://kling3.io/happywan-ai-video-generator\"}, {\"id\": \"50746026\", \"title\": \"Show HN: Sprite32 \\u2013 Open-source diffusion model for 32\\u00d732 sprites, from scratch\", \"points\": 4, \"comments\": 3, \"created\": \"2026-12-03\", \"url\": \"https://sprite32.com\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01U1wT3mYc94YiT5iNWYK1ne",
+     "content": "[{\"full_name\": \"Comfy-Org/ComfyUI\", \"stars\": 150698, \"description\": \"The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"unslothai/unsloth\", \"stars\": 82977, \"description\": \"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"CompVis/stable-diffusion\", \"stars\": 73620, \"description\": \"A latent text-to-image diffusion model\", \"language\": \"Jupyter Notebook\", \"updated\": \"2024-06-18\"}, {\"full_name\": \"sgl-project/sglang\", \"stars\": 39639, \"description\": \"SGLang is a high-performance serving framework for large language models and multimodal models.\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"huggingface/diffusers\", \"stars\": 35081, \"description\": \"\\ud83e\\udd17 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch.\", \"language\": \"Python\", \"updated\": \"2026-12-09\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Gujb5UMb32ynXtWNN3Su66",
+     "content": "{\"title\": \"Diffusion model\", \"description\": \"Technique for the generative modeling of a continuous probability distribution\", \"summary\": \"In machine learning, diffusion models, also known as diffusion-based generative models or score-based generative models, are a class of latent variable generative models. A diffusion model consists of two major components: the forward diffusion process, and the reverse sampling process. The goal of diffusion models is to learn a diffusion process for a given dataset, such that the process can generate new elements that are distributed similarly as the original dataset. A diffusion model models data as generated by a diffusion process, whereby a new datum performs a random walk with drift through the space of all possible data. A trained diffusion model can be sampled in many ways, with different efficiency and quality.\", \"url\": \"https://en.wikipedia.org/wiki/Diffusion_model\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS+AwKEAgUGAI4AUIIdGhpbmtpbmcSDIDq45vTuwhXJlrr+BoMDvkbvugdULtvIpFhIjB2UtG+xUpjfJiwc58FEmJrUj9hl1r5uYw85er6R8CRh9E0yJ3mAzRmzY5gRBErIf4qlQxHJbTaBZT4BnQV561nbQPZw72sZUgXHOTsFpl3EUJIP7iwJpRbKjfCmnkKfBzJLOwN5n1chNd3IGYkBieIMU4ffaDtE6so89LIPyCplqNghqsAIpE9o47PBMGvtuIVWUz86/3OmrRRpczL+2NhbtrNxF7kogk/qzuRU5ezilKyU0Ekbb/UJXYBePxNb3v+zwAlFjTxdiQ5AOPH/+vTkdkACjpWGGLRmSmxQ3apU7sjQ6k53ZJvYE47eS+KkdxOw01SMWVINNUypXkbYBkcWbmwgAi7P4QNLyOv5mOrjsmWplUepzW2kGROVdIQiDAI4XQGFQafqaxw80ie8hKPMhEWWFmJsz3U4jaRdUSqB/f2yujiWR3EoSB7hstyWgTPdUNnqOPb+eRmYz66Kd9aJbU4kHVy3y/W3ZXfn6HiwKiEjD2gkizub9IIEee0Rx18egLosJ8FoKdTISZZiAQbZR5ZKqzPNElYKKRAe6uDA9LiA5jEjhd5vyrVUqzQllULmGo/uqGZpLRRP1Sj5rMIp0ZEFi7ek3S/hTAgXRvomRE4H9FMwbrv+wEk3YWB+ziGmjEi256xsXoaMAuKk2WEoE9un1HXLEwyD884AQJkhj5ZsrQJoPO4DT+p6b2ssTXNbFiswGIoj5unM4y7OuHvskFCWTe41vgaj1P49pXuA5tefGGUgGKrCq0TZyJim/WTRyHxceIjPT3aWSJ7AN7fqtaw/dhZpgk202nAlHTgy5CAwDjTBbCwLqKSQv/lwXlfinG8GOL6XCu7jSnKjqjtWd06Lg+ru6czE0XTR6vvwlCtha1Vfx+GMWyjL6zkxoGLIqV8nnDcvKsfOrZPntM3sNpmpzbgt4t9SzD0XIWPeyR/TrQdjAq0EYXfB/kTJRCgTpTCgdw0Vbb6oJ0km/4zutV+0HM3pxfiDxN2vcyqid9oZkU4O+mjLpVtq8UF/sRukaO+xFeG6vAKGfh6oYLC7bK8yv3lAM4RVM64LX5UI2vum2c0bi3LnxHMi3RySPyWieP0LVkLNu6D6LGp9W9khEH20X8iOU4wH6plHFZihnyQ3DECm/vAh1judu2ObgIu19UZEDtkOGl7PfFVLK8+uu4bV/6gKFN9Y/9vAWsZsz0z8bj++IFKhTHsxEDn5d6HbmqxLi5P+tLe+fF8Ffuy9QysResg/u5uuncapAHO/Ej9PAd4Mz7CWdu3WOPotmOB8fukB4XXC3r8BD5rSaAvB/g8G8t/dgXZpr/oD1PmV3NPg26Uwdot/IDr45WEV/ya9GGluT1rpBu6L1FJ7okUGmwyhHpIu/QFhoFpZBXLWoyvs8V/Qlm2QjZRCXCLWIjysbhs7XQr5gtG2Rbai6w2TrMhqw5VPf4cLNalcz4/E7G1W84NDORCcrfFnhuw93gCENYasbWnuhMc3QOeSXC05D2haN4eydXveqzaf0vaPCKLUYoISlt/vRBQ6LIMA8oa+7SHuqjAIRkSx6y03YcO1CZUlaX7xLpqBVpo7qIhKJLHZO4xsIWjHSyzJMpByOvxa7/OBv6IlSjlQhG024EHKK6bgRKtYvMOYjb8zxmqyj0cL92aL+UnsFXGzA6qBlQ9lxFMDnE5nNgbvQxSs5dmdlWXZSOPuqY71TFykwe+HZsLWarwcrTSPCarmDaF/hBcqrcZRgdVsY7TD46xwWGQYCyyat5nU+bt+DhV6472cQYcB0w+7QCdjzLMGTjB4CypodYdNLIrXHurB4Pu7/stReLaqqLglkp8dlL1YBRq9yalteHfZmcSIsUF21g7YOYmXEH/m6p+dDZAaMA1hfhD/uBd67IXyMmQ4lIiangiZ+3bpvSIvK19INR/GIgBLc7GXLmmEYcVgvnc5wbC7TWkSSeGSBgMUh0KKrB9+8Nfs/aWzUfQtYAgdXrJjDwD02AOIFxHuPZR5sEQf+wmY5m/HDxxm9JFpcOVQKpPMHu80ZZkCsXnyv/Kra37eqdEWXSWjQPyxCHzd2Ffl+Be2RENn2q7OP9kNKhUPpH4tol0KWyaSlSvcxhxfwJU8BGxPYV8VO3YCk1/0dK4rgerFz/LKZGMV9G7+hQYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_013BhQEqduzCZxowUVg8Boop",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion",
+      "since_days": 7,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_013BhQEqduzCZxowUVg8Boop",
+     "content": "[{\"id\": \"50821104\", \"title\": \"Making Diffusion Go Faster\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": \"https://www.krea.ai/blog/making-diffusion-go-faster\"}, {\"id\": \"50817417\", \"title\": \"The Bass Diffusion Model: Formula, Intuition, and Implementation in Python\", \"points\": 2, \"comments\": 1, \"created\": \"2026-12-09\", \"url\": \"https://www.pymc-marketing.io/en/stable/notebooks/bass/bass_example.html\"}, {\"id\": \"50785425\", \"title\": \"Run MiniMax-H3 with Only 4 GB of VRAM\", \"points\": 2, \"comments\": 2, \"created\": \"2026-12-06\", \"url\": \"https://github.com/leejet/stable-diffusion.cpp/wiki/Run-MiniMax%E2%80%90H3-with-Only-4-GB-of-VRAM\"}, {\"id\": \"50782852\", \"title\": \"Alibaba Cloud unveils HappyWan, a 45-second native audio-video diffusion model\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-06\", \"url\": \"https://kling3.io/happywan-ai-video-generator\"}, {\"id\": \"50746026\", \"title\": \"Show HN: Sprite32 \\u2013 Open-source diffusion model for 32\\u00d732 sprites, from scratch\", \"points\": 4, \"comments\": 3, \"created\": \"2026-12-03\", \"url\": \"https://sprite32.com\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSqQcKEAgUGAI4AUIIdGhpbmtpbmcSDPoDNQv4UnMEnVptrRoMnL4o2yoSAKHlXzgyIjDc/SiWcUY4588CAEqBPz2Nmuzi9MLs+sgslZA+s2kVVf040/1YFv87GOZOjEuziHAqxgYsa/7TVwxAWDq5waATpOw6TFr7oADM8HpcNDLlhg2tshdLVnlyvL43fKumIjhNMarrU+z7TYijNIIZvPKhQwBem8FoOIYpMmWx6/9kb1AuSj3t0VtiqwanvGGOXEutn1yvn9NljhM22nSS8ksYY/qCXuShC32YRWRh7uj9yGrKuYM6CLYcgw4IQdXIR3YVtRPF+VTQfpO+F4ipXXFgIBcdWk4kogM5zeqoXWahBT6QNuIDNbY3q8yppcb+y8wG/HNjQbKzMHmr+mI1ElLQmZjxag/qnIyDGmh6a6jajxI+qHLlTVqssZSgYOJQ2XXhZZwlJdi33dtg6eCpLPoZUDvkkjfaAMSWwhrn57SNoxj+dnebdV+yJCQ9qeUCpZAEfgd6yU2niByb4WKtd5PxZYaTUAOvI4ZSGXUNrt3wP5n4XTWH4Te+76TL2u4tB4MvsHP/qpDnSGubtT94eLmRsIBy59xMhuT2g9gAJm9BPUHO+GlfVPHlCmmjyDE8mYWfjKsKKIz8P2G+ox1B07a+qGT9etzo4qFM7KXkVDrPdgRkzlVPq6uqiAy9AhyZSdtmMimVu0AwCZWP71youN3TP5quw0dW9EPavXUuLI+rvlY91yyqrP90kzdxXYvoqN/p8l3AWp667x+dH9GDW2n2PpnpmJrUD+ng8JnmcWzVxar3ePEfKJq+c3c6EA+jqgkzJbUKJ1iQz2P23C7jZpNRJ9jWw+jVlEWY6WjtiVC/LhsnQ03MwL5x0Vf0O3+gkmM4e/05rKEUIWkrRu231bZJBrljpK1kvTtTNh65XgIGCwcRxV94B00nCbHQmJcdT/bPBzRGao/hIJ6ygFkGNfTLlEydBXwTl1CPZxzBJiFo4FsAKz2tcWdIZSPvYDXnMJCpEOcoInVKDvTpWDxTKWHWEWJJJoLOIkuer+B/vQOMriJS50TuBzJGNpL93O6gEfEY8vRcZLhDwZqt9mSuoztv3Al0HGviYBPuP74I8vqmYdNoxcHvfhMmGnpdVEKu+ZhF9mt/mKrDHT1g2FK4u4s1lo4eMPwMyYBZxDimTbWbGqS04AWHEIETlzWFrZVZCzeuNmvRy+IQ1w/vvr2ly0C7kYp/HCW0PlvAGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**1. Five newest arXiv papers (diffusion models, by submission date)**\n- **\u03c0\u00b2-Flow: Analyzing and Improving \u03c0-Flow** (2612.15428), Park, He, Gu, Huang, submitted 2026-12-09. Few-step distillation that tries to keep sample diversity while matching DMD's visual quality.\n- **Quantum Reservoir Computing as a Denoiser for Diffusion-Based Quantum-State Reconstruction and Image Generation** (2612.15362), Franco et al., 2026-12-09. Uses a quantum reservoir as the denoiser.\n- **DIFFSCHED: Closed-Loop Semantic Computation Scheduling for Efficient Compositional Text-to-Image Generation** (2612.14925), Liu, Zhang, Wu, Wang, Lou, 2026-12-09. Adaptive compute scheduling for multi-object prompts.\n- **PCD: Reference-Free Detection of Impactful Hallucinations in Super-Resolved MRI** (2612.14903), Biyani, G, 2026-12-09. Not a diffusion paper; it came up in the search, so you may want to skip it.\n- **DACE: Dynamic and Adaptive Concept Erasure for Text-to-Image Diffusion Models** (2612.14849), Liu, Wei, Wu, Guo, Tang, 2026-12-09.\n\n**2. Hacker News, past week (low traction)**\n- \"Making Diffusion Go Faster\" (krea.ai blog), 2026-12-09: https://www.krea.ai/blog/making-diffusion-go-faster\n- \"Alibaba Cloud unveils HappyWan, a 45-second native audio-video diffusion model\", 2026-12-06: https://kling3.io/happywan-ai-video-generator\n- \"Run MiniMax-H3 with Only 4 GB of VRAM\", 2026-12-06: https://github.com/leejet/stable-diffusion.cpp/wiki/Run-MiniMax%E2%80%90H3-with-Only-4-GB-of-VRAM\n- \"Show HN: Sprite32 \u2013 Open-source diffusion model for 32\u00d732 sprites, from scratch\", 2026-12-03 (edge of the window): https://sprite32.com\n- \"The Bass Diffusion Model: Formula, Intuition, and Implementation in Python\", 2026-12-09. This is the marketing-adoption model, not generative AI: https://www.pymc-marketing.io/en/stable/notebooks/bass/bass_example.html\n\n**3. Most-starred GitHub repo**\n- **Comfy-Org/ComfyUI**, about 150.7k stars: https://github.com/Comfy-Org/ComfyUI. It is a node-based GUI and backend for running diffusion models, not a model implementation.\n- If you want a model library or codebase instead: **CompVis/stable-diffusion** has about 73.6k stars (https://github.com/CompVis/stable-diffusion) but hasn't been updated since June 2024. **huggingface/diffusers** has about 35.1k and is actively maintained (https://github.com/huggingface/diffusers).\n\n**4. Wikipedia: \"Diffusion model\"**\nIn machine learning, diffusion models (also called score-based or diffusion-based generative models) are latent variable generative models. They have two parts: a forward process that gradually adds noise to data, and a reverse sampling process that generates new data. The aim is to learn a diffusion process whose outputs resemble the training data. A trained model can be sampled in several ways that trade efficiency against quality.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

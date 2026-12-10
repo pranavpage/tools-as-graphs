@@ -1,0 +1,305 @@
+{
+ "request": "Hey, quick favor before the weekly upgrade run. I'm going through our dependencies and need a release check on two packages: django from PyPI and axios from npm.\n\nFor django, I need the latest version and the date it was published. Same for axios, plus last week's npm download count for it. And while you're in there, could you check whether the latest versions of both have any known vulnerabilities? If there are advisories, a quick note on severity and whether a fixed version exists would be really helpful.\n\nThanks a bunch, I'm trying to get this wrapped up before the upgrade window opens.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Hey, quick favor before the weekly upgrade run. I'm going through our dependencies and need a release check on two packages: django from PyPI and axios from npm.\n\nFor django, I need the latest version and the date it was published. Same for axios, plus last week's npm download count for it. And while you're in there, could you check whether the latest versions of both have any known vulnerabilities? If there are advisories, a quick note on severity and whether a fixed version exists would be really helpful.\n\nThanks a bunch, I'm trying to get this wrapped up before the upgrade window opens."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSxQUKEAgUGAI4AUIIdGhpbmtpbmcSDI/vZZ2CWXnnNFqVGBoMPIWF9HDXFunS3BSAIjDcUxZh8CyIYsP1QFkvizlq5o02FRvtfWHrZ0pn+xsPOvcJ0BEU3COO38TkG6KBLRAq4gSfpmjdu90NoRWedW02hGM2U8HIkJzROR+Wc3nXSXNRbJBu7LvyiCzdMowsHg+05AwjTKMOUKrVm3rwD7scXc1Q/bv5JM7K3jSufxOtb6jtTb68xtOjz2xri8gs1crlDd5Bc0xnhE9H9p53GsrCeCmKU+D5BtaNwO3GTDTSNyzgNCgieqGRSUxJvA7pU3WrKYwhqgOSQLzUZhFi9qugKsAohR86Njzv7mnJn9stB8FM8Yplz0TPnUili8fmXwVHWe52y6fcQRJIrzouourIOLckVLz62m2nObIoQTcREsTzqSYzj0faWFXD2E/M2pWo9ESMaape0M9mmRl9toGAx12MOmt564WolIpwmnEnOaNGuGvPtPqk/ELAoX/CalSaKQlIKzRg8npzGsO0fckntxdCGauM0FgE886iEB//BwuxR7PCoeE4rCWo+80xQwIy7JhYQ3HILpJh8rqWtG8JFsqy6S6kZsFAsfgcUGhrc2qybFpn+LkYcKum48GK3QCLgddQvRA+HlEFgtjaS+Ll27WA3tN3eBLDemPr2Wv8RbGzgBJXXjZjIfCIUa6yvl4ayqVwcMdY30FwQ7KA6PsVxuQfJlm+XeV6bXK9dblawhOHXqPZ2MAGZt/XF6BTpHyG5O3cVJIXjjG11P0nTGpdbM5Rx860qcNIOAuP/ItSMzjWEnEpI/JiBWbSyYV6Z2J1NhSMrOFhCaa/SbrrLcVw3r5PJqaPPLI/5eUP8W39FPcxT+kvEw08jVZWB++I6bpucYYhfiTXK0QsUCyxAX6F5uuS5LFyzyCQJRUZkbvpOEUWjG7kGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_013p4f8QJ3Q4HvAacyim7v2W",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "PyPI package latest version release date"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_015ffDNUfh9eBfR6H9cren5i",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "npm package metadata latest version"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01RMs4ws32cvhm5yttxhQ5Kp",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "npm downloads last week count"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_016Mz1cL4Fm4PYkMCuX3HLBZ",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vulnerability advisories database package version"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "pypi_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_get_release",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_list_versions",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_013p4f8QJ3Q4HvAacyim7v2W",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "npm_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "depsdev_get_package",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_015ffDNUfh9eBfR6H9cren5i",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "npm_downloads",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "quakes_significant_week",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "inventory_adjust_stock",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "analytics_request_data_export",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01RMs4ws32cvhm5yttxhQ5Kp",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "depsdev_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "depsdev_get_dependencies",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_016Mz1cL4Fm4PYkMCuX3HLBZ",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_015tXE7KEzGxwCqQBiKx8mF7",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "django"
+     },
+     "name": "pypi_get_package",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01HnwQf4RZxEvcwnJjNoCTAF",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "axios"
+     },
+     "name": "npm_get_package",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01JT6MyL5YhrgedwavNkKR9G",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "axios",
+      "period": "last-week"
+     },
+     "name": "npm_downloads",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_015tXE7KEzGxwCqQBiKx8mF7",
+     "content": "{\"name\": \"Django\", \"latest_version\": \"6.1.4\", \"released\": \"2026-12-02\", \"summary\": \"A high-level Python web framework that encourages rapid development and clean, pragmatic design.\", \"requires_python\": \">=3.12\", \"license\": null}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01HnwQf4RZxEvcwnJjNoCTAF",
+     "content": "{\"name\": \"axios\", \"latest_version\": \"1.22.0\", \"published\": \"2026-12-02\", \"description\": \"Promise based HTTP client for the browser and node.js\", \"license\": \"MIT\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01JT6MyL5YhrgedwavNkKR9G",
+     "content": "{\"downloads\": 154863569, \"start\": \"2026-12-02\", \"end\": \"2026-12-08\", \"package\": \"axios\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "id": "toolu_01RKnwpCnBLzNe1jkEJqCCXS",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ecosystem": "PyPI",
+      "name": "django",
+      "version": "6.1.4"
+     },
+     "name": "osv_query_vulns",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01JkdMEmBMvrvcCbrkxKF47o",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ecosystem": "npm",
+      "name": "axios",
+      "version": "1.22.0"
+     },
+     "name": "osv_query_vulns",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01RKnwpCnBLzNe1jkEJqCCXS",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01JkdMEmBMvrvcCbrkxKF47o",
+     "content": "[]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS3wcKEAgUGAI4AUIIdGhpbmtpbmcSDFAicKTEbYiuCzWUjBoMCvEJW2bfLNlddw+DIjAqjLRZjThnGyucGDe4KsiZ9uZ1qDSmobt9notmrucS8RGqVLylCFoGi2K6AocHhfkq/Aay3Rk2Y/Dmr85ib7XICHOvSNuAkvqODwGpHtm2s+YQfX1ugOVptmaTu37pa4ADc/E+euH6RNfvqWgLBCY7ohxYMC0SajdPy1eK/a1pQDQRBvu/4JXCk/ovLhuR0MKBzTwsZNgqTRHiaUqck70rNnuWnUrTexboohQXN0JSkeSmK2ZstvG2GT/rwbuZlKsHCmk6ZLjl2K50b7YgORB7XUTtGTk+d7PceKJJZspKF+Jj1A6+8XzotGeiEXtGkAq0imnAXrXMicRgt1CleS/jzEvWZZ6kN1WIMrNGTJalZkO7p3N0IGoc6JHBy7Ngi/bS6EhaWoyFZkUlJUai4+fm+0fpRV2fjSM9at2QAU6NHwaDQDEstjXWaL5mOmb9tRn/VboQ2VD50WwOCsuBeasGu7qe4MqkcajrYPIpJLfI8BbzguTcKY+Q5pFMjOFaY9oR8/m7DnSYVAo3K79y/g/gUctTI35byt8XZpXm2CbEZwbj48TXg+p2eBpDbMrHt36R2N1kiXgkPEijcKS50GcbYAttgHEby5tiedFG6bvKZGt0mOl1/kbbTEFaNEoMxgjP8jmplHCG6029+3+6f1+uYuCtnl51HVenuc6dcoxnKFVzT1jcRbNnyAXKEa1y2sww7OAqie/PsjXYhlUdpcfo9q32tiNzBaoXAI7mgG2rj2nFHNNIYPL9b7G6mNu/ktzcftaaAjCUUuTkXtWB2Rxi0iaMwoof2biF7eCXZp6yWTmn+vsTUWK2RVgizHJB4LL1UkwmFx0uflleoWJe/xkotJ0G5TRkQ5XKIkAayhwgRCBLhS/GFOSPflv+zKx7ScpukM4hRPM/VocXaW82+TBToyuyy+8PhqWUKGGOHbkkDjnRS923m3zyTYiJqAomI1huL4cJSjG4qkI8tUkwdngz3jy7vb+Zu12mYg+JMzd7i27JSkIkk/O06TIPhtkG/0++4EwBG7tuIEKp7bFnSveTORGQzKiAYBneQ63ZvX4PBRogB4ESH5oThnOChEbtIM3pBP4bkmfUzGZQRiojt6/lRCCC0Pjp5eXe2njlYuBPuy5zE6iSIljiz7BxW2nmB1ZTq+OG2D6AjDZplrgbb6CkAUYlBHwCPLZIi4d5aDWbtrTsefarQzjXXExRgutTxg1y9nAFgOQDn7n+LSuqOlWkZ0q544M2AVcSbgZqo8RWGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Both packages look clean on the latest versions.\n\n**Django (PyPI)**\n- Latest version: **6.1.4**\n- Published: **2026-12-02**\n- Requires Python \u22653.12\n- Known vulnerabilities (OSV.dev): **none found**\n\n**Axios (npm)**\n- Latest version: **1.22.0**\n- Published: **2026-12-02**\n- Downloads last week (2026-12-02 to 2026-12-08): **154,863,569**\n- Known vulnerabilities (OSV.dev): **none found**\n\nNo advisories means no severity or fix notes to report. OSV returned no records for these exact versions, but it isn't exhaustive, so a quick check of the GitHub advisory database before the upgrade window would be a reasonable extra step.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

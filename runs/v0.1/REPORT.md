@@ -11,13 +11,13 @@ Full tables: [`analysis.md`](analysis.md). Per-run traces: [`traces.jsonl`](trac
 | | |
 |---|---|
 | Benchmark | tau2-bench repo (tau3 lives there), `main` at `d9222900` (Dec 7, 2026; package version 2.0.0), text half-duplex, `base` split |
-| Harness | tau's own runner (`run_domain`) with a custom agent [`tgraph/agent.py`](../../tgraph/agent.py). Harbor was not used (see §5) |
+| Harness | tau's own runner (`run_domain`) with a custom agent [`experiments/tau3/agent.py`](../../experiments/tau3/agent.py). Harbor was not used (see §5) |
 | Domains | airline, retail |
 | Tasks | 20 per domain, a seeded random sample (seed 0) of tasks with ≥1 expected assistant action ([`task_selection.json`](task_selection.json)) |
 | Attempts | 2 per task per condition. 4 conditions × 40 tasks × 2 = **320 runs**, none lost |
 | Concurrency | 5 sims per process, 3–4 processes (15–20 sims in flight) |
 | Agent / user model | `anthropic/claude-haiku-5-5` for both |
-| Scoring | tau's evaluator and its default judge models, routed through OpenRouter because the local OpenAI key is expired: the NL-assertion judge `gpt-5.4-mini` (part of the retail reward) and the communicate-info judge `gpt-5.5` (part of the airline reward). The runs were first scored with tau's built-in `substring` scorer for communicate-info. The saved airline conversations were then re-graded with the `gpt-5.5` judge ([`tgraph/rescore.py`](../../tgraph/rescore.py), output in [`rescored/`](rescored/)); no conversation was re-run. Only 3 of the 20 airline tasks (3, 11, 18) include communicate-info, and the judge agreed with substring on all 24 of those runs, so no reward changed |
+| Scoring | tau's evaluator and its default judge models, routed through OpenRouter because the local OpenAI key is expired: the NL-assertion judge `gpt-5.4-mini` (part of the retail reward) and the communicate-info judge `gpt-5.5` (part of the airline reward). The runs were first scored with tau's built-in `substring` scorer for communicate-info. The saved airline conversations were then re-graded with the `gpt-5.5` judge ([`experiments/tau3/rescore.py`](../../experiments/tau3/rescore.py), output in [`rescored/`](rescored/)); no conversation was re-run. Only 3 of the 20 airline tasks (3, 11, 18) include communicate-info, and the judge agreed with substring on all 24 of those runs, so no reward changed |
 | Wall time | ~45 min for the batch (18:34–19:20 IST), plus a ~10 min pilot. Sum of sim durations: 184 min |
 | Cost | **Kept runs: $5.06** (agent $4.25 + user sim $0.81, from token counts at $0.10/$0.50 per M). **All-in estimate: ~$10** (see the cost note below) |
 

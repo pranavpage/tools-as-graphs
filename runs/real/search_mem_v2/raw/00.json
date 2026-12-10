@@ -1,0 +1,367 @@
+{
+ "request": "Morning. Got a reading group in a few hours and need a quick brief on retrieval-augmented generation (RAG). Please pull:\n\n1. The 5 newest arXiv papers on RAG. Titles, authors, submission dates, and one line on each.\n2. Hacker News stories about RAG from the past week. Titles, links, points, and comment counts if you can get them.\n3. The most-starred GitHub repository for RAG. Name, URL, star count, and what it does.\n4. A short Wikipedia summary of \"Retrieval-augmented generation.\"\n\nKeep it tight. I'm reading on my phone on the way in.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Got a reading group in a few hours and need a quick brief on retrieval-augmented generation (RAG). Please pull:\n\n1. The 5 newest arXiv papers on RAG. Titles, authors, submission dates, and one line on each.\n2. Hacker News stories about RAG from the past week. Titles, links, points, and comment counts if you can get them.\n3. The most-starred GitHub repository for RAG. Name, URL, star count, and what it does.\n4. A short Wikipedia summary of \"Retrieval-augmented generation.\"\n\nKeep it tight. I'm reading on my phone on the way in."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS/QQKEAgUGAI4AUIIdGhpbmtpbmcSDO4aotYzCgjfvYSgrBoMzVUMXzmWuH4eiwm+IjAFpbnVs5sYJdKG+oD+Xt2EqwihdM7xGLhaUZzZnk3ObN76TA77wJtdIDvZzNV800AqmgTDQiSyuzNdOz6HdNVEfDIT3riCe69p3GioK+Rava5N+XmExdvQgoOHqKZDewrUpjCyM1kFMyP+ZZYpjDKZ007hUEAtZKVe7VLGFRYCyrkWvw2FtKTQtdFmYIjZrxCWHUyUkJOGL/q3RFuUp0h+96hsUAIxT0OHfbLC2tXrRWaMnGi18UKTiknbBOteHwGG9ZKsJn1xNuWbYZRWba+rKNMccj5DrkcE8MF3M9aRYlJuaDwqLgjf6+WZuZAe9ZqYUxCTfPF3qHGaKXOKxIOQq+mNLI+YG+ZHJCFaL1FI1RW3O/15RdfZOSuh1cpNpFlF4oPD2KaveXXx1FVHs4pgxpnshjg5lnGcP/9UJw1YSbSMFpVl/e5qD7ukntLFhFzOQBHprw89rlCbQwLob70t0tpdVlWfbsDnhSClEpi57QVNx5xGSthavyMm3xGfGXqn7zvGmIb1S4GQ0fTpvHvt/Kpt6zFuDJWsKtWtLwtfu24slsk8OOBeJ/scrUT3C6krzrfZPNzz5EKMhddI6inkUDAyNP7M7K0RWzEveXGWuHx6AEmx/AxMsrlC8K4ZTfl1QrZUq3Ke4lwO7+Tt4Y6XyFi/PqDGKaCOfmhku5OowPmI1UWs0SZnV+dgqnGa8UDmmvkQeKPexZF72dybiB3hIUO24BQaEBeqypzmKN5/GkmlFQgOyc/SYSLDWkYcXaoFrxBKy/gOBiI1I2vKGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01SoLBs7EVKWwRZPMKV7yRwX",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01Wam5wmbENkD7pkdj1uiqMT",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01EtM2FddrUxXgFSoV9w3PJq",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01LX9kj1tswn9VcFdae4vckD",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01SoLBs7EVKWwRZPMKV7yRwX",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01Wam5wmbENkD7pkdj1uiqMT",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01EtM2FddrUxXgFSoV9w3PJq",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01LX9kj1tswn9VcFdae4vckD",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01SZHRv3dNvSF2iJxyeeBNc2",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "retrieval-augmented generation",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_015hjtueVEnhdHkxwyFp3jwg",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "RAG retrieval augmented generation",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01WTaooxDiag53rjz4CS7p4z",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "retrieval-augmented generation RAG",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01DPSbqeMERXf1BucDGZYqm6",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Retrieval-augmented generation"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01SZHRv3dNvSF2iJxyeeBNc2",
+     "content": "[{\"id\": \"2612.15364v1\", \"title\": \"DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation\", \"published\": \"2026-12-09\", \"authors\": [\"Renugadevi N\", \"Vignesh Kumar Kembu\", \"Antonino Nocera\", \"Mitul Bhavesh Sheth\", \"Vinod P\"], \"abstract\": \"Large Language Models (LLMs) Retrieval-Augmented Generation (RAG) grounds LLMs in domain-specific knowledge bases, but introduces severe security vulnerabilities along the document supply chain. Existing security studies often evaluate isolated attack techniques, rely on rigid binary metrics, or assume unrealistic privileges such as access to model weights or pipeline code. To address these limita\\u2026\"}, {\"id\": \"2612.15075v1\", \"title\": \"Graph-Based Evidence Retrieval and System 1 Decisions for Insurance Question Answering in Persian and English\", \"published\": \"2026-12-09\", \"authors\": [\"Mohammad Reza Rasouli Sadr\", \"Maryam Abdolali\"], \"abstract\": \"Insurance question answering often requires combining coverage clauses, exclusions, and benefit tables. Building on prior work on cross-references in legal retrieval, we construct two evidence graphs for Iranian regulations and Singaporean policy wordings and develop a 400-question benchmark, with 200 questions per corpus. We compare four retrieval-augmented generation pipelines. The baseline (P1)\\u2026\"}, {\"id\": \"2612.14996v1\", \"title\": \"CompassRAG: Navigating Multi-Turn GraphRAG with Dynamic Evidence Memory and Retrieval\", \"published\": \"2026-12-09\", \"authors\": [\"Yucan Guo\", \"Saiping Guan\", \"Miao Su\", \"Long Bai\", \"Zhongni Hou\"], \"abstract\": \"Graph Retrieval-Augmented Generation (GraphRAG) facilitates multi-hop reasoning by exploiting relational structures among entities and passages. Recent advances in agentic RAG highlight the benefits of iterative retrieval and reasoning, motivating the extension of GraphRAG to multi-turn settings. However, existing multi-turn GraphRAG methods face two limitations: evidence from earlier turns is oft\\u2026\"}, {\"id\": \"2612.14920v1\", \"title\": \"Automated Arabic Employment Contract Compliance Review under the Saudi Labor Law: The AraEmpCont Dataset and a Comparison of Fine-Tuning, RAG, and Hybrid LLM Approaches\", \"published\": \"2026-12-09\", \"authors\": [\"Lulwah Al-Harigy\", \"Hana Al-Nuaim\"], \"abstract\": \"Many organizations lack affordable legal expertise to review employment contracts for compliance, and manual review is slow and error-prone. To our knowledge, no prior work has addressed automated compliance checking of Arabic employment contracts under the Saudi Labor Law, and no dataset exists for this purpose. We introduce AraEmpCont, the first publicly released LLM-generated (GPT-4.1) dataset \\u2026\"}, {\"id\": \"2612.14861v1\", \"title\": \"SpreadRAG: Evidence Spread as a Difficulty Axis for Multi-Evidence Retrieval\", \"published\": \"2026-12-09\", \"authors\": [\"Sahngmin Yoo\", \"Sehyun Kwon\"], \"abstract\": \"Multi-hop retrieval-augmented generation requires retrieving complementary passages within a limited top-K budget. A single-vector dense retriever ranks all passages from one query direction, even when the required evidence lies far apart in embedding space. We quantify this dispersion using evidence spread, the minimum angular radius of a spherical cap enclosing the gold-passage embeddings for a \\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_015hjtueVEnhdHkxwyFp3jwg",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01WTaooxDiag53rjz4CS7p4z",
+     "content": "[{\"full_name\": \"infiniflow/ragflow\", \"stars\": 95383, \"description\": \"RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.\", \"language\": \"Go\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"HKUDS/LightRAG\", \"stars\": 41093, \"description\": \"[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"microsoft/graphrag\", \"stars\": 36988, \"description\": \"A modular graph-based Retrieval-Augmented Generation (RAG) system\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"NirDiamant/RAG_Techniques\", \"stars\": 30697, \"description\": \"This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutorial.\", \"language\": \"Jupyter Notebook\", \"updated\": \"2026-11-02\"}, {\"full_name\": \"SciPhi-AI/R2R\", \"stars\": 8132, \"description\": \"SoTA production-ready AI retrieval system. Agentic Retrieval-Augmented Generation (RAG) with a RESTful API.\", \"language\": \"Python\", \"updated\": \"2025-11-07\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01DPSbqeMERXf1BucDGZYqm6",
+     "content": "{\"title\": \"Retrieval-augmented generation\", \"description\": \"Type of information retrieval using LLMs\", \"summary\": \"Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries. These documents supplement information from the LLM's pre-existing training data. This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data. For example, this enables LLM-based chatbots to access internal company data or generate responses based on authoritative sources. The technique was first proposed in 2020 and has since become a widely adopted approach in modern AI systems.\", \"url\": \"https://en.wikipedia.org/wiki/Retrieval-augmented_generation\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS4wgKEAgUGAI4AUIIdGhpbmtpbmcSDCkW+c0BBO/KDKdnEBoMZir1MTu1iUo8UrIlIjD8eAr1yulzS/tNEQpTKYoIezNL4pcrDcN53iV8fONZz21AtsgSrT9pL09rjJsyXt8qgAi1o0nuyd9Ck4z39xqvNaFf5AtPSmJTZapFbtJnVA5hetdKE0F2Y4aPwLLtL3OtEi8RnSUw7h1/m3n8MPJDdUiZH0JsmsZvvHLCyCW0kyIGF1KcbgaDu7igZzPAtMoMi076jGAPyxR9DNaqkBbAn5s/hSZ2l2yrBtLE/7wo+CcluSQIvgw/kDuiYeugoVJTp9bn3LEZtoaTUzmCeOj3zk47FLdb6+9FLZM+ajDBA6QvOfBHcBV7oXRC6Yoimlg7G0tp+BEAFc4zMeO1ORGCi/qoS3HGzdnkTxEn1g3vLVtDwyZB1A3R6vEYGCuWjQU5QIa1yDMsC50OzAbhM16vIKHeumVyrfFflrshoLF3pb+PPBHRTnzsBqWYzlRp9u8IB7TRrXGwDY96fAha9vNXPakQHk8tjXT7Th9MD7c7OI2Qwm/xMOGQPLaaVrNFHSYqAoz683E0BPTMbp6MV5Zyq3RhM2bOWhTOpSMVlhsfj/pLBdRhDWokJTziGqsI4Tyb5rTUmLC1k3CnH9ysCjBs5gkFFQT2ruDDI3Z3yLfm8gv58saU1R3R8aUyMC6j95K7lkvDvRWJ/jdI+coz50UK911NgfkGq1SIEdMRlsuwkzWCS6nepHWiHdPP7JTBHMpFijsLAEYlxkiFvgBgh1ub4VGdobzsIRL81ISdtO8eRw5ZdLEej5TQOc0W63zENZJj/I0gErmVviqHzOBkIvzYNkGkaSRgtbEcUMQaijJmw7QcyC+5Op5r+B4tsnuq5JlmLqSQeEbCbZJEcn6F+VKnX4e7BQO4d55gNn0a6kWR5NFbtmonhLRpafw76KzsGaY98OmtylZg9ycN5JEpVzbN3ucZv9Vpn2esIRxTFdmytEwCkmvKqzDbbriZdbxbzeDwomBh5at8BeecnPGUl+YHK2F/sPufmh6IidsONURd3CNpG9YSB5mS8lsHuTb9IL3BhTnK/3gbrLyEPa3hB8GlDyRGL8Chc8EhOnvDLwmZaIkas4lmsXlQwwd23stp1Ykmdvd+9UyhWNXKam+HM82tDnHbDkUWNH4q9SJe28rxLPGA6ytXWzo2cT9eVWJg8RKoS96HifKm+wV94tnqEfdcTGfEljSwr6agsPIxb0/NovSTLQapCFWbzbXAEDLouS5Qon4bHq1sfueYSM95tApq5e/NeBPLZ7sldlja9hWSfZmuFFMestl7LCRiUX1lh0FSCwiTY5L5K6rj1LPsbZJoe34K+nUrO7CsZ5Zl0V3X4KkozHFRppItoa4a3olXkc4E/5G1iWRSvrp6BK8oFkr0hiOw48/j+O1oTxn3qIP2Vrg0x2TlT92vZy+DNdEGynrUBJl3gvIWd88vgj3fv/suL5MAGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01TMwHEE7jnfWpj56q9MKNsN",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "RAG",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01NYqnuoQctNEcaF4gqkd6QK",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "retrieval augmented generation",
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01TMwHEE7jnfWpj56q9MKNsN",
+     "content": "[{\"id\": \"50834347\", \"title\": \"Race AI Labs \\u2013 An end-to-end AI platform for scientific research\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://www.raceai.tech/\"}, {\"id\": \"50834254\", \"title\": \"The weird things AI agents did on my website\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://tornikeo.com/the-weird-things-ai-agents-did-on-my-website/\"}, {\"id\": \"50834222\", \"title\": \"Show HN: Engram \\u2013 Agent-maintained Markdown knowledge graph in Git\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://github.com/kasimlohar/engram\"}, {\"id\": \"50834099\", \"title\": \"Dragos identifies Turntag, likely AI-assisted malware, in water utility attacks\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://unbiasedheadlines.com/article/dragos-identifies-turntag-simple-and-likely-ai-assisted-malware-used-on-300\"}, {\"id\": \"50834079\", \"title\": \"Why Nvidia's Business Interests Align with Open-Source AI (Eric S. Raymond)\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://twitter.com/esrtweet/status/2130063069682290955\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01NYqnuoQctNEcaF4gqkd6QK",
+     "content": "[{\"id\": \"37261198\", \"title\": \"How do domain-specific chatbots work? A retrieval augmented generation overview\", \"points\": 136, \"comments\": 37, \"created\": \"2023-08-25\", \"url\": \"https://scriv.ai/guides/retrieval-augmented-generation-overview/\"}, {\"id\": \"44364216\", \"title\": \"Retrieval Augmented Generation Based on SQLite\", \"points\": 88, \"comments\": 10, \"created\": \"2025-06-24\", \"url\": \"https://github.com/ggozad/haiku.rag\"}, {\"id\": \"38856980\", \"title\": \"Retrieval Augmented Generation for New Orleans City Council Transparency\", \"points\": 87, \"comments\": 46, \"created\": \"2024-01-03\", \"url\": \"https://eyeonsurveillance.org/blog/rag-for-new-orleans-city-council-transparency\"}, {\"id\": \"38491251\", \"title\": \"What Is Retrieval-Augmented Generation a.k.a. RAG?\", \"points\": 84, \"comments\": 29, \"created\": \"2023-12-01\", \"url\": \"https://blogs.nvidia.com/blog/what-is-retrieval-augmented-generation/\"}, {\"id\": \"37081077\", \"title\": \"Using Retrieval Augmented Generation (RAG) to clear our GitHub backlog\", \"points\": 52, \"comments\": 7, \"created\": \"2023-08-10\", \"url\": \"https://docs.sweep.dev/blogs/sweeps-core-algo\"}, {\"id\": \"43208096\", \"title\": \"Enhancing Frame Detection with Retrieval Augmented Generation\", \"points\": 37, \"comments\": 12, \"created\": \"2025-02-28\", \"url\": \"https://arxiv.org/abs/2502.12210\"}, {\"id\": \"40210410\", \"title\": \"RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation\", \"points\": 33, \"comments\": 3, \"created\": \"2024-04-30\", \"url\": \"https://arxiv.org/abs/2404.12457\"}, {\"id\": \"38558794\", \"title\": \"Canopy is an open-source Retrieval Augmented Generation (RAG) framework\", \"points\": 16, \"comments\": 3, \"created\": \"2023-12-07\", \"url\": \"https://github.com/pinecone-io/canopy\"}, {\"id\": \"39964438\", \"title\": \"Why SQL for Retrieval-Augmented Generation (RAG)\", \"points\": 16, \"comments\": 0, \"created\": \"2024-04-07\", \"url\": \"https://myscale.com/blog/why-sql-for-rag/\"}, {\"id\": \"43611057\", \"title\": \"AutoRAG: Managed Retrieval-Augmented Generation on Cloudflare\", \"points\": 8, \"comments\": 0, \"created\": \"2025-04-07\", \"url\": \"https://blog.cloudflare.com/introducing-autorag-on-cloudflare/\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS6QkKEAgUGAI4AUIIdGhpbmtpbmcSDCcO+EQFZ6cPcMfBlxoMMPN5vjp8RKzNZufpIjBS3iTMlochmg6jkCZkY30LF//eh5hiygRRt6+B3nYp8qG19x4Dko0QQwV3m1jIVfUqhgnSqeTxcYuj+X2iwHj7jYxcZyNqjnqQvtn+r38v3EQdn8p4D2VkadxsZzxtFHn0pVrDnfklgq06zgjSFtKgRJSlMdr3DGZHslrEuOx0LKCjF1PqYn6tqDgYocF5AwrhtNUlc6dTAJOzU+/O1NChHQBqb2qzzFwKeAiDO538fEHqfeZ2Q2JsEh2nC7+KwiaTBbAwwyAML7NqCT6j/kDNv3nNCoHvDKnxgcNDLAQpVAPz6PR+EUuhGrEfy/aUKttOyHF6mymWTc/GSvtxVX67fUndXCAoyzE0x8EpSR8qv3ADLNBbdVOGCi7sx7FH5uXp8GLDHgNwrKjPNxRGAA7XMnN80VjecfBsJli3cW3rDvzd1G4VCyiWdGyhkdgILkY5TBkT97fheZ+aUeHxCRLw46lPUKX/fyJygtrvMiOSGOwxqjO78YIkFagjGJNBnt1kMTpoK3wR9G6hG9GfslrbRmNl14WB+f9Bzhx/bJYC6zn+PZ/WrXjuH2L2xCgXDWv7xiSikjCSYz1jfsvgFd9r6hqwIL5OtHoAYDBOHLYltphrbh0kn7Hto1n3dkdK1ZG7O5INLeKo1TZoUNGyVk8OdERFXY5H4tK2EEAjRqyWUZv8jz97WpEniqVMif9KDd5DPrciW6+cUPVGSMAVu7KEYGqDyRb1NKqjidDjGm9Db1o5r8Dq3jPmoI5tMMsQLkbh7PR7kGR7fAhHc0UEnJFsTyQR4rMo2ibKtLETe4IUhwHa0erD6+vuYn7IDoDGGlf/1CNb3FEMuDOJ0WxNcR4NhRuRJfT+A65q230IPzFlUXWB6c+UKUwBPD0rCh6Sj/sqTW+pd1qnUp5KKJiA8zp8wfi7GP8xDP5WKQ8e7mBjDGHm7ud9T+7l3ZOHtDy2UY25ZHw3XBUzYx8iPj9sun1qettkKyxOo4xlPRIyK2V7bZ9p1ue1maeRgS8gRt7CMmoBEGAvc/OAf0wq06SCcHPx5dv4QlhPc6g5SoqhpDA5qObZImDSnde5jOCajRJnD3enqaNgkHXj51RJA5LyTQo73tNPx+Rn+T7BVI3BsxJ8SVBCumhlEz1gS5UEK0P9Lbw9UWCIhwaSwGLGNAYZ43oddAkhO5/ojQTHtfMlzG2T1+5jWpNMIs6Hdv9wlAhnP49E68KpFTqDCKYUq7fbi5a8Hp2eIo6mM16SkbmwnJfbEVAzTCZJVB4cpRb0L2whhaY3744LojuTvanvoBPxIL1j4wOjBrZ1ULc4ciRM2gv9JjrzSLu1qLU2WdgLaefenmv8KZUnXbXRT/ZHEI+XufOIu1ns9G1uzV4Pm4GaCIdYJfsHnE8UqaAE0WsI6Yf2L5aK+bNz6u8s9wSEBwpLIHJX8tH6RnSjUTSqq9m6tXn4iakeY4+RGMP7ieTGUsiJuxHSEFdBUAkMjYZq1+BT7cEBYRnCh0PWwvb7zrEAQ0TOjJFHHRrzwzKM03jgwXXGCSHcH4V8FVhYtwnQiUH+aESOW91jSkNkUtqCA25Qj80/ke4FaWtrw04do45QBNG3Na/1kr05LYxRZUoYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01JPUMNXUyswZpt9fg2F8NtF",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "retrieval augmented generation",
+      "since_days": 7,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01JPUMNXUyswZpt9fg2F8NtF",
+     "content": "[{\"id\": \"50795837\", \"title\": \"Search, Vectors, and Retrieval-Augmented Generation\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-07\", \"url\": \"https://stochastic.blog/search-vectors-and-retrieval-augmented-generation/\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**1. Five newest arXiv papers on RAG** (all submitted 2026-12-09)\n\n- **DP-RAG: Dual-Database Document Supply-Chain Poisoning in RAG** (2612.15364), Renugadevi N, Vignesh Kumar Kembu, Antonino Nocera et al. Shows how RAG document pipelines can be poisoned via the document supply chain.\n- **Graph-Based Evidence Retrieval for Insurance QA in Persian and English** (2612.15075), Mohammad Reza Rasouli Sadr, Maryam Abdolali. Compares four RAG pipelines over graph-structured evidence for insurance questions.\n- **CompassRAG: Multi-Turn GraphRAG** (2612.14996), Yucan Guo, Saiping Guan et al. Extends GraphRAG to multi-turn settings with dynamic evidence memory.\n- **AraEmpCont: Arabic Employment Contract Compliance** (2612.14920), Lulwah Al-Harigy, Hana Al-Nuaim. New dataset for Saudi labor-law compliance, comparing fine-tuning, RAG, and hybrid approaches.\n- **SpreadRAG: Evidence Spread as a Difficulty Axis** (2612.14861), Sahngmin Yoo, Sehyun Kwon. Argues that evidence spread in embedding space makes multi-hop retrieval harder.\n\n**2. Hacker News, past week**\n\nOnly one story matched: \"Search, Vectors, and Retrieval-Augmented Generation\" (stochastic.blog, 1 point, 0 comments, Dec 7). The other hits from the week were off-topic. Older RAG threads exist, such as \"How do domain-specific chatbots work? A retrieval augmented generation overview\" (136 points, 37 comments, 2023), but those aren't from this week.\n\n**3. Most-starred GitHub repo for RAG**\n\n**infiniflow/ragflow**, about 95,400 stars (Go). https://github.com/infiniflow/ragflow\nA RAG engine positioned as \"agent-native\" context infrastructure. Runner-ups by stars: microsoft/graphrag (~37k), HKUDS/LightRAG (~41k), and NirDiamant/RAG_Techniques (~31k).\n\n**4. Wikipedia summary**\n\nRAG is a technique that lets LLMs pull in information from external data sources before answering. The model first consults a specified set of documents, which supplement its training data. This lets it use private, domain-specific, or up-to-date information, such as a company's internal data. The technique was first proposed in 2020 and is now widely used.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

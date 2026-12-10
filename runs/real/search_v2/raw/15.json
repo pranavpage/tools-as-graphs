@@ -1,0 +1,282 @@
+{
+ "request": "Research brief on mixture of experts models: the 5 newest arXiv papers on it, Hacker News stories about it from the past week, the most-starred GitHub repository for it, and a short Wikipedia summary of 'Mixture of experts'.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Research brief on mixture of experts models: the 5 newest arXiv papers on it, Hacker News stories about it from the past week, the most-starred GitHub repository for it, and a short Wikipedia summary of 'Mixture of experts'."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSsgUKEAgUGAI4AUIIdGhpbmtpbmcSDA8MaFZRBLVfWa82FhoM2DqCmzu2yc0hN5QtIjCpdxMxfjXcaKw65p04jrGru8P8lqoiNmxCh2jmnV2yBDnPoab26xll+Vmm6NxT8goqzwSxc5szq88g2gwZMHRwvbde8jyPUz+0m0ltxn5yd1pAMbPv0FJwTaRxXzL0W5r2ylLANgH0Hm4kFgyKh013hXpe6RNFkyWO2vDefGMWGt1efkQ7+CtFNrb5Egnr37fp2cwJt5WcR1ZqlmrPsIvnlQUV7F7rtAqc/CBMZsUmJGs9aBBg1VFusgvM0CZyIbarP+8V8GhCkVddKtALWY6WvifZ2ssJjsmHiSQIOe0LYS1FzDKSI6YhR4wXgt47LA9f9rCI9sPvZ33cQqJZujnzYmqAAbjx/M+2EGeWgYykekQVRxDaeQwj5r86391DD73vrPoEHCIqZegHDEYxgQ0mStt/yTdJ0LQzVExPQhCni2QF0+nMHO1Mwl2x7kc1Cwinmg3ECTY2UiXCFdhX3yxEnYJ6fwAc4ILYcs07ehfPy20qR6NbzlKDYmp67eWgOJOkvVrhB8ijqSEvFI1JSaRDFpe2Tchiu3EhafdHpXF+OLbTqW91O2jHqrimnM5y4OlqhLvvjCdr26ZVF40Ujbr0y+P53ne2Gqjqo8yKAHhWirIIy9JTuod4p99I17DmBp9u4TXGsYmiD6tCIZQG0nJs7BUVbexZNolXy0xFkDMyK+Mx66DV1uUt4NjNH1gynDHx/xtjKL3wLrnX70FZZWeb4DRRi0FlaLIt4eUoEk9i24IKXUK9Bsaav2/HxyICSmJZiD6cpHZTeb27h6RRJOh1idNrFb19GkKZX/6F0yElOytlqBOILdp9utWesRPAAWNyaZzIkjJDJTvU/pptRnc1hkQYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01EyYAikXh25QrdNR2kErm8d",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01Jnt6YT79JQdf96TAfqaPWq",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01T5pHeaEYgCRC4T3RkdzQ2U",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01M8n2Ft6ocuCsSe4anxLuY3",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01EyYAikXh25QrdNR2kErm8d",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01Jnt6YT79JQdf96TAfqaPWq",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01T5pHeaEYgCRC4T3RkdzQ2U",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01M8n2Ft6ocuCsSe4anxLuY3",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01Qby6jghLn1nGaod7ZTNimr",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01WRA8z6N5KBEVbyXf1cUK7J",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01MMmBZs6uP4zPvSzjmnyAY7",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_013vNBnV6JTdoyhAeSLzZLdr",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Mixture of experts"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Qby6jghLn1nGaod7ZTNimr",
+     "content": "[{\"id\": \"2612.15224v1\", \"title\": \"DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training\", \"published\": \"2026-12-09\", \"authors\": [\"Zhixin Wang\", \"Junwei Chen\", \"Lantian Zhang\", \"Hanning Wang\", \"Zhaocheng Li\"], \"abstract\": \"Modern foundation models combine mixture-of-experts (MoE) layers, diverse attention mechanisms, multimodal encoders, and million-token contexts. Training them requires fast architectural iteration and high cluster throughput. Exposed communication stalls computation, while overlapped collectives can contend with computation for streaming multiprocessors (SMs). We present DModel, a distributed trai\\u2026\"}, {\"id\": \"2612.15211v1\", \"title\": \"Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training\", \"published\": \"2026-12-09\", \"authors\": [\"Zhuoru Ma\", \"Jiahao Zhang\", \"Chuijing Zeng\", \"Jinyuan Li\", \"Xiaoling Zhou\"], \"abstract\": \"Variable-length multimodal Diffusion Transformer (DiT) training has no single notion of \\\"sample size.\\\" Joint sequence lengths in one step span over an order of magnitude across resolutions, frame counts, and modality mixes. Quadratic FlashAttention, subset-routed Mixture-of-Experts (MoE) compute, per-tier piecewise activation memory, and the Ulysses-to-Ring shift in 2D Unified Sequence Parallelism\\u2026\"}, {\"id\": \"2612.15200v1\", \"title\": \"LORE: Learning to Omit Redundant Experts\", \"published\": \"2026-12-09\", \"authors\": [\"Haoyue Tan\", \"Shengnan Wang\", \"Youhui Bai\", \"Ping Gong\", \"Xiaoyang Li\"], \"abstract\": \"Expert pruning reduces the memory footprint of Mixture-of-Experts (MoE) models, but directly removing experts can degrade performance when the remaining experts are unprepared to take over. Rather than merely identifying dispensable experts, we aim to make experts dispensable through adaptation before pruning. To this end, we introduce LORE (Learning to Omit Redundant Experts), a framework that tr\\u2026\"}, {\"id\": \"2612.15161v1\", \"title\": \"Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation\", \"published\": \"2026-12-09\", \"authors\": [\"Hiromu Nishiuchi\", \"Tazro Ohta\"], \"abstract\": \"The 188 GB 8-bit version of the Qwen3.8-Flash-Next mixture-of-experts model exceeds the 128 GB of unified memory on a DGX Spark. Each token uses only a fraction of the experts, but fetching them from SSD can leave the GPU idle. The CPU and GPU share DRAM bandwidth, and a second copy of an expert displaces another. We implemented a single-copy expert tier in the Strata engine. During decoding, each\\u2026\"}, {\"id\": \"2612.14951v1\", \"title\": \"SmartNIC-Accelerated Object Access for Distributed NVMe Storage\", \"published\": \"2026-12-09\", \"authors\": [\"Nehal Baganal Krishna\", \"Kenny Albes\", \"Daniel Lohmann\", \"Amr Rizk\"], \"abstract\": \"Distributed applications increasingly rely on NVMe SSDs to store large collections of objects, making efficient data movement between storage and the network critical to application performance. Applications such as volumetric video streaming and Mixture-of-Experts (MoE) inference exhibit this access pattern, requiring efficient translation of network-level object requests into SSD operations. Con\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01WRA8z6N5KBEVbyXf1cUK7J",
+     "content": "[{\"id\": \"50822260\", \"title\": \"Show HN: A modeling kernel for architecture based on paper surfaces, built solo\", \"points\": 15, \"comments\": 3, \"created\": \"2026-12-09\", \"url\": \"https://commonplace-technologies.github.io/kernel/testbed/\"}, {\"id\": \"50809364\", \"title\": \"Show HN: A program for researching one-dimensional cellular automata\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-08\", \"url\": \"https://kypaku.github.io/pages/ca2026/\"}, {\"id\": \"50808488\", \"title\": \"Ask HN: Feeling stuck as a senior dev in the AI era\", \"points\": 6, \"comments\": 7, \"created\": \"2026-12-08\", \"url\": null}, {\"id\": \"50807715\", \"title\": \"Ask HN: Software is music, what is a live concert?\", \"points\": 5, \"comments\": 6, \"created\": \"2026-12-08\", \"url\": null}, {\"id\": \"50747624\", \"title\": \"MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model\", \"points\": 569, \"comments\": 206, \"created\": \"2026-12-03\", \"url\": \"https://github.com/MiniMax-AI/MiniMax-M4\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01MMmBZs6uP4zPvSzjmnyAY7",
+     "content": "[{\"full_name\": \"deepseek-ai/DeepSeek-VL2\", \"stars\": 5422, \"description\": \"DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding\", \"language\": \"Python\", \"updated\": \"2025-02-26\"}, {\"full_name\": \"deepseek-ai/DeepSeek-V2\", \"stars\": 5056, \"description\": \"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model\", \"language\": null, \"updated\": \"2024-09-25\"}, {\"full_name\": \"PKU-YuanGroup/MoE-LLaVA\", \"stars\": 2319, \"description\": \"\\u3010TMM 2025\\ud83d\\udd25\\u3011 Mixture-of-Experts for Large Vision-Language Models\", \"language\": \"Python\", \"updated\": \"2025-07-15\"}, {\"full_name\": \"deepseek-ai/DeepSeek-MoE\", \"stars\": 2008, \"description\": \"DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models\", \"language\": \"Python\", \"updated\": \"2024-01-16\"}, {\"full_name\": \"XueFuzhao/OpenMoE\", \"stars\": 1706, \"description\": \"A family of open-sourced Mixture-of-Experts (MoE) Large Language Models\", \"language\": \"Python\", \"updated\": \"2024-03-08\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_013vNBnV6JTdoyhAeSLzZLdr",
+     "content": "{\"title\": \"Mixture of experts\", \"description\": \"Machine learning technique\", \"summary\": \"Mixture of experts (MoE) is a machine learning technique where multiple expert networks (learners) are used to divide a problem space into homogeneous regions. MoE represents a form of ensemble learning. They were also called committee machines.\", \"url\": \"https://en.wikipedia.org/wiki/Mixture_of_experts\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSswsKEAgUGAI4AUIIdGhpbmtpbmcSDG2fJBZk4BwltDqsOBoMnrV7h+V+nlr8cWzbIjCFpsNtlA/aMzF2MPL7mKBQWEUP7HLdfcmZg1Yls0eSZOAcJfgVHNCjdYguzBVwVacq0AqgIfWJPPdhljlUtyaRFYaocL3Ge7p47GR+RgfKsP7pyq4+IPgrfcYqceu0OD81bleB3EFU2umzpSXDJMCfAMYtjh7ldFMCjGzDLEp16MU4tApXYUi4cHTBmnt6tBACK2fSAHYui7zXS5irePELjInpVLO6jmBJCefIffrMLMn4qPLod01Ng2420xSNuMFqOm3dOWgBnRdok8GmGALrOb+2UEmswvUbDC+lNuHTVj0eB4k+MHr+XbWwfMYgZ6EF5byi2l6zO6wIRtIBuBwBkd87bCi/Z3L/jB1YUB0rqz+emApoPGJsOIAwztUbZaux3y8WHrhWTHWSyfRoR365AidmJsxQdS34l16VwTKo6UOy8r8O/JXWSldUxpmbDeeKhjAZlcYpXcnR2Zt/Pn1x6lp2ZdNQDXANFkaM2oH6YbTZ6LXnj8hYV8Q/c/0kOn+HLOFl1KZoI2CEVZgntQmJASQxloOtUs7f/NVojWQWSV57l9EmuOW3Xf8kfGUBUE9dMhD2/4EvlJJ8krOG3ohL8nPUMf4un4DWdvTNrDYiMG7F12Cpzjba8Km2Fx+R3vX7500erWGCknAkGRjM0/BxOatrXIjHqLTEaUaRdMhaSNgJ9mrRcvHutHqnStTG2UXv7WJeXwY8txzcieqienERtq/AhqoctZDH7WEPzpj8qbX6XoW6Q6ceRQVGmZtan5TqCJ9ehbD9sTEoLqcSjFqdeSbcA6t8efejvs8NXgSamaOxkGj6M8mT5dvAUC48HUpVRldrc3CDxki2X2E6i9uXJA2XPixx+Jw9qvbIM/6Zx+soqcWP+mAULvULeTCepmxFzXdaFIjH/k3FbRg1H4boxjkxsmf5jZl+feDTXTWe4QMB67mJUe3zDT2Np+uSS0SO6E3F9jOf6g8XnQwrTaWwc0UemiuZtnZ3C3ujR6xmXLYbq3LycTbtDQu1NF8e8eluwrsbIUhTFQDDlublnArapKgTMgOZ2QtRD70vC9I2WGbo1pegF66A77qwZAlw1MUIB+9IWaVEMc14TnNShxVuSBG4ZAnjb4rlDjFGdvOPiqFxyh5bsRPP3i/NcAIrIlg2kssPMeHP8vBxRt4Cq0qwmN/L+7f1Bh695STvTQ+59t43bzQcH7y3WVCkz1CMo1is9ovqdTbQN/DOksh6uEM2GiB1KMIOiXMbKH5Q7G6KX8O6pLQ9b5SNKFE80djD88y02bHh65hQVzskoYjIZ97GQ0eS4LkxDYhnlpg7EK1bKX3+Nmqw52bcqKEu0Rg6Dgy16mxGe3pCOVDf1FcgDqWkobSzkh6JxYRUGpzlcKKREuFoF1YnD0gol7a/T/QhS9q/d0IqcI5QYPuoYzVGjFMtX0IdtHJNHctGRbDHRW3GEA1+PtBUw+FYa5ftStOgwTrGIAmo/YcEWCrLLxSF/jA6UBazB4GIN0zFBHUTDRhh2AqfLhhTWFlZekAX1YZz1+lIKAa9k6vSz59LsjI6koqyBGVjFJYZfYZlQBY3OPdVZBELuXt8BBniZID+qAHcMokPkCpixP29eMoP5mpgIMVcdqthUhZoMsIwFuQKtMyDxXShfaN4LpM5B10Vqs6cAR3GdlzssICULVoIkQO1ieQwMvMVTTi5S5Uqm7sNMynp21+8zsJuad/JcBAfUUFG5XVemUy5YakbbR9Wd3tpTcxsH/R492LkSGV1Bshyr42LQJuCUEyRdYjZhwgpKZiUngQcRbuJp0nX7AwnUPlcZ4s4yDwZoU0Yez8zvIO2922xrhsWm17L/lIPpU3N9ISsFCm8u0dvMm4IdNPplX7BMQSz8rzVGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**Research brief: mixture of experts (MoE), as of 2026-12-10**\n\n**1. Five newest arXiv papers on MoE** (all submitted 2026-12-09)\n- **DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training** (2612.15224). Distributed training scheduler for foundation models that include MoE layers.\n- **Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training** (2612.15211). Sequence parallelism for multimodal diffusion transformer training, with subset-routed MoE compute.\n- **LORE: Learning to Omit Redundant Experts** (2612.15200). Adapts experts before pruning them to reduce MoE memory footprint.\n- **Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation** (2612.15161). Single-copy expert caching for running a large MoE model on limited memory.\n- **SmartNIC-Accelerated Object Access for Distributed NVMe Storage** (2612.14951). Storage paper that cites MoE inference as one access pattern. This is the least MoE-focused of the five.\n\n**2. Hacker News stories from the past week**\nOnly one story was clearly about MoE:\n- **MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model** (posted 2026-12-03, 569 points, 206 comments). Link: github.com/MiniMax-AI/MiniMax-M4\n\nThe other hits (Show HN and Ask HN posts about a modeling kernel, cellular automata, and senior developers) matched the search loosely and are not about MoE.\n\n**3. Most-starred GitHub repository for MoE**\n- **deepseek-ai/DeepSeek-VL2**, about 5,422 stars. Description: \"Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding.\" Python. Last updated 2025-02-26.\n\nThis is the top result when sorting by stars in a keyword search, so it is the best match I found. It is not verified as the absolute most-starred MoE repository. Runners-up include DeepSeek-V2 (about 5,056 stars) and DeepSeek-MoE (about 2,008).\n\n**4. Wikipedia summary: \"Mixture of experts\"**\nMixture of experts (MoE) is a machine learning technique where multiple expert networks (learners) are used to divide a problem space into homogeneous regions. MoE represents a form of ensemble learning. They were also called committee machines. (https://en.wikipedia.org/wiki/Mixture_of_experts)",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

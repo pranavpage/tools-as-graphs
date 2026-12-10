@@ -1,0 +1,352 @@
+{
+ "request": "Research brief on mixture of experts models: the 5 newest arXiv papers on it, Hacker News stories about it from the past week, the most-starred GitHub repository for it, and a short Wikipedia summary of 'Mixture of experts'.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Research brief on mixture of experts models: the 5 newest arXiv papers on it, Hacker News stories about it from the past week, the most-starred GitHub repository for it, and a short Wikipedia summary of 'Mixture of experts'."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSnwUKEAgUGAI4AUIIdGhpbmtpbmcSDCIaN1np5liVFTq/ThoM//SAFKiNYH9Fde20IjDVjSo1BPB+uhhVaAW5U7I4z7TsLYiF8hTzwtcMeqANVPpMTlwsh7KSPy6aX9GGQCMqvATK6Tj2tz6zBf1Kvun4nyQvfkqt+w6M0uOsbXaT9YZqEJQad9C40eG3KdL3vg/vHgDOHZiVM7lFdqGGy14+nN5N/k1PHXf14SGn+p2cwTqJ/9NZmSpDIa5E9Iu6PkXvzQUpGjk6s879y49TmftKlDp3dnvkAW2pExH6cUBPXgMdsVwsUAzKXdEQJruPR6NvgWn1bKHDtEraxHsaOqRzi+tp7jh5CfPR4nny2fUY/h5+E8C1OXvAaIo38HlLII/u8Tafhdd0QtvPe+9eAigNXmG7urK/nKq3P4VAc4TWiokkvyI+CKj40+0d5IDScS9ef5WyobfxzICSuLjF8S14iK0/CRBs/fXVjPGCSGsCvW+n+9I5aLlRzKbfaGozm6hJp43o4AXAvToswKEjeGEERYpH9Wv/eO75FeQzZbtyfp9nN1mUHTvb6dQUVTWY75x+oNTVSXVu+hpTbdRdNuC0xP7Uzlt6s9or06G4qlgoi5pEZObZrouSR+bgu0W7zLOHsUBPaiuAZfj6ddUfaFfjLFPlBdd4QHbfcOdovInIpo5J5iguZmnFXLM4VaLvdG26tF8Bfkyw5jwEXHMIw5Ym3t3V+u+guRkH39u0aiGY2DbF6MhsvYHHRlGiHCyr8TG7KC+e5nQk8opB7QMzzcKeyqZs6CijLPCJz31Zep+86mD8qtWeCxIVfGZrAHEq07c4BrSQ4FFkQbJd0VbrlXjF1RThPuh0uTDIu9ULOINUT4mHRk840p39v4Aa5GY26BgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_011XP18v39LBWBqAEZUfUooA",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01JHbfXnhp36z7pm4kjPCsyC",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_018MuPXeUd8hCyX2Sr1XAcHq",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01MBDbfBmBFXfDf7WC6zjxtK",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_011XP18v39LBWBqAEZUfUooA",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01JHbfXnhp36z7pm4kjPCsyC",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_018MuPXeUd8hCyX2Sr1XAcHq",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01MBDbfBmBFXfDf7WC6zjxtK",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_019p2o9HnP5Fap3XzTW7v2Sm",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01Q8Dpr17WtRweiejF3W4kFP",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_018q5tiPYxcDcT6S5UpvLNmG",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01Giv226bU9Tx4DsfdtRokKG",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Mixture of experts"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_019p2o9HnP5Fap3XzTW7v2Sm",
+     "content": "[{\"id\": \"2612.15224v1\", \"title\": \"DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training\", \"published\": \"2026-12-09\", \"authors\": [\"Zhixin Wang\", \"Junwei Chen\", \"Lantian Zhang\", \"Hanning Wang\", \"Zhaocheng Li\"], \"abstract\": \"Modern foundation models combine mixture-of-experts (MoE) layers, diverse attention mechanisms, multimodal encoders, and million-token contexts. Training them requires fast architectural iteration and high cluster throughput. Exposed communication stalls computation, while overlapped collectives can contend with computation for streaming multiprocessors (SMs). We present DModel, a distributed trai\\u2026\"}, {\"id\": \"2612.15211v1\", \"title\": \"Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training\", \"published\": \"2026-12-09\", \"authors\": [\"Zhuoru Ma\", \"Jiahao Zhang\", \"Chuijing Zeng\", \"Jinyuan Li\", \"Xiaoling Zhou\"], \"abstract\": \"Variable-length multimodal Diffusion Transformer (DiT) training has no single notion of \\\"sample size.\\\" Joint sequence lengths in one step span over an order of magnitude across resolutions, frame counts, and modality mixes. Quadratic FlashAttention, subset-routed Mixture-of-Experts (MoE) compute, per-tier piecewise activation memory, and the Ulysses-to-Ring shift in 2D Unified Sequence Parallelism\\u2026\"}, {\"id\": \"2612.15200v1\", \"title\": \"LORE: Learning to Omit Redundant Experts\", \"published\": \"2026-12-09\", \"authors\": [\"Haoyue Tan\", \"Shengnan Wang\", \"Youhui Bai\", \"Ping Gong\", \"Xiaoyang Li\"], \"abstract\": \"Expert pruning reduces the memory footprint of Mixture-of-Experts (MoE) models, but directly removing experts can degrade performance when the remaining experts are unprepared to take over. Rather than merely identifying dispensable experts, we aim to make experts dispensable through adaptation before pruning. To this end, we introduce LORE (Learning to Omit Redundant Experts), a framework that tr\\u2026\"}, {\"id\": \"2612.15161v1\", \"title\": \"Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation\", \"published\": \"2026-12-09\", \"authors\": [\"Hiromu Nishiuchi\", \"Tazro Ohta\"], \"abstract\": \"The 188 GB 8-bit version of the Qwen3.8-Flash-Next mixture-of-experts model exceeds the 128 GB of unified memory on a DGX Spark. Each token uses only a fraction of the experts, but fetching them from SSD can leave the GPU idle. The CPU and GPU share DRAM bandwidth, and a second copy of an expert displaces another. We implemented a single-copy expert tier in the Strata engine. During decoding, each\\u2026\"}, {\"id\": \"2612.14951v1\", \"title\": \"SmartNIC-Accelerated Object Access for Distributed NVMe Storage\", \"published\": \"2026-12-09\", \"authors\": [\"Nehal Baganal Krishna\", \"Kenny Albes\", \"Daniel Lohmann\", \"Amr Rizk\"], \"abstract\": \"Distributed applications increasingly rely on NVMe SSDs to store large collections of objects, making efficient data movement between storage and the network critical to application performance. Applications such as volumetric video streaming and Mixture-of-Experts (MoE) inference exhibit this access pattern, requiring efficient translation of network-level object requests into SSD operations. Con\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Q8Dpr17WtRweiejF3W4kFP",
+     "content": "[{\"id\": \"50822260\", \"title\": \"Show HN: A modeling kernel for architecture based on paper surfaces, built solo\", \"points\": 15, \"comments\": 3, \"created\": \"2026-12-09\", \"url\": \"https://commonplace-technologies.github.io/kernel/testbed/\"}, {\"id\": \"50809364\", \"title\": \"Show HN: A program for researching one-dimensional cellular automata\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-08\", \"url\": \"https://kypaku.github.io/pages/ca2026/\"}, {\"id\": \"50808488\", \"title\": \"Ask HN: Feeling stuck as a senior dev in the AI era\", \"points\": 6, \"comments\": 7, \"created\": \"2026-12-08\", \"url\": null}, {\"id\": \"50807715\", \"title\": \"Ask HN: Software is music, what is a live concert?\", \"points\": 5, \"comments\": 6, \"created\": \"2026-12-08\", \"url\": null}, {\"id\": \"50747624\", \"title\": \"MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model\", \"points\": 569, \"comments\": 206, \"created\": \"2026-12-03\", \"url\": \"https://github.com/MiniMax-AI/MiniMax-M4\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_018q5tiPYxcDcT6S5UpvLNmG",
+     "content": "[{\"full_name\": \"deepseek-ai/DeepSeek-VL2\", \"stars\": 5422, \"description\": \"DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding\", \"language\": \"Python\", \"updated\": \"2025-02-26\"}, {\"full_name\": \"deepseek-ai/DeepSeek-V2\", \"stars\": 5056, \"description\": \"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model\", \"language\": null, \"updated\": \"2024-09-25\"}, {\"full_name\": \"PKU-YuanGroup/MoE-LLaVA\", \"stars\": 2319, \"description\": \"\\u3010TMM 2025\\ud83d\\udd25\\u3011 Mixture-of-Experts for Large Vision-Language Models\", \"language\": \"Python\", \"updated\": \"2025-07-15\"}, {\"full_name\": \"deepseek-ai/DeepSeek-MoE\", \"stars\": 2008, \"description\": \"DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models\", \"language\": \"Python\", \"updated\": \"2024-01-16\"}, {\"full_name\": \"XueFuzhao/OpenMoE\", \"stars\": 1706, \"description\": \"A family of open-sourced Mixture-of-Experts (MoE) Large Language Models\", \"language\": \"Python\", \"updated\": \"2024-03-08\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Giv226bU9Tx4DsfdtRokKG",
+     "content": "{\"title\": \"Mixture of experts\", \"description\": \"Machine learning technique\", \"summary\": \"Mixture of experts (MoE) is a machine learning technique where multiple expert networks (learners) are used to divide a problem space into homogeneous regions. MoE represents a form of ensemble learning. They were also called committee machines.\", \"url\": \"https://en.wikipedia.org/wiki/Mixture_of_experts\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01CzdGa5Br1iUDLwmVrKzrUt",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Mixture-of-Experts MoE model",
+      "since_days": 7,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01CzdGa5Br1iUDLwmVrKzrUt",
+     "content": "[]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSowYKEAgUGAI4AUIIdGhpbmtpbmcSDBVujGZdykl2Gi4CBRoMO2cK/ApQ2T3zQpyXIjBaRIYpq2mOmwbgwWABZqlhc0hxzvGoY5zPw1+pqeU4Z3wsQQByhIYqXeMnZLG1QMYqwAX7N2Oq4qBweXGaluN9x77ceM4HQMmONX3snIUdnIoXbO/Ft1qNGhsxEyYkTm8YBAkGZtzknsPGjZKNoCXvFNpVowtUM1b2zuJOYqxwVWiP3+lTtgV6M0j8DD8/wg3nFZDho9AP6rMNxGbN/Rfowkv3Udc4fnU3sfaszrCpNk0aWjCXxYz5O1KSo42QGX+V1LK1cL4LLHRSmP1GFpvqn2cikFIFBteXf1RT1W+aI+fNWt/oNoT3HZW/F7CuZ5GxhBjmejYbvFv4D/J74/KC/JCNeMmEjM/nPJtWAiaU6LTs6SKYg3tm4oJ/UVsGeFUM6q3p+kRPDv9xFSg04jTiOr/8wyfkS4xoeQzOpNdGLr88R9zdruxHhM+W2kVZHWfj1ENG7c0QnvoOiksMzo2b79yi5HMoQoGcQjgyNC78Eu1MnLl6b/0RjroAAkklbJ0C3q+4TRydPqny+2H6U+9Y1a3uPRH1LVYJmWbHBDL76xlG/El7wCpDsj8fBMzx+xEtq6RcqikT3vfhCX++AdOCQMiVUTQRt0UxtVHu0jbjLDCp/SChD1gF+9QVtEEznZgQ0fx1e3Lu7mJYPOVwWDkyF14zC2AwdiNMVYxbGTO+QGT3BEP1udTvgiQKFgFXYbScjt6Yv3foh1lDuTrcGrD0/UxsU09PdWNz3TDGbSOu9yu3NuFXbVhssFYFvfUO33ZPpV9NxP8lFd79sLCED2V7q91cKQa/USqQ4KEpKIvVRI5tH/S1zugi8MuSWylp4sDee8sZQ7d8wNt0b2MzD7jtpujpUirO4ITdYKMvFhqY/13qDLymfGvLN4fh3Z7U84BTJ/ENDCi4wTKr+G92a2nIf7e3rSZB8ZUk5piWl29iT/hfv1oh57yu0XdtvzNK2RoccyFU99shOX/PopKPGQr9gIoh2bpo//VXYqH4qtyLIup8ghgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01XaC5u2gEZwrPQC9EPqpfTn",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "MoE",
+      "since_days": 7,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01XaC5u2gEZwrPQC9EPqpfTn",
+     "content": "[{\"id\": \"50834381\", \"title\": \"Show HN: Sshca\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://github.com/meysam81/sshca\"}, {\"id\": \"50834379\", \"title\": \"Ramblings of 2026 and Future and Emotions\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://akselmo.dev/posts/lookback2026/\"}, {\"id\": \"50834374\", \"title\": \"Backing Up Server Locally\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://patrickwu.blog/2026/12/10/server-backup/\"}, {\"id\": \"50834218\", \"title\": \"Show HN: Heavy \\u2013 Local-first CI/CD router and merge manager for your homelab\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://github.com/pnkfluffy/heavy\"}, {\"id\": \"50834045\", \"title\": \"This Month in Redox \\u2013 November 2026\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://www.redox-os.org/news/this-month-261130/\"}, {\"id\": \"50833959\", \"title\": \"Bringing the Gemini agent to businesses everywhere\", \"points\": 2, \"comments\": 1, \"created\": \"2026-12-10\", \"url\": \"https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/\"}, {\"id\": \"50833898\", \"title\": \"\\\"to developers [ ] I ask three things\\\" in speech by Blaise Metreweli MI6 Chief\", \"points\": 1, \"comments\": 2, \"created\": \"2026-12-10\", \"url\": \"https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026\"}, {\"id\": \"50833795\", \"title\": \"Microsoft's new workplace reality: Give 1k% or take a buyout\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://finance.yahoo.com/markets/article/microsofts-new-workplace-reality-give-1000-or-take-a-buyout-124944770.html\"}, {\"id\": \"50833707\", \"title\": \"Metal 3D Printing Just Got 30x Cheaper [video]\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://www.youtube.com/watch?v=W0xK2jxiIx4\"}, {\"id\": \"50833692\", \"title\": \"Deep 8296703584ch for Social Media: How Recursive Username Sweeps Work\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://osintsearch.org/blog/deep-search-social-media\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS+wkKEAgUGAI4AUIIdGhpbmtpbmcSDPJOTrtrpKhgOE3UihoM1wvaOapNaUYMvks5IjCBmnaYTszByhQQ1KuG8IN8iVJ0+Udmj57vWSP+2FqtJy3dHkEQBv70O0GG5wV55hcqmAlM9H5GDdlgbUGY1z28mMBJEyVBd5xH5IGZb9BMbQBH1+/FHh5Lghe5ElAk5Q0L2PgNXLyED+x1/lpfOExSREzTwXg99JBY0DX91Ygo331SmxTKaMErhoFwNrPo73hgcv+FHrQOamZjmeV4wA7P9mWIIhr6At4XXVr+kw1xURyLoAkG9mDnlQN2sG3jupqkUOp9PxX5LcMN3pQiU+JIJobRw07L2H7zt4hGkTphPUHAIvo8I5mv6IOWzxzA4+gNuGO0ayfNJ0i2i+lkRVyzcaeSxodR4sjP4Y0v15pQSe3R77SKYpfvVdvRNEgxcpX9G+hQT6EQ36wfS/22bBEH1yfMp0LoEE97AugjnInO3ytf2SKgSD8wQUhzQ05RrIMeuA8TFJ/T7qsanRqxrCHU0rKco7CLfchymen7O2ZTWkbTbRF+ZRGo6H8RiFLdKziTmbCSmDcHyVFVJrzhi84P1RRT4V5vjU91S/GDndW4X7iGoZhn1TDNh7k4FiOyZboibmULqF0W84UYdDrPg141fI+64sfZj63Vj583/qOgN9GOWGpJEbS90u+VfbFvG9PpDSy4GZhLBTxXb+MCREZbRB0nLO6XtDCCyinrc+OPHCT60EPiWYSfN8EdOopJt2Igh/5DM7C3CFCIW00nVUKPcEnVh0Vgji3073XNoivg2I83dOG5A4POokA1W7An7LlB26fPOLks31zZQV3HQRVbhOZ5HtwfxLCb5Tc2zzjcUpcKwtd/kMmQqpCuSe4htneYQ2qpwNsTcH/VtkIPMiXblNMthQgaXEvZnv0KVqe0oQWftslLs54NK0hqDj60MH0Q5vzjolYHk1tojNTcA6wDXmEEZKXzhUYCFqJXXl1tV9fK9eVqjVaTvxN7O6n525h7G04zOgkEWvWJNZxxFwt+Qgpol3iwaN/iF1ur3EHk4JJZoEYHZufNTQ0p/UMqPB3cuahUcl1gzXqOPeCpwy/rS88iq3tBcEwshCKlivouhwutPZZzc68nIauJ+guchQMrVJYp9l+53BuL4E1UFGqSHDzQ+ooFyzqxsU9cx/0hW7bqdk5R7TXydq7jAS9Hzth1ZTOVjYhFgb7dEG1gsGyEp/7PgrOoyT3rZEOa//1LXVIY+4LAFuAwIE5jWIUXpFr11vEoR3Umwvjyuuu/J9nAnwILlYc0z/bjMO4Yt7YCInjvWvkKwwV4DlkbE5/JcOkqztJeVDNsMOX70KDpdzDkrz0Rfi9E2C08p21cSfwXDqgnp9+t098S0wK881KCj4FGti9Fv5bkSJ0Nnz1TuymITs6Rmoo1yUgGXXGBaUjd7G+7IcGT0TMax6lMPtTUkxdGPvxSnhd6J7PHry977n5vFybT1mRq7Ms6Ddt95EIAn0/DDdKi85QFnCNvd8+ZxFo8u+7U6tn8YpaO5GLKEqJ3rEYkPxDG/n9p354uVT4eegUce6b4Xn29ay56k10pq7cv6peEygSExiIQeZHa0kqLJpLbFyEsEhPO+ABCnD3nKE80FzEpD63nqXqds7wbyjDWPKQid7L/KJ8o3XTq4MBsdXWl2iBHwkQkmEQYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**Research brief: Mixture of Experts (MoE)**\n\n**1. Five newest arXiv papers** (all submitted 2026-12-09)\n- **DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training** (2612.15224). Distributed training scheduling for foundation models that include MoE layers.\n- **Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training** (2612.15211). Multimodal diffusion transformer training with subset-routed MoE compute.\n- **LORE: Learning to Omit Redundant Experts** (2612.15200). Adapts experts before pruning to cut MoE memory footprint.\n- **Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation** (2612.15161). Single-copy expert caching for running a large MoE model on limited memory.\n- **SmartNIC-Accelerated Object Access for Distributed NVMe Storage** (2612.14951). Storage paper that cites MoE inference as one access pattern; only tangentially about MoE.\n\n**2. Hacker News stories from the past week**\nOnly one clearly relevant story turned up:\n- **\"MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model\"** (2026-12-03, 569 points, 206 comments). This is at the edge of the one-week window.\n\nKeyword searches for \"Mixture-of-Experts MoE model\" and \"MoE\" returned nothing relevant from the past 7 days.\n\n**3. Most-starred GitHub repository**\n- **deepseek-ai/DeepSeek-VL2** with 5,422 stars. It is a Mixture-of-Experts vision-language model (Python, last updated 2025-02-26).\n- Runners-up: DeepSeek-V2 (5,056), MoE-LLaVA (2,319), DeepSeek-MoE (2,008), OpenMoE (1,706).\n- This comes from a keyword search sorted by stars, so it may not be exhaustive across all of GitHub.\n\n**4. Wikipedia summary (\"Mixture of experts\")**\nMixture of experts (MoE) is a machine learning technique in which multiple expert networks (learners) divide a problem space into homogeneous regions. It is a form of ensemble learning and was also called a committee machine.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

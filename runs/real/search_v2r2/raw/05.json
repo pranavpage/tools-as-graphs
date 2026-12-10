@@ -1,0 +1,276 @@
+{
+ "request": "hey, quick pre-trip check for Tokyo before I fly out. trip is Dec 14 to Dec 18, 2026. can you pull the daily weather forecast for those days? also need to know if there are any public holidays in Japan during that stretch, since that could mess with restaurant bookings and trains. and can you convert 300 USD to JPY at today's rate? last thing, what's the air quality forecast for Tokyo over those dates? thanks!",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "hey, quick pre-trip check for Tokyo before I fly out. trip is Dec 14 to Dec 18, 2026. can you pull the daily weather forecast for those days? also need to know if there are any public holidays in Japan during that stretch, since that could mess with restaurant bookings and trains. and can you convert 300 USD to JPY at today's rate? last thing, what's the air quality forecast for Tokyo over those dates? thanks!"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSzwUKEAgUGAI4AUIIdGhpbmtpbmcSDDciXTcpzUmgn8SD1xoM43ULi0x3BwfSiQKWIjCDRQb+F8Xr6Gj0sNOp+ePeay//3iVW8/x8c1uWz9msfhiO06mNxSd2N9BpuBSO1gQq7AQFJ4z+QdUY5vbs61lGjogvWhP0MXCZ6Xih+SCR1L3NGys9aNEBfVOZ+I9gVeMgdu3+4Q/ji8q8FeKvumbeMDcjNHXWQVkw9/WgBsveuvz5TtOtEh41IkxlZqRoLD1bHft+jpuI1aWkKx487/hMg5XcSeoAGlrDRkpecqlfa7X7t8KBDkTjrktDl2RSDOVOd8ZDhq6UrLHOSyCvnZL4IVgRLEYkRVsMPIP7pglC4j5fvQcnSozTGNHv51ok7WtJGoLw7Y4/dtrnLGRbhIWNmChZSg+rdiuo27GygR5hXy+W3iowwXsyJ+kqjas2ze5uK7Jjwtvqko3GVUIL2NSPtc0E9D/cQjql6Q5szPNESeKlyCzfmnrB1/CTlGm1xQtkCMtpkwth+1BVWzXU9sPj3fAXhtcEnq/QWPjyrt4Vc46e4YN7lc1WJUp6L5Y+5+0Gj0MiqXb1oO2OMPBQv5VK8cRTwIbPgCOfvc0MNHjGWXxNouaUPeRhqmiZPeVo4hMaRzhxUYhpmfb/NiQdrXNfoFwuPx57Vpnfx9MekGtX6NxAxk9KJBFs/WCuZp6pCAZRwiUHT+CWa6m4wfDXHNA1XBgUqHIc1PilFF/1COiwWyLRvRvkLTeIcd3+QVvnYCmpCkb/5WaoWFRWXwq4FAyFxDiCYQo8xGVr9ht4umMlvoxXMkCU+FMMh3PjTBgBDkPedd2QAdIUHmA1DDCukxn2NsxYkICE/Yj4D1rz2BXmKcjVttliIWzMcw5gTcF6OU9QVOLDzZNpBAkl8fqElBFOXCPTW+Pmw/UC6An/0r0dMwldkfa0HuVzQ+SGF8j4AhgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01QJoJRgfL1WLQ2dG9UWL3Uy",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "weather forecast daily Tokyo",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01SwTKZwHUKHkXC3yaTQmwqY",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "public holidays Japan calendar",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01ERJTf4vWoqFVkYV2G9jkwy",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "currency exchange rate convert USD JPY",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01XranRJcqpzLL26KYWV3a2H",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "air quality forecast",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "weather_forecast",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_historical",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_current",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "ads_update_campaign_budget",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_air_quality",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01QJoJRgfL1WLQ2dG9UWL3Uy",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "holidays_next",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "holidays_public",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "holidays_countries",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "helpdesk_add_comment",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "calendar_create_event",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01SwTKZwHUKHkXC3yaTQmwqY",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "fx_latest",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_convert",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_historical",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_timeseries",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "expenses_create_report",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01ERJTf4vWoqFVkYV2G9jkwy",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "weather_air_quality",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_forecast",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01XranRJcqpzLL26KYWV3a2H",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "signature": "CAQSqggKEAgUGAI4AUIIdGhpbmtpbmcSDCqX8zMABFVDWrJ6KRoMGpmtntmmdDoXVaw1IjBHDTadMDwhUSzrVzuRWQjxzlidz9ISUAROdGrZ+VIGeurUv2jZVIvnGZu+eXnK6skqxwdot4flxiydPP/5Na0APdVDF9bLUy7oxkZ4xPf/aOTfkL1YOKNWJDGoUCTr5qss4jZewYeK2jRATwsC8arY/NxFZym2dbm7PbFD1GDLHLu2/PK0Rdg+p9uTWaW85X5hQUNNJ7LntpWUh0VQV51zaYjh0A3rg5VU02cPT2B20IqVghE7fRX5Mi9ivsETFJAxWwubYBb/E3LqcXh70N2mjuWBfIFrTCIbzqnAIKVUK49YJdXXozB9t+SUuDmtwzJedWlWNtv6GUvkenp6sct7i2Qg98NANCZJ8sePNgdeBELc1Z2L9988TlJDZV913PcfzpfuEXlftNFtRYHFRsRDkcCXPa51Zk+UwZJkEUAIwrdrNddlSMoc3vy/e7rutNMKS/ct/cMBiu+n3IdeyfC7y2rSneg+99awwxpwI2ePmF74T4LZ4cg3hA02OFyeardghonVTv26tlz8xFG+bbm99+XTkbVtOP4v2EELy59IbBnOnxoipMbah28wOFv6qIv4ka4Ly4TNquNFp2CzezTynUIjXLTXdlbg3o2vQpQcIE3Y36ap1ukssYAQzCQ+jNUgBVi8O+zA4l9D5V/Z/3SOl0XRtY9ehDMUPgfYSo/fiWQviK/M3nF1YiMufhk8L7Vd/a6quHm0gZ3hEnCnRnlS05wWaLwz7G3IhYgIGFbIXTgg7cmjFKkNUXD+1Xg59dKAPbiwZIXlURpSqva8qSMkU6K3cY3hPawzvqmHt6bpyCylbdw/Q389Gf8jOcd5nRMmMgPwE58410HdjVkUy4rhtvPZ+aee+hY/sjXuyHA5doAak+e0R+F3YAhNy7Z3Zo3q8nBWrbdG740Yqu2nNmBxbFnA2r0SbDP6FvnQSMiuw8v30usP016ua8DsGvuR+1vuTVJpwUm2gyXJ5Ebmn62mH+2TV2uvSOVdQg83zMsXZ2YROTQrxw5kdNXKJBkotRiBR/X5hOpt+kW/s5xZFNImXGqYdRv6bNtySFC/q/Rr2dV7+s5m/X54F32mQElAJ03cBVG5dqb4Z4ocB8TdAWwt/HDJrz/vKNDzEmGUc3fJAGCcPy2Wu3bdzKzjxRcLzV0dvmxdGfXve7MSpmIVQxClS1W3puuqlpx2Cqbv7fIIDATAqRsYMhPxcVgqs8nox5viW1IYk/jt9HgTLbHakxBBP+uEy8BBEw2wHlaoM5jNRanP2nQ2Xp0TTUtuTUfQ61pJ48KYMSpl0J0baOr1+/OrdNYhpRAv+VVfjZu+1bPP9hl9C5SmuNSIGa7DbwzvHSu0aeJu7NwZv1FfGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_012P2dZ9P4ispvtqoL1AWuib",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "days": 9
+     },
+     "name": "weather_forecast",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01XpMtgwBJqW2YcsZSxzoDis",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "days": 9
+     },
+     "name": "weather_air_quality",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_018j4PBpR2np24KyBaGo25J8",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "country_code": "JP",
+      "year": 2026
+     },
+     "name": "holidays_public",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01Y13hkoLAGqzmSjxTyrbhix",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "amount": 300,
+      "from_currency": "USD",
+      "to_currency": "JPY"
+     },
+     "name": "fx_convert",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_012P2dZ9P4ispvtqoL1AWuib",
+     "content": "[{\"date\": \"2026-12-10\", \"max_c\": 8.2, \"min_c\": 6.1, \"precip_mm\": 19.1, \"wind_kmh\": 9.1}, {\"date\": \"2026-12-11\", \"max_c\": 13.3, \"min_c\": 6.6, \"precip_mm\": 2.6, \"wind_kmh\": 8.8}, {\"date\": \"2026-12-12\", \"max_c\": 13.3, \"min_c\": 8.6, \"precip_mm\": 0.0, \"wind_kmh\": 4.7}, {\"date\": \"2026-12-13\", \"max_c\": 10.6, \"min_c\": 7.3, \"precip_mm\": 0.0, \"wind_kmh\": 7.2}, {\"date\": \"2026-12-14\", \"max_c\": 9.0, \"min_c\": 7.3, \"precip_mm\": 5.7, \"wind_kmh\": 12.4}, {\"date\": \"2026-12-15\", \"max_c\": 8.3, \"min_c\": 1.9, \"precip_mm\": 0.0, \"wind_kmh\": 11.0}, {\"date\": \"2026-12-16\", \"max_c\": 8.6, \"min_c\": 1.0, \"precip_mm\": 0.0, \"wind_kmh\": 10.1}, {\"date\": \"2026-12-17\", \"max_c\": 9.3, \"min_c\": 4.9, \"precip_mm\": 12.0, \"wind_kmh\": 8.7}, {\"date\": \"2026-12-18\", \"max_c\": 16.6, \"min_c\": 4.9, \"precip_mm\": 0.0, \"wind_kmh\": 11.7}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01XpMtgwBJqW2YcsZSxzoDis",
+     "content": "[{\"date\": \"2026-12-10\", \"max_aqi\": 56, \"max_pm2_5\": 19.7}, {\"date\": \"2026-12-11\", \"max_aqi\": 77, \"max_pm2_5\": 83.6}, {\"date\": \"2026-12-12\", \"max_aqi\": 71, \"max_pm2_5\": 71.7}, {\"date\": \"2026-12-13\", \"max_aqi\": 68, \"max_pm2_5\": 64.0}, {\"date\": \"2026-12-14\", \"max_aqi\": 55, \"max_pm2_5\": 24.0}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_018j4PBpR2np24KyBaGo25J8",
+     "content": "[{\"date\": \"2026-01-01\", \"name\": \"New Year's Day\", \"local_name\": \"\\u5143\\u65e5\", \"global\": true}, {\"date\": \"2026-01-12\", \"name\": \"Coming of Age Day\", \"local_name\": \"\\u6210\\u4eba\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-02-11\", \"name\": \"Foundation Day\", \"local_name\": \"\\u5efa\\u56fd\\u8a18\\u5ff5\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-02-23\", \"name\": \"The Emperor's Birthday\", \"local_name\": \"\\u5929\\u7687\\u8a95\\u751f\\u65e5\", \"global\": true}, {\"date\": \"2026-03-20\", \"name\": \"Vernal Equinox Day\", \"local_name\": \"\\u6625\\u5206\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-04-29\", \"name\": \"Sh\\u014dwa Day\", \"local_name\": \"\\u662d\\u548c\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-05-06\", \"name\": \"Constitution Memorial Day\", \"local_name\": \"\\u61b2\\u6cd5\\u8a18\\u5ff5\\u65e5\", \"global\": true}, {\"date\": \"2026-05-04\", \"name\": \"Greenery Day\", \"local_name\": \"\\u307f\\u3069\\u308a\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-05-05\", \"name\": \"Children's Day\", \"local_name\": \"\\u3053\\u3069\\u3082\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-07-20\", \"name\": \"Marine Day\", \"local_name\": \"\\u6d77\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-08-11\", \"name\": \"Mountain Day\", \"local_name\": \"\\u5c71\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-09-21\", \"name\": \"Respect for the Aged Day\", \"local_name\": \"\\u656c\\u8001\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-09-23\", \"name\": \"Autumnal Equinox Day\", \"local_name\": \"\\u79cb\\u5206\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-10-12\", \"name\": \"Sports Day\", \"local_name\": \"\\u30b9\\u30dd\\u30fc\\u30c4\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-11-03\", \"name\": \"Culture Day\", \"local_name\": \"\\u6587\\u5316\\u306e\\u65e5\", \"global\": true}, {\"date\": \"2026-11-23\", \"name\": \"Labour Thanksgiving Day\", \"local_name\": \"\\u52e4\\u52b4\\u611f\\u8b1d\\u306e\\u65e5\", \"global\": true}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Y13hkoLAGqzmSjxTyrbhix",
+     "content": "{\"date\": \"2026-12-09\", \"rate\": 161.19, \"amount\": 300, \"converted\": 48357.0}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Here's your Tokyo pre-trip check for Dec 14\u201318, 2026.\n\n**Daily weather forecast (Tokyo)**\n\n| Date | High / Low | Precipitation | Wind |\n|---|---|---|---|\n| Mon Dec 14 | 9.0\u00b0C / 7.3\u00b0C | 5.7 mm (rain) | 12 km/h |\n| Tue Dec 15 | 8.3\u00b0C / 1.9\u00b0C | dry | 11 km/h |\n| Wed Dec 16 | 8.6\u00b0C / 1.0\u00b0C | dry | 10 km/h |\n| Thu Dec 17 | 9.3\u00b0C / 4.9\u00b0C | 12.0 mm (rain) | 9 km/h |\n| Fri Dec 18 | 16.6\u00b0C / 4.9\u00b0C | dry | 12 km/h |\n\nExpect cold mornings, and pack a rain layer for Dec 14 and 17. Dec 18 should be the mildest day.\n\n**Public holidays in Japan**\nNone fall between Dec 14 and 18. The 2026 national holiday list ends with Labour Thanksgiving Day on Nov 23, so your dates should be clear of official closures. Note that many businesses shut for the year-end break from around Dec 29, which is after your trip.\n\n**Currency conversion**\n300 USD \u2248 **\u00a548,357** at 161.19 JPY per USD. This is the ECB reference rate from Dec 9, the latest available, so card and exchange-desk rates will differ slightly.\n\n**Air quality (European AQI)**\n- Dec 11\u201313 looked poor, with PM2.5 peaking around 84 \u00b5g/m\u00b3 on Dec 11. This is before your trip.\n- Dec 14 (your arrival day) is moderate, with AQI ~55 and PM2.5 ~24 \u00b5g/m\u00b3.\n- The forecast only covers through Dec 14, so I don't have air quality data for Dec 15\u201318. Check again closer to your departure if you have sensitivities to poor air.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

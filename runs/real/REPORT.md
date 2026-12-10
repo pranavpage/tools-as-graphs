@@ -6,7 +6,7 @@ holidays, PyPI, npm, OSV, deps.dev, Crossref, Open Library, CoinGecko, dictionar
 Acme's 294 internal tools as the rest of a large toolbox. Tools are found with Anthropic's BM25 tool search:
 every tool is deferred and the names are hidden.
 
-Memory is `toolgraph.live.LiveGraph`, the same graph the Claude Code plugin uses. It starts empty. Before
+Memory is `toolgraph.graph.LiveGraph`, the same graph the Claude Code plugin uses. It starts empty. Before
 each job it preloads the tools that similar past jobs used and passes on values that repeated across those
 jobs. After each job it records the tools, their order and their health, and the pretend user's 👍/👎 adjusts
 the weight. Three pretend users (Haiku personas) each send one recurring job 6 times, phrased differently each
@@ -17,33 +17,40 @@ time:
 
 That's 18 jobs per stream, 2 independent streams per condition, 72 jobs in all.
 
-## Results
+## Results (fixed tools, 2 streams per condition)
 
 | Repeat jobs (2nd–6th of each kind), paired | Without memory | With memory | Change (95% CI) |
 |---|---|---|---|
-| Input tokens per job | 25.9k | 14.6k | **−44%** (−54% to −33%) |
-| Cost per job | $0.0022 | $0.0016 | **−28%** (−37% to −20%) |
-| Tool searches per job | 4.0 | 0.1 | **−98%** |
-| Tool calls per job | 6.6 | 5.7 | −13% (−20% to −7%) |
-| Model calls per job | 3.5 | 3.3 | −5% (n.s.) |
-| Jobs that covered every part | 100% | 93% | see trace 3: a checker artifact, not a regression |
+| Input tokens per job | 16.8k | 7.9k | **−53%** (−61% to −43%) |
+| Cost per job | $0.0018 | $0.0012 | **−35%** (−40% to −29%) |
+| Tool searches per job | 4.0 | 0.1 | **−97%** |
+| Tool calls per job | 5.3 | 4.8 | −11% (−17% to −4%) |
+| Model calls per job | 2.9 | 2.7 | −8% (n.s.) |
+| Jobs that covered every part | 93% | 93% | the same: both miss Thai holidays (trace 3) |
 
-- **It learns after one example.** The first job of each kind is the same with or without memory (28k vs
-  25k tokens, noise). From the second one on, memory matched the job at 0.89–0.97, preloaded the right 4–5
-  tools and made no searches in 59 of 60 repeat jobs.
-- **Biggest win on short jobs:** the release check went from 14k to 6k tokens (−57%), the trip check from 15k
-  to 9k, the research brief from 48k to 28k.
+- **It learns after one example.** The first job of each kind is no better with memory (19k vs 16k tokens,
+  noise). From the second one on, memory matched the job, preloaded the right 4–5 tools, and made no
+  searches in 28 of 30 repeat jobs.
+- **Per kind:**
+
+  | Job | Tokens without memory | Tokens with memory |
+  |---|---|---|
+  | Research brief | 22k | 8k |
+  | Release check | 14k | 6k |
+  | Trip check | 14k | 9k |
+
 - **No look-alike calls in either condition.** BM25 search pulled about 19 tool definitions into each job,
-  ~3 of them Acme internal tools (`github_create_issue`, `jira_create_ticket`, …). The agent never called one.
-  Memory cut that to 3.5 definitions per job.
+  ~3 of them Acme internal tools. The agent never called one.
 - This is the regime where memory matters. Here tool names are hidden and BM25 search costs a full round of
   tool definitions per need. In Claude Code ([`runs/live`](../live/REPORT.md)) every tool name is listed, and
   the same memory saved only ~10–15%.
+- **The first run** (before the fixes below; `*_r2` and un-suffixed folders) gave −44% tokens (−54% to −33%)
+  and −28% cost. The deep dives below come from that run, because that's where the problems showed up.
+  Tables: [`analysis.md`](analysis.md) (fixed) and [`analysis_first_run.md`](analysis_first_run.md).
 
-Tables: [`analysis.md`](analysis.md). Raw transcripts: `*/raw/NN.json`. Readable timeline of any job:
-`uv run python -m realtools.report trace search_mem 4`.
+Readable timeline of any job: `uv run python -m experiments.realapis.bench trace search_mem_v2 4`.
 
-## Deep dives (8 traces)
+## Deep dives (8 traces, first run)
 
 **1. Release check #2, fastapi + express (`search` vs `search_mem`, job 4): the clean A/B.**
 Both agents made the same 5 calls with the same arguments, in the same 3 model calls, and wrote the same
@@ -74,7 +81,7 @@ is fair, but the brief quality wasn't.
   which returned `[]` without an error, and my coverage check counts any successful holidays call.
 - **The memory run didn't try that tool, so it counted as a failure.**
 
-So the trip "success" dropping from 100% to 80% is a checker artifact. Two real memory flaws show up here:
+So the trip "success" dropping from 100% to 80% in the first run was a checker artifact. Two real memory flaws show up here:
 - **Contradictory hints.** Memory passed on `weather_air_quality(days='9'); weather_air_quality(days='16')`.
   Retries get recorded as values too, and 16 is beyond what the API serves. *Fixed:* one value per argument.
 - **Health is too coarse.** After two failures, `holidays_public` would be flagged as broken for *every*
@@ -116,7 +123,7 @@ the Acme bench, retrieval misses are the risk, not confusion. Memory reduced tha
 On an empty graph the memory condition behaves exactly like plain search: 4 searches, and 28k vs 25k tokens,
 which is noise. The only overhead is one embedding lookup before the job and one graph write after it.
 
-## Fixes made after the runs (not re-measured)
+## Fixes made after the first run (re-measured above)
 
 - `arxiv_search` searches the exact phrase.
 - The holidays tools say "country not covered" instead of a JSON error.
