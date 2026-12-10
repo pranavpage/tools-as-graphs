@@ -1,7 +1,7 @@
 # Tools as Graphs (Relate hackathon)
 
 Show an agent only the few tools it is likely to need, picked from a graph of past runs.
-Checkpoints: [`runs/v0.1/REPORT.md`](runs/v0.1/REPORT.md) (is there a gap?), [`runs/v0.2/REPORT.md`](runs/v0.2/REPORT.md) (graph vs text shortlists on held-out tasks) and [`runs/v0.3/REPORT.md`](runs/v0.3/REPORT.md) (277 tools).
+Checkpoints: [`runs/v0.1/REPORT.md`](runs/v0.1/REPORT.md) (is there a gap?), [`runs/v0.2/REPORT.md`](runs/v0.2/REPORT.md) (graph vs text shortlists on held-out tasks), [`runs/v0.3/REPORT.md`](runs/v0.3/REPORT.md) (277 tools), [`runs/v0.4/REPORT.md`](runs/v0.4/REPORT.md) (DeepSeek V4.1 Flash) and [`runs/sprawl/REPORT.md`](runs/sprawl/REPORT.md) (our 294-tool MCP sprawl bench vs Anthropic tool search).
 
 **Where it stands (MCP sprawl bench, our own 294-tool benchmark):** graph shortlist + `find_tools` beats Anthropic's built-in BM25 tool search by +28 pts success (97% vs 69%) with 59% fewer input tokens. It matches all tools (−3 pts, not significant) with 92% fewer tokens. On repeated workflows it needs no search at all; on unseen workflows it's roughly level with search. See [`runs/sprawl/REPORT.md`](runs/sprawl/REPORT.md) and [`sprawl/`](sprawl/).
 
