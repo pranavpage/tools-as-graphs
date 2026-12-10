@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools as Graphs: a memory for which tools a job needs</title>
+<style>
+  /* standalone defaults (inside Conductor, its theme supplies these) */
+  :root { color-scheme: light dark;
+    --background: light-dark(#ffffff, #161616); --foreground: light-dark(#1a1a1a, #ececec);
+    --muted: light-dark(#f1f1f1, #232323); --muted-foreground: light-dark(#666666, #9c9c9c); --faint: light-dark(#b5b5b5, #555555);
+    --border: light-dark(#e3e3e3, #333333); --accent: light-dark(#ededed, #2a2a2a);
+    --highlight: light-dark(#fff7e0, #2b2614); --highlight-foreground: light-dark(#7a5600, #e6c36a);
+    --git-green: light-dark(#23874c, #3fb871); --warning: light-dark(#b37a00, #e0a630); --destructive: light-dark(#c93c3c, #ec6a6a);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  body { color: var(--foreground); font-family: var(--font-sans); }
+</style>
+<style>
+* { box-sizing: border-box; }
+:root {
+  --s1: light-dark(#257de0, #338ced);
+  --s2: light-dark(#f47230, #e76624);
+  --s1-tint: color-mix(in oklab, var(--s1) 14%, transparent);
+  --s2-tint: color-mix(in oklab, var(--s2) 14%, transparent);
+  --ok: var(--git-green, #2e9e5b);
+  --ok-tint: color-mix(in oklab, var(--git-green, #2e9e5b) 14%, transparent);
+}
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--muted); font-size: 14px; line-height: 1.5; }
+code { font: 400 0.9em var(--font-mono); padding: 1px 5px; border-radius: 2px; background: var(--muted); border: 1px solid var(--border); }
+
+.stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 20px; container-type: size; }
+.deck { position: relative; width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; }
+.slide {
+  position: absolute; inset: 0; display: none; flex-direction: column;
+  padding: 5.5% 7%; border: 1px solid var(--border); border-radius: 6px; background: var(--background);
+  font-size: clamp(11px, 1.9cqw, 24px); container-type: inline-size;
+}
+.slide.is-active { display: flex; }
+.eyebrow { align-self: flex-start; margin: 0 0 0.9em !important; padding: 0.2em 0.5em; border-radius: 2px; background: var(--muted); color: var(--muted-foreground); font: 500 0.6em/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.slide h1 { margin: auto 0 0.4em; font-size: 2.7em; line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+.slide h2 { margin: 0 0 0.7em; font-size: 1.6em; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.slide p { margin: 0; max-width: 44em; text-wrap: pretty; }
+.lede { color: var(--muted-foreground); font-size: 1.05em; }
+.byline { max-width: none !important; margin-top: auto !important; padding-top: 1.0em; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.72em; }
+
+.points { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.65em; }
+.points li { position: relative; padding-left: 1.3em; text-wrap: pretty; }
+.points li::before { content: ""; position: absolute; left: 0.1em; top: 0.62em; width: 0.35em; height: 0.35em; background: var(--faint); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; overflow: hidden; border: 1px solid var(--border); border-radius: 4px; }
+.cols.three { grid-template-columns: 1fr 1fr 1fr; }
+.card + .card { border-left: 1px solid var(--border); }
+.card h3 { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0.45em 0.9em; background: var(--muted); border-bottom: 1px solid var(--border); font-size: 0.75em; font-weight: 500; }
+.card .points { gap: 0; font-size: 0.78em; line-height: 1.4; }
+.card .points li { padding: 0.6em 0.9em; }
+.card .points li + li { border-top: 1px solid var(--border); }
+.card .points li::before { display: none; }
+.card.is-new .points li::after { content: "+"; float: right; color: var(--git-green); }
+.card.is-bad h3 { color: var(--destructive); }
+.tag { padding: 0.15em 0.45em; border-radius: 2px; background: color-mix(in oklab, var(--git-green) 14%, transparent); color: var(--git-green); font: 500 0.8em/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.tag.warn { background: color-mix(in oklab, var(--destructive) 14%, transparent); color: var(--destructive); }
+
+.slide .callout { margin-top: auto; padding: 0.7em 1.1em; border: 1px solid var(--border); border-left: 2px solid var(--highlight-foreground); border-radius: 4px; background: var(--highlight); color: var(--highlight-foreground); font-size: 0.82em; }
+
+/* big numbers */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; margin: 0.2em 0 0.6em; }
+.stat { border: 1px solid var(--border); border-radius: 4px; padding: 0.6em 0.9em; }
+.stat .v { font-size: 2.1em; font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; }
+.stat .l { font-size: 0.66em; color: var(--muted-foreground); line-height: 1.35; margin-top: 0.25em; }
+.stat.a .v { color: var(--s1); } .stat.b .v { color: var(--s2); } .stat.c .v { color: var(--ok); }
+
+svg { display: block; width: 100%; height: auto; }
+svg text { fill: var(--foreground); font-family: var(--font-sans); }
+svg .muted { fill: var(--muted-foreground); }
+.fig { flex: 1; min-height: 0; display: grid; place-items: center; }
+.fig svg { max-height: 100%; }
+.legend { display: flex; gap: 1.4em; font-size: 0.66em; color: var(--muted-foreground); margin-bottom: 0.3em; }
+.sw { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.4em; vertical-align: -0.08em; }
+
+.term { font: 0.72em/1.55 var(--font-mono); background: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0.8em 1em; white-space: pre; overflow: hidden; }
+.term .hl { color: var(--s2); font-weight: 600; } .term .c { color: var(--muted-foreground); } .term .w { color: var(--warning); font-weight: 600; }
+.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1.4em; align-items: start; }
+
+/* speaker notes + chrome */
+.notes { display: none; }
+#notes-panel { display: none; flex: none; max-height: 30vh; overflow-y: auto; margin: 0 20px 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); font-size: 14px; line-height: 1.55; }
+body.show-notes #notes-panel { display: block; }
+#notes-panel .h { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground); margin-bottom: 6px; }
+body.hide-chrome nav { visibility: hidden; }
+nav { flex: none; display: flex; align-items: center; justify-content: center; gap: 0; padding: 0 20px 16px; color: var(--muted-foreground); font: 400 12px/1 var(--font-mono); }
+nav > button, nav > span, nav > .dots { height: 30px; border: 1px solid var(--border); background: var(--background); }
+nav > * + * { margin-left: -1px; }
+nav > :first-child { border-radius: 4px 0 0 4px; }
+nav > :last-child { border-radius: 0 4px 4px 0; }
+nav > span { display: grid; place-items: center; padding: 0 12px; color: var(--muted-foreground); }
+nav > .dots { align-items: center; padding: 0 12px; }
+nav > button { min-width: 30px; color: var(--foreground); font: 500 14px/1 var(--font-sans); cursor: pointer; }
+nav > button.txt { padding: 0 10px; font: 400 12px/1 var(--font-mono); color: var(--muted-foreground); }
+nav > button:hover:not(:disabled) { background: var(--accent); }
+nav > button:disabled { color: var(--faint); cursor: default; }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 1px; background: var(--border); cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--foreground); }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="deck" data-auto="deck">
+
+    <!-- 1 -->
+    <section class="slide">
+      <p class="eyebrow">Relate hackathon · Tools as Graphs</p>
+      <h1>A memory for which tools a job needs</h1>
+      <p class="lede">Agents with hundreds of tools waste tokens hunting for the right ones every time. We give them a memory
+        of which tools each kind of job needed, kept as a small graph in Relate on your own machine, so from the second
+        time on they skip the search.</p>
+      <p class="byline">Claude Code plugin + a library for any agent · built on Relate · Dec 2026</p>
+      <aside class="notes">Hi. This is Tools as Graphs. The short version: AI agents now have hundreds of tools, and they waste
+        a lot of tokens working out which few they need. Most of our work repeats, so we gave agents a memory of which tools each
+        kind of job used. It's a small graph in Relate that lives on your machine.</aside>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <p class="eyebrow">The problem · first principles</p>
+      <h2>An agent re-reads its whole tool menu on every step</h2>
+      <div class="stats">
+        <div class="stat a"><div class="v">294</div><div class="l">tools in our test company: Gmail, Slack, Payments, Jira, CRM…</div></div>
+        <div class="stat b"><div class="v">54k</div><div class="l">tokens just to describe them, sent with every single step</div></div>
+        <div class="stat c"><div class="v">274k</div><div class="l">tokens for a typical 10-step job, mostly the same menu again and again</div></div>
+      </div>
+      <ul class="points">
+        <li>The model has no memory between steps: each step re-sends the conversation <b>and the menu</b>.</li>
+        <li>Cost ≈ what it reads per step × number of steps. Two levers: <b>read less</b>, or <b>take fewer steps</b>.</li>
+      </ul>
+      <aside class="notes">Let's start from first principles. An agent works in a loop: read, decide, call a tool, read the
+        result, repeat. And the model has no memory between steps, so every step re-sends everything, including a
+        description of every tool. In our test company that's 294 tools, about 54 thousand tokens, on every single step.
+        A ten-step job reads it ten times.</aside>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <p class="eyebrow">Today’s two options</p>
+      <h2>Show every tool, or make the agent search</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Show everything</h3>
+          <ul class="points">
+            <li>The model sees every option, and wasn’t confused: <b>100%</b> of jobs done</li>
+            <li>But the whole menu is re-read every step: <b>~274k tokens</b> per job</li>
+          </ul>
+        </div>
+        <div class="card is-bad">
+          <h3>Hide them behind search <span class="tag warn">misses</span></h3>
+          <ul class="points">
+            <li>Much cheaper per step</li>
+            <li>But every need costs a search, and unneeded tools pile up in the conversation</li>
+            <li>And search misses: it found Gmail’s “draft”, not “send”. Only <b>69%</b> of jobs done</li>
+          </ul>
+        </div>
+      </div>
+      <p class="callout">Too many tools didn’t confuse the model. Not finding the right one did.</p>
+      <aside class="notes">Today there are two options. Show everything: surprisingly, the model wasn't confused at all and
+        finished every job, but it's expensive. Or hide the tools behind a search. That's cheaper, but each need costs a
+        search, and sometimes the search just misses. In one case it found Gmail's "create draft" but not "send", so the agent
+        saved a draft and gave up. Search finished only 69 percent of jobs.</aside>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <p class="eyebrow">The insight</p>
+      <h2>Most work repeats. The second time, we already know the tools</h2>
+      <ul class="points">
+        <li>A support lead does damaged-item refunds every morning.</li>
+        <li>A developer runs the same release check every week.</li>
+        <li>A consultant runs the same pre-trip check before every flight.</li>
+      </ul>
+      <p class="callout">A mechanic doing their hundredth oil change doesn’t search the whole garage. They grab the oil-change kit.
+        We give the agent a kit for each kind of job, and keep the garage open for anything new.</p>
+      <aside class="notes">Here's the insight. Most work repeats: the same refund every morning, the same release check every
+        week. The first time, the agent has to discover which tools it needs. The second time, we already know. It's like a
+        mechanic grabbing the oil-change kit instead of searching the garage. And the garage stays open for anything
+        new.</aside>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <p class="eyebrow">The idea · a graph in Relate</p>
+      <h2>Jobs, the tools they used, and the order they used them in</h2>
+      <div class="fig">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Jobs connected to tools">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted-foreground, #888)"/></marker></defs>
+        <g font-size="17">
+          <rect x="10" y="20" width="260" height="66" rx="8" fill="var(--s1-tint)" stroke="var(--s1)"/><text x="26" y="48" font-weight="600">Job: release check</text><text x="26" y="72" class="muted" font-size="14">“httpx and react: latest versions…”</text>
+          <rect x="10" y="118" width="260" height="66" rx="8" fill="var(--s1-tint)" stroke="var(--s1)"/><text x="26" y="146" font-weight="600">Job: release check</text><text x="26" y="170" class="muted" font-size="14">“fastapi and express…”</text>
+          <rect x="10" y="216" width="260" height="66" rx="8" fill="var(--s1-tint)" stroke="var(--s1)"/><text x="26" y="244" font-weight="600">Job: trip check</text><text x="26" y="268" class="muted" font-size="14">“Lisbon, Dec 14–18: weather…”</text>
+          <rect x="560" y="14" width="230" height="40" rx="20" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="582" y="40">pypi_get_package</text>
+          <rect x="560" y="68" width="230" height="40" rx="20" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="582" y="94">npm_get_package</text>
+          <rect x="560" y="122" width="230" height="40" rx="20" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="582" y="148">npm_downloads</text>
+          <rect x="560" y="176" width="230" height="40" rx="20" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="582" y="202">osv_query_vulns</text>
+          <rect x="560" y="240" width="230" height="40" rx="20" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="582" y="266">weather_forecast</text>
+        </g>
+        <g stroke="var(--muted-foreground, #888)" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+          <path d="M270,45 C420,35 460,34 557,34"/><path d="M270,52 C420,70 460,88 557,88"/><path d="M270,58 C420,110 460,140 557,142"/><path d="M270,64 C420,160 460,190 557,196"/>
+          <path d="M270,144 C420,60 460,40 557,38"/><path d="M270,150 C420,110 460,92 557,92"/><path d="M270,156 C420,148 460,144 557,144"/><path d="M270,162 C420,190 460,196 557,198"/>
+          <path d="M270,250 C420,256 460,260 557,260"/>
+        </g>
+        <g stroke="var(--s2)" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)">
+          <path d="M795,34 C840,50 840,72 795,86"/><path d="M795,88 C840,104 840,126 795,140"/><path d="M795,142 C840,158 840,180 795,194"/>
+        </g>
+        <text x="850" y="120" class="muted" font-size="13" transform="rotate(90 850 120)">FOLLOWED_BY</text>
+        <text x="330" y="296" class="muted" font-size="13">USED: “this job called this tool”</text>
+      </svg>
+      </div>
+      <p class="lede" style="font-size:.78em">Each job also stores its text, a “meaning fingerprint” for finding similar jobs, and how well it went.
+        One file, on your machine, queried with Cypher.</p>
+      <aside class="notes">The memory is a small graph in Relate. Two kinds of dots: jobs and tools. A line says "this job used
+        this tool", and dashed lines say which tool usually comes next. Each job also stores a fingerprint of its meaning, so we
+        can find similar jobs even when the wording is completely different. It's one file on your machine.</aside>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <p class="eyebrow">How it works</p>
+      <h2>Before, during and after every job</h2>
+      <div class="cols three">
+        <div class="card is-new">
+          <h3>Before · suggest</h3>
+          <ul class="points">
+            <li>Find past jobs that mean the same thing (similarity ≥ 0.88)</li>
+            <li>They vote for the tools they used</li>
+            <li>Preload the regulars, in working order</li>
+            <li>Pass on values that never change (a Slack channel, “sort by stars”)</li>
+          </ul>
+        </div>
+        <div class="card is-new">
+          <h3>During · watch</h3>
+          <ul class="points">
+            <li>Every tool call updates that tool’s health</li>
+            <li>2 failures in a row → flagged (an expired login, say)</li>
+            <li>“Try once, then tell the user what to reconnect”</li>
+            <li>One success clears the flag</li>
+          </ul>
+        </div>
+        <div class="card is-new">
+          <h3>After · record</h3>
+          <ul class="points">
+            <li>Add the job: tools that worked, in order</li>
+            <li>Weight it by how it went: no errors 1.0, recovered 0.7</li>
+            <li>👍 = 1.0, 👎 = 0.4 (weakens, never erases)</li>
+            <li>Learns from a single example</li>
+          </ul>
+        </div>
+      </div>
+      <p class="callout">Nothing is ever taken away: the agent can still search for anything new.</p>
+      <aside class="notes">Here's how it works. Before a job, we find past jobs that mean the same thing. They vote for the
+        tools they used, and we preload those in working order, plus any values that never change, like which Slack channel.
+        During the job, we watch every tool call: if a tool keeps failing, say a login expired, we flag it. After the job, we
+        record it, weighted by how it went and by the user's thumbs up or down. One example is enough to learn a job.</aside>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <p class="eyebrow">In Claude Code · a hooks-only plugin</p>
+      <h2>Install it with one flag. It tells you when it remembers</h2>
+      <div class="split">
+        <div class="term"><span class="c">$ claude --plugin-dir plugin/toolgraph</span>
+
+<span class="c">&gt; refund the damaged item on TCK-6100…</span>
+<span class="hl">🧠 toolgraph: no similar past job yet,</span>
+<span class="hl">   learning from this one</span>
+
+<span class="c">&gt; ticket TCK-6107 needs a refund…</span>
+<span class="hl">🧠 toolgraph: matched 1 past job (0.97),</span>
+<span class="hl">   preloading 10 tools</span>
+
+<span class="w">⚠️ toolgraph: 1 tool failing lately:</span>
+<span class="w">   gmail_send_email</span></div>
+        <ul class="points" style="font-size:.86em">
+          <li><b>Prompt hook:</b> finds similar jobs, tells Claude which tools to load in one go.</li>
+          <li><b>Tool hook:</b> logs every MCP call, tracks health.</li>
+          <li><b>Stop hook:</b> adds the finished job to the graph.</li>
+          <li>Adds no tools of its own, so the menu doesn’t grow. The graph stays in <code>~/.toolgraph/</code>.</li>
+        </ul>
+      </div>
+      <aside class="notes">In Claude Code, it's a plugin made only of hooks, small programs Claude Code runs at set moments.
+        You start Claude Code with one flag. The first time you ask for a refund, it says it's learning. The next time, it says it
+        matched a past job and is preloading the tools. And if a tool keeps failing, it warns you. Everything stays in a folder on
+        your machine.</aside>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <p class="eyebrow">In any agent · four calls</p>
+      <h2>The same memory is a few lines in your own agent</h2>
+      <div class="term" style="font-size:.66em">g = LiveGraph("~/.my-agent/graph.rl")
+
+s = g.<span class="hl">suggest</span>(request)                      <span class="c"># similar past jobs → tools, values, failing tools</span>
+tools = [{**t, "defer_loading": t["name"] not in s["tools"]} for t in ALL_TOOLS]
+                                                <span class="c"># preload those; everything else stays behind search</span>
+for call in run_agent(request, tools):
+    g.<span class="hl">observe_call</span>(call.name, call.ok, call.error)   <span class="c"># tool health</span>
+
+g.<span class="hl">record_job</span>(job_id, request, calls, signal)       <span class="c"># learn from this job</span>
+g.<span class="hl">feedback</span>(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)</div>
+      <p class="callout">This is exactly how we tested it with 69 real public APIs and Anthropic’s tool search.</p>
+      <aside class="notes">You don't need Claude Code. In your own agent it's four calls: suggest before the job, observe each
+        tool call, record the job at the end, and optionally pass on the user's feedback. Suggested tools get loaded up front;
+        everything else stays behind search. That's exactly how we ran the real-API tests.</aside>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <p class="eyebrow">Result 1 · 69 real public APIs, 363 tools</p>
+      <h2>From the second time, repeat jobs need half the tokens</h2>
+      <div class="split">
+        <div>
+          <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>without memory</span><span><span class="sw" style="background:var(--s2)"></span>with memory</span></div>
+          <svg id="curve" viewBox="0 0 520 300" role="img" aria-label="Tokens per job by repeat"></svg>
+        </div>
+        <div>
+          <div class="stats" style="grid-template-columns:1fr; gap:.55em">
+            <div class="stat b"><div class="v">−53%</div><div class="l">input tokens on repeat jobs (95% range −61% to −43%)</div></div>
+            <div class="stat b"><div class="v">−97%</div><div class="l">tool searches: 4 per job → almost none</div></div>
+            <div class="stat c"><div class="v">same</div><div class="l">success with and without memory · −35% cost</div></div>
+          </div>
+        </div>
+      </div>
+      <p class="byline">Wikipedia, arXiv, Hacker News, GitHub, weather, exchange rates, holidays, PyPI, npm, vulnerabilities… · research briefs, release checks, trip checks from pretend users · 72 jobs</p>
+      <aside class="notes">First result. We built an agent with 363 tools, 69 of them real public APIs: arXiv, Hacker News,
+        weather, package registries. Pretend users sent recurring jobs. The first time, memory has nothing to offer. From the
+        second time, tokens drop by about half, searches almost disappear, and the results are the same.</aside>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <p class="eyebrow">Result 2 · our 294-tool company benchmark</p>
+      <h2>It finds the right tools where search misses them</h2>
+      <div class="fig">
+      <svg viewBox="0 0 900 230" role="img" aria-label="Success and tokens vs Anthropic tool search">
+        <g font-size="17">
+          <text x="0" y="22" class="muted" font-size="14">JOBS DONE</text>
+          <text x="0" y="58">Anthropic tool search</text>          <rect x="250" y="40" width="414" height="28" rx="4" fill="var(--s1)"/><text x="674" y="60" font-weight="600">69%</text>
+          <text x="0" y="100">Graph memory</text>
+          <rect x="250" y="82" width="582" height="28" rx="4" fill="var(--s2)"/><text x="842" y="102" font-weight="600">97%</text>
+          <text x="0" y="150" class="muted" font-size="14">TOKENS PER JOB</text>
+          <text x="0" y="186">Anthropic tool search</text>
+          <rect x="250" y="168" width="500" height="28" rx="4" fill="var(--s1)"/><text x="760" y="188" font-weight="600">50k</text>
+          <text x="0" y="226">Graph memory</text>
+          <rect x="250" y="208" width="200" height="22" rx="4" fill="var(--s2)"/><text x="460" y="225" font-weight="600">20k (−59%)</text>
+        </g>
+      </svg>
+      </div>
+      <p class="callout">On jobs it had seen before: 100% done with no searching at all. On brand-new jobs it falls back to search and is about level.</p>
+      <aside class="notes">Second result, on a 294-tool fake company where look-alike systems quietly do the wrong thing.
+        Against Anthropic's built-in tool search, the graph finished 97 percent of jobs versus 69, with 59 percent fewer
+        tokens. On jobs it had seen before, it needed no searching at all. On brand-new jobs, it falls back to search and is
+        about even.</aside>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <p class="eyebrow">Honest result · inside Claude Code</p>
+      <h2>Memory saves what finding tools would have cost, so it depends where you run it</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Tool names hidden (search) <span class="tag">−53% tokens</span></h3>
+          <ul class="points">
+            <li>The agent doesn’t know what exists, so it searches 4 times</li>
+            <li>Each search drags in 5 tools, some irrelevant</li>
+            <li>~19 extra tool descriptions, re-read every step</li>
+            <li>Memory: just the 4 right tools</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Claude Code <span class="tag warn">~−10% tokens</span></h3>
+          <ul class="points">
+            <li>Claude Code already shows every tool’s <i>name</i></li>
+            <li>So it loads ~35 likely tools in one go</li>
+            <li>Memory saves the occasional second search (−28% searches)</li>
+            <li>Small, and noisy between runs</li>
+          </ul>
+        </div>
+      </div>
+      <p class="callout">The plugin is the easiest way to see it. The real win is agents whose tools sit behind search.</p>
+      <aside class="notes">Now the honest part. Inside Claude Code, the gain is small, about ten percent. Here's why, from
+        first principles: memory only saves what finding tools would have cost. Claude Code already shows the model every tool's
+        name, so it finds tools cheaply on its own. Where names are hidden behind search, finding is expensive, and memory
+        saves half the tokens.</aside>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <p class="eyebrow">When a tool breaks</p>
+      <h2>It notices an expired login, stops retrying, and recovers by itself</h2>
+      <div class="fig">
+      <svg viewBox="0 0 900 200" role="img" aria-label="Gmail outage timeline">
+        <rect x="250" y="40" width="380" height="60" rx="6" fill="color-mix(in oklab, var(--destructive, #c93c3c) 12%, transparent)"/>
+        <text x="440" y="30" text-anchor="middle" class="muted" font-size="14">Gmail login expired</text>
+        <line x1="20" y1="70" x2="880" y2="70" stroke="var(--border, #ccc)" stroke-width="2"/>
+        <g font-size="14">
+          <circle cx="300" cy="70" r="9" fill="var(--destructive, #c93c3c)"/><text x="300" y="130" text-anchor="middle">fails</text>
+          <circle cx="400" cy="70" r="9" fill="var(--destructive, #c93c3c)"/><text x="400" y="130" text-anchor="middle">fails → flagged</text>
+          <circle cx="540" cy="70" r="9" fill="var(--warning, #b37a00)"/><text x="540" y="130" text-anchor="middle">tries once,</text><text x="540" y="148" text-anchor="middle">says “reconnect Gmail”</text>
+          <circle cx="720" cy="70" r="9" fill="var(--ok)"/><text x="720" y="130" text-anchor="middle">reconnected: tries,</text><text x="720" y="148" text-anchor="middle">works, flag clears</text>
+          <circle cx="100" cy="70" r="9" fill="var(--ok)"/><text x="100" y="130" text-anchor="middle">works</text>
+        </g>
+      </svg>
+      </div>
+      <ul class="points" style="font-size:.86em">
+        <li>Without the plugin, every affected job kept retrying Gmail.</li>
+        <li>Neither version switched to a look-alike system like Outlook.</li>
+      </ul>
+      <aside class="notes">It also handles broken tools. We simulated Gmail's login expiring. After two failures, the memory
+        flagged Gmail. The next job tried it once, finished everything else, and told the user to reconnect Gmail. When the login
+        came back, the next job tried, it worked, and the flag cleared by itself.</aside>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide">
+      <p class="eyebrow">What reading the traces taught us</p>
+      <h2>Four lessons from the deep dives</h2>
+      <ul class="points">
+        <li><b>The saving is pure retrieval overhead.</b> Side by side, both agents made the same calls and wrote the same answer.
+          Memory just skipped ~20 tool descriptions: 13.7k → 6.0k tokens.</li>
+        <li><b>Memory can’t fix a bad tool.</b> Our own arXiv tool searched for <i>any</i> of the words. Memory sped up the wrong
+          results until we fixed the tool.</li>
+        <li><b>A 👎 is usually about the answer, not the tools.</b> “The forecast doesn’t reach Dec 18.” So 👎 weakens a job; it
+          never erases it.</li>
+        <li><b>“Same every time” isn’t always “intended”.</b> Values left over from retries got remembered too. Next: only remember
+          first-try values.</li>
+      </ul>
+      <aside class="notes">We read the traces job by job, and four lessons stood out. One: the saving is pure retrieval overhead,
+        the same calls and the same answer with a smaller pile to read. Two: memory can't fix a bad tool. Three: a thumbs-down is
+        usually about the answer, not the tools, so it shouldn't erase memory. Four: not everything that repeats is intended.</aside>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide">
+      <p class="eyebrow">Honest limits · what’s next</p>
+      <h2>What we can claim, and what we can’t yet</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Limits</h3>
+          <ul class="points">
+            <li>Pretend users (AI agents), not real people</li>
+            <li>The company benchmark is our own</li>
+            <li>Small samples, mostly one model (Haiku 5.5)</li>
+            <li>Small gain inside Claude Code</li>
+          </ul>
+        </div>
+        <div class="card is-new">
+          <h3>Next</h3>
+          <ul class="points">
+            <li>Tell “unsupported input” apart from “tool is down”</li>
+            <li>Learn tool limits (“forecast stops at 5 days”)</li>
+            <li>Memory as an MCP tool any agent can call</li>
+            <li>A pilot with real users</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">To be clear about the limits: our users were AI agents playing people, the company benchmark is our
+        own, and the samples are small. Next, we'd teach it the difference between "this input isn't supported" and "this tool
+        is down", have it learn tool limits, offer it as an MCP tool, and try it with real users.</aside>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide">
+      <p class="eyebrow">Tools as Graphs</p>
+      <h1>The second time, skip the search</h1>
+      <div class="stats" style="margin-top:.4em">
+        <div class="stat b"><div class="v">−53%</div><div class="l">tokens on repeat jobs, 363 tools</div></div>
+        <div class="stat b"><div class="v">+28 pts</div><div class="l">jobs done vs Anthropic tool search</div></div>
+        <div class="stat c"><div class="v">1</div><div class="l">example to learn a job · local Relate graph</div></div>
+      </div>
+      <div class="term" style="font-size:.62em">claude --plugin-dir plugin/toolgraph        <span class="c"># in Claude Code</span>
+from toolgraph import LiveGraph            <span class="c"># in any agent</span></div>
+      <p class="byline">github.com/pranavpage/tools-as-graphs · SUBMISSION.md · docs/explainer.html · built on Relate</p>
+      <aside class="notes">So that's Tools as Graphs. Agents waste tokens finding tools; most work repeats; so remember. Half
+        the tokens on repeat jobs, more jobs finished than with search, learned from one example, and all of it in a small Relate
+        graph on your machine. Thanks for watching.</aside>
+    </section>
+
+  </div>
+</main>
+<div id="notes-panel"><div class="h">Script · slide <span id="notes-n"></span> (press N to hide)</div><div id="notes-text"></div></div>
+<nav>
+  <button type="button" data-auto="prev" aria-label="Previous slide">‹</button>
+  <div class="dots" data-auto="dots"></div>
+  <span data-auto="count"></span>
+  <button type="button" data-auto="next" aria-label="Next slide">›</button>
+  <button type="button" class="txt" id="toggle-notes" title="Show the script for each slide (N)">script</button>
+</nav>
+
+<script type="module">
+// learning curve: mean input tokens per job by repeat (real APIs, fixed tools, 3 job kinds pooled)
+const noMem = [16, 17, 19, 14, 17, 18], mem = [19, 8, 6, 7, 8, 11];
+{
+  const svg = document.getElementById("curve");
+  const W = 520, H = 300, L = 44, R = 16, T = 14, B = 46, max = 25;
+  const x = i => L + (W - L - R) * i / 5, y = v => T + (H - T - B) * (1 - v / max);
+  let s = "";
+  for (let v = 0; v <= 25; v += 5) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border, #ddd)"/><text x="${L - 8}" y="${y(v) + 5}" text-anchor="end" class="muted" font-size="13">${v}k</text>`;
+  ["1st", "2nd", "3rd", "4th", "5th", "6th"].forEach((t, i) => s += `<text x="${x(i)}" y="${H - B + 22}" text-anchor="middle" class="muted" font-size="13">${t}</text>`);
+  s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="muted" font-size="13">time this kind of job comes in</text>`;
+  const line = (d, c) => `<polyline points="${d.map((v, i) => `${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>` +
+    d.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5.5" fill="${c}" stroke="var(--background, #fff)" stroke-width="2"/>`).join("");
+  s += line(noMem, "var(--s1)") + line(mem, "var(--s2)");
+  s += `<text x="${x(2) + 4}" y="${y(19) - 12}" text-anchor="middle" font-size="14" font-weight="600">19k</text>`;
+  s += `<text x="${x(2)}" y="${y(6) + 24}" text-anchor="middle" font-size="14" font-weight="600">6k</text>`;
+  s += `<text x="${x(0) + 10}" y="${y(19) - 12}" font-size="12" class="muted">nothing learned yet</text>`;
+  svg.innerHTML = s;
+}
+
+const auto = (name) => document.querySelector(`[data-auto="${name}"]`);
+const slides = [...auto("deck").querySelectorAll(".slide")];
+const dots = slides.map((_, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", `Slide ${i + 1}`);
+  b.addEventListener("click", () => show(i));
+  auto("dots").append(b);
+  return b;
+});
+let current = 0;
+function show(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle("is-active", j === current));
+  dots.forEach((d, j) => d.setAttribute("aria-current", String(j === current)));
+  auto("count").textContent = `${current + 1} / ${slides.length}`;
+  auto("prev").disabled = current === 0;
+  auto("next").disabled = current === slides.length - 1;
+  const n = slides[current].querySelector(".notes");
+  document.getElementById("notes-n").textContent = current + 1;
+  document.getElementById("notes-text").textContent = n ? n.textContent.replace(/\s+/g, " ").trim() : "";
+}
+const toggleNotes = () => document.body.classList.toggle("show-notes");
+document.getElementById("toggle-notes").addEventListener("click", toggleNotes);
+auto("prev").addEventListener("click", () => show(current - 1));
+auto("next").addEventListener("click", () => show(current + 1));
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(current + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(current - 1); }
+  if (e.key === "Home") show(0);
+  if (e.key === "End") show(slides.length - 1);
+  if (e.key === "n" || e.key === "N") toggleNotes();
+  if (e.key === "h" || e.key === "H") document.body.classList.toggle("hide-chrome");
+});
+show(Number(new URLSearchParams(location.search).get("slide") ?? 1) - 1);
+</script>
+</body>
+</html>

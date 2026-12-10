@@ -65,6 +65,7 @@ uv run python -m experiments.realapis.bench run   # real-API memory benchmark (n
 ```
 
 ## Links
+- Video slides (15 slides, with a script; press N): [`docs/explainer-video.html`](docs/explainer-video.html)
 - Plain-language explainer, with 5 trace deep dives: [`docs/explainer.html`](docs/explainer.html)
 - Reports:
   - [real APIs](runs/real/REPORT.md)

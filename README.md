@@ -4,8 +4,8 @@
 which tools each kind of job needed, kept as a small graph in [Relate](https://github.com/relatedb/relate) on your
 own machine, so from the second time on they skip the search.**
 
-📖 **New here?** Read the [plain-language explainer](docs/explainer.html) (download and open in a browser) or the
-[submission summary](SUBMISSION.md).
+📖 **New here?** Watch-along slides: [`docs/explainer-video.html`](docs/explainer-video.html). Full plain-language
+explainer: [`docs/explainer.html`](docs/explainer.html) (download and open in a browser). Or the [submission summary](SUBMISSION.md).
 
 ## The problem
 
