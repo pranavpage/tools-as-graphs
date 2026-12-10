@@ -22,7 +22,7 @@ results. It works as a Claude Code plugin or as a few lines in any agent.
 - **Most work repeats,** but agents rediscover the same tools every time.
 
 ## What we built
-- **`toolgraph/`, the memory.** A live graph in Relate: `(Job)-[:USED]->(Tool)`, `(Tool)-[:FOLLOWED_BY]->(Tool)`,
+- **`toolgraph/`, the memory.** A live graph in Relate: `(Job)-[:USED {pos}]->(Tool)`,
   plus a vector index on the job text.
   - **suggest:** find similar past jobs and preload the tools they used, in order, along with values that never change.
   - **record:** add each finished job, weighted by errors and the user's 👍/👎.
@@ -39,7 +39,7 @@ results. It works as a Claude Code plugin or as a few lines in any agent.
   `store/toolgraph.rl` in the repo.
 - **Why this mode:** the memory is personal and must persist. It's written from short-lived Claude Code hook
   processes, so an embedded file beats running a server. And one file is easy to inspect, commit or reset.
-- **What it models:** `(:Job)-[:USED {pos}]->(:Tool)` and `(:Tool)-[:FOLLOWED_BY]->(:Tool)`.
+- **What it models:** `(:Job)-[:USED {pos}]->(:Tool)`, where `pos` is the step at which the job called the tool.
   - Each Job carries its text, a 384-d embedding (vector index `job_emb`), a weight from errors and 👍/👎, and the
     argument values it used.
   - Each Tool carries its health.

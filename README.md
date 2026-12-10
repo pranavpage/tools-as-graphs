@@ -13,7 +13,7 @@ same refund, the same weekly release check, the same pre-trip check.
 
 The relationships that matter:
 - **which tools a kind of job uses:** (Job)-[:USED]->(Tool);
-- **in what order:** (Tool)-[:FOLLOWED_BY]->(Tool);
+- **in what order:** each tool's step in the job, `pos` on the USED edge;
 - **how well it went:** the job's weight, from tool errors and the user's 👍/👎;
 - **which tools are failing right now:** each tool's health.
 
@@ -34,7 +34,7 @@ failing, like an expired login.
   - `(:Job {text, emb, signal, facts})`: one node per finished request. Each has a 384-d embedding of the request,
     with a vector index `job_emb` on it, plus a weight and the argument values it used.
   - `(:Tool {ok_n, err_n, fail_streak, last_error})`: one node per tool, carrying its health.
-  - `(:Job)-[:USED {n, pos}]->(:Tool)` and `(:Tool)-[:FOLLOWED_BY {n}]->(:Tool)`.
+  - `(:Job)-[:USED {n, pos}]->(:Tool)`: how many times, and at which step, the job called the tool.
 - **The two Cypher queries behind a suggestion** ([`toolgraph/graph.py`](toolgraph/graph.py)):
   ```cypher
   CALL db.index.vector.queryNodes('job_emb', $n, $v) YIELD node, score
@@ -43,7 +43,7 @@ failing, like an expired login.
   UNWIND $js AS j MATCH (:Job {id: j.id})-[u:USED]->(t:Tool)
   RETURN t.name AS tool, sum(j.w) AS s, avg(u.pos) AS pos                       // their tools, voted and ordered
   ```
-  After every job, `MERGE` adds the job, its `USED` and `FOLLOWED_BY` edges, and updates each tool's health.
+  After every job, `MERGE` adds the job and its `USED` edges, and updates each tool's health.
 
 ## Setup and run
 
