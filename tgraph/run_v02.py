@@ -84,6 +84,8 @@ def main() -> None:
     ap.add_argument("--trials", type=int, default=2)
     ap.add_argument("--concurrency", type=int, default=5)
     ap.add_argument("--run-dir", default=str(RUN_DIR))
+    ap.add_argument("--agent-model", default=MODEL, help="litellm model id for the agent "
+                    "(the user simulator stays Haiku 5.5)")
     ap.add_argument("--toolbox", help="runs/v0.3/toolbox.json: add synthetic distractor tools")
     ap.add_argument("--graph", default=None, help="default: <run-dir>/graph.rl")
     ap.add_argument("--k", type=int, default=8)
@@ -124,7 +126,7 @@ def main() -> None:
             print(f"=== {name}: {len(ids)} tasks x {args.trials} trials", flush=True)
             run_domain(TextRunConfig(
                 domain=d, agent=f"shortlist_{c}",
-                llm_agent=MODEL,
+                llm_agent=args.agent_model,
                 llm_args_agent=({"cache_control_injection_points":
                                  [{"location": "message", "role": "system"}]}
                                 if args.cache else {}),
