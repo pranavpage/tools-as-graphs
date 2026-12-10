@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 tau3 = ["tau2"]  # only for experiments/tau3 (v0.1–v0.4)
+sdk = ["claude-agent-sdk>=0.2"]  # examples/agent_sdk.py
 
 [tool.uv.sources]
 tau2 = { git = "https://github.com/sierra-research/tau2-bench", rev = "d9222900" }
