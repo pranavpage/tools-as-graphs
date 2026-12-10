@@ -46,13 +46,15 @@ def default_path() -> Path:
 
 
 class LiveGraph:
-    def __init__(self, path: Path | None = None):
+    def __init__(self, path: Path | None = None, read_only: bool = False):
         import relate
 
         self.path = Path(path or default_path())
         new = not self.path.exists()
+        if read_only and new:
+            raise FileNotFoundError(self.path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = relate.connect(str(self.path))
+        self.conn = relate.connect(str(self.path), read_only=read_only) if read_only else relate.connect(str(self.path))
         if new:
             self.conn.execute(
                 f"CREATE VECTOR INDEX job_emb FOR (x:Job) ON (x.emb) OPTIONS {{indexConfig: "

@@ -1,79 +1,106 @@
 # Tools as Graphs
 
-**Agents with hundreds of tools waste tokens hunting for the right ones every time. We give them a memory of
-which tools each kind of job needed, kept as a small graph in [Relate](https://github.com/relatedb/relate) on your
-own machine, so from the second time on they skip the search.**
+Agents with hundreds of tools waste tokens hunting for the right ones every time. We give them a memory of which
+tools each kind of job needed, kept as a small graph in [Relate](https://github.com/relatedb/relate) on your own
+machine, so from the second time on they skip the search.
 
-📖 **New here?** Slides: [`docs/explainer-video.html`](docs/explainer-video.html). Full
-explainer: [`docs/explainer.html`](docs/explainer.html) (download and open in a browser). Or the [submission summary](SUBMISSION.md).
+## Use case
 
-## The problem
+Coding and ops agents now connect to dozens of MCP servers and hundreds of tools. An agent either reads every tool
+description on every step (~54k tokens for 294 tools) or hides the tools behind a search, which costs a search per
+need and fails when it misses: Anthropic's tool search finished 69% of our benchmark jobs. But most work repeats: the
+same refund, the same weekly release check, the same pre-trip check.
 
-With 300+ tools, loading them all costs ~50–80k tokens per call. Hiding them behind a search tool is cheaper,
-but the agent pays a search round for every need, and fails when the search misses.
+The relationships that matter:
+- **which tools a kind of job uses:** (Job)-[:USED]->(Tool);
+- **in what order:** (Tool)-[:FOLLOWED_BY]->(Tool);
+- **how well it went:** the job's weight, from tool errors and the user's 👍/👎;
+- **which tools are failing right now:** each tool's health.
 
-## The idea
+When a new request comes in, toolgraph finds past jobs that mean the same thing and hands the agent their tools up
+front, along with argument values that never change (a Slack channel, `sort=stars`). It flags tools that keep
+failing, like an expired login.
 
-A small graph in Relate: `(Job)-[:USED]->(Tool)`, `(Tool)-[:FOLLOWED_BY]->(Tool)`, plus a vector index on job
-text.
-- **Before a job:** find similar past jobs and preload the tools they used, in order, with argument values
-  that never changed (a Slack channel, a sort order).
-- **After a job:** add it, weighted by how it went: errors, and the user's 👍/👎.
-- **Tool health:** tools that keep failing (an expired login) are flagged and stop being suggested until
-  they work again.
-- **Anything new:** a `find_tools` fallback (or the client's own search) still covers it.
+## How it uses Relate
 
-The same code runs three ways: as a router for our benchmarks, as a **Claude Code plugin** (hooks only:
-[`plugin/toolgraph/`](plugin/toolgraph/)), and as **memory for an API agent** ([`experiments/realapis/`](experiments/realapis/)).
+- **Mode: single file.** Each user's memory is one file, `~/.toolgraph/graph.rl` (or `$TOOLGRAPH_DB`). The store in
+  this repo is [`store/toolgraph.rl`](store/toolgraph.rl).
+- **Why this mode:**
+  - The memory is personal and has to survive between sessions, so in-memory won't do.
+  - It's written from short-lived hook processes, one per Claude Code event, so a single embedded file that any
+    process can open beats running a server.
+  - One file is easy to inspect, copy, commit, or delete to start over.
+- **What the graph models:**
+  - `(:Job {text, emb, signal, facts})`: one node per finished request. Each has a 384-d embedding of the request,
+    with a vector index `job_emb` on it, plus a weight and the argument values it used.
+  - `(:Tool {ok_n, err_n, fail_streak, last_error})`: one node per tool, carrying its health.
+  - `(:Job)-[:USED {n, pos}]->(:Tool)` and `(:Tool)-[:FOLLOWED_BY {n}]->(:Tool)`.
+- **The two Cypher queries behind a suggestion** ([`toolgraph/graph.py`](toolgraph/graph.py)):
+  ```cypher
+  CALL db.index.vector.queryNodes('job_emb', $n, $v) YIELD node, score
+  WHERE node.signal > 0 RETURN node.id AS id, node.signal AS signal, score      // similar past jobs
+
+  UNWIND $js AS j MATCH (:Job {id: j.id})-[u:USED]->(t:Tool)
+  RETURN t.name AS tool, sum(j.w) AS s, avg(u.pos) AS pos                       // their tools, voted and ordered
+  ```
+  After every job, `MERGE` adds the job, its `USED` and `FOLLOWED_BY` edges, and updates each tool's health.
+
+## Setup and run
+
+**Prerequisites:** Python 3.12+ and [uv](https://docs.astral.sh/uv/). No API key is needed for the first result.
+
+```bash
+git clone https://github.com/pranavpage/tools-as-graphs && cd tools-as-graphs
+uv sync
+uv run python -m toolgraph.show          # opens store/toolgraph.rl: what it learned, the Cypher, a live suggestion,
+                                         # and a picture of the graph in store/toolgraph.html
+```
+
+The first run downloads a small embedding model (~70 MB). Expected output:
+`18 Job nodes · 13 Tool nodes · 72 USED …`, then for a new release-check request,
+`→ preload: pypi_get_package → npm_get_package → npm_downloads → osv_query_vulns`.
+
+**With an API key** (`export ANTHROPIC_API_KEY=…`):
+
+```bash
+uv run python -m demo.race                       # two agents race the same task live, with and without memory
+claude --plugin-dir plugin/toolgraph             # the plugin in your own Claude Code (learns into ~/.toolgraph/)
+uv run python -m experiments.realapis.bench run  # the real-API benchmark (writes runs/real/)
+```
+
+Every other experiment is in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+
+## Where the data lives
+
+- **[`store/toolgraph.rl`](store/toolgraph.rl): the persistent Relate store,** a single file. It's the memory learned
+  from 18 real-API jobs (research briefs, release checks, trip checks). `toolgraph.show` draws it as
+  `store/toolgraph.html`.
+- **`runs/*/graph.rl`:** the store each experiment produced. `runs/real/` and `runs/live/` hold traces and reports.
 
 ## Results
 
 | Setting | Compared with | Result |
 |---|---|---|
-| Our 294-tool company benchmark, 59 checked tasks ([report](runs/sprawl/REPORT.md)) | Anthropic BM25 tool search | **+28 pts success** (97% vs 69%), **−59% tokens** |
-| Agent with 363 tools, 69 of them real public APIs, recurring jobs ([report](runs/real/REPORT.md)) | same agent without memory | **−53% tokens, −35% cost, −97% tool searches** from the 2nd job of a kind |
-| Real Claude Code with the plugin, 294 MCP tools ([report](runs/live/REPORT.md)) | Claude Code's own tool search | −28% searches, ~−10% tokens (noisy) |
+| 69 real public APIs (363 tools), recurring jobs ([report](runs/real/REPORT.md)) | same agent, no memory | **−53% tokens** (95% CI −61% to −43%), **−35% cost**, **−97% searches**, same success |
+| Our 294-tool company benchmark ([report](runs/sprawl/REPORT.md)) | Anthropic BM25 tool search | **+28 pts success** (97% vs 69%), **−59% tokens** |
+| Real Claude Code, 294 MCP tools ([report](runs/live/REPORT.md)) | Claude Code's own tool search | −28% searches, ~−10% tokens (Claude Code already lists every tool name) |
 
-**What we learned**
-- **Retrieval misses break tasks; too many tools don't.** Haiku 5.5 handled all 294 tools at 100%. Search
-  failed when it couldn't find a tool, such as Gmail's "send".
-- **Memory pays off most when tool names are hidden.** Claude Code already lists every tool name, so the gain
-  there is small.
-- **One example is enough.** From the second job of a kind, the right tools are preloaded and the agent stops
-  searching.
-- **A 👎 is usually about the answer, not the tools.** Treat it as a weak signal. Our first version let it
-  erase good tool memory.
-- **Memory can't fix bad tools or API limits**: see the [trace reviews](runs/real/REPORT.md#trace-reviews-8-traces-first-run).
+It learns a kind of job from one example.
 
-## Try it
+**Limits:**
+- All users were pretend users (Haiku agents); no real person's data was used.
+- The company benchmark is our own.
+- The samples are small.
+- Memory can't fix a broken tool or an API that lacks the data.
 
-```bash
-uv sync
-claude --plugin-dir plugin/toolgraph                 # the plugin in your own Claude Code (graph in ~/.toolgraph/)
-demo/claude.sh 1                                     # demo: a daily 5-ticket queue on a fake company, day 1, 2, ...
-uv run python -m experiments.realapis.bench run      # the real-API memory benchmark (ANTHROPIC_API_KEY)
-```
+## More
 
-The graph starts empty and stays on your machine. Every request and all feedback in our experiments come from
-pretend users (Haiku); no real person's usage was used.
-
-## Repo map
-
-```
-toolgraph/        the product: graph.py (suggest, record, feedback, tool health), hooks.py (Claude Code hooks + CLI)
-plugin/toolgraph/ the Claude Code plugin (hooks only)
-demo/             daily-queue demo: launcher, headless race, chart
-experiments/      how we tested it
-  realapis/       69 real public-API tools + the memory benchmark
-  sprawl/         the 294-tool fake company (world, tools, tasks, MCP server) + Claude Code runs
-  tau3/           first experiments on tau3 (v0.1–v0.4)
-runs/             one REPORT.md per experiment, with data
-docs/             REPRODUCE.md (every command), graph-vs-search-chat.html (one job as two chats)
-```
-
-Reports, in order:
-- [v0.1](runs/v0.1/REPORT.md): is there a gap?
-- [v0.2](runs/v0.2/REPORT.md), [v0.3](runs/v0.3/REPORT.md), [v0.4](runs/v0.4/REPORT.md): tau3 at 43 and 277 tools, and DeepSeek.
-- [sprawl](runs/sprawl/REPORT.md): the company benchmark.
-- [live](runs/live/REPORT.md): the Claude Code plugin.
-- [real](runs/real/REPORT.md): real APIs.
+- **Slides:** [`docs/explainer-video.html`](docs/explainer-video.html), 2 minutes. Press N for the script.
+- **Full explainer:** [`docs/explainer.html`](docs/explainer.html).
+- **Submission text:** [`SUBMISSION.md`](SUBMISSION.md).
+- **Code:**
+  - `toolgraph/`: the memory (`graph.py`), Claude Code hooks and CLI (`hooks.py`), and the viewer (`show.py`).
+  - `plugin/toolgraph/`: the Claude Code plugin.
+  - `demo/`: the race and the daily-queue demo.
+  - `experiments/`: the benchmarks.
+  - `runs/`: reports and data.

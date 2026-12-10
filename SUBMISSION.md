@@ -35,13 +35,16 @@ results. It works as a Claude Code plugin or as a few lines in any agent.
   - streams of recurring jobs from pretend users, in real Claude Code.
 
 ## How it uses Relate
-Relate is the whole memory: one embedded graph file per user, written live after every job. It handles:
-- **Similarity:** Cypher vector search over job embeddings finds similar past jobs.
-- **Votes:** graph traversals gather the tools those jobs used, weighted by similarity × outcome.
-- **Ordering:** `FOLLOWED_BY` edges and call positions put the tools in working order.
-- **Health:** each tool's success and failure counts live on its node.
-
-No server, no setup: it starts empty and stays on your machine.
+- **Mode: single file.** Each user's memory is one embedded file: `~/.toolgraph/graph.rl`, or
+  `store/toolgraph.rl` in the repo.
+- **Why this mode:** the memory is personal and must persist. It's written from short-lived Claude Code hook
+  processes, so an embedded file beats running a server. And one file is easy to inspect, commit or reset.
+- **What it models:** `(:Job)-[:USED {pos}]->(:Tool)` and `(:Tool)-[:FOLLOWED_BY]->(:Tool)`.
+  - Each Job carries its text, a 384-d embedding (vector index `job_emb`), a weight from errors and 👍/👎, and the
+    argument values it used.
+  - Each Tool carries its health.
+- **How it's queried:** a suggestion is two Cypher queries. Vector search finds similar past jobs, then a `USED`
+  match votes for their tools and orders them. After each job, `MERGE` adds it to the graph.
 
 ## Results
 | Setting | Compared with | Result |
@@ -58,13 +61,14 @@ No server, no setup: it starts empty and stays on your machine.
 
 ## Try it
 ```bash
-uv sync
-claude --plugin-dir plugin/toolgraph              # in your own Claude Code
-demo/claude.sh 1                                  # demo: a fake company's daily 5-ticket queue, day 1, 2, ...
-uv run python -m experiments.realapis.bench run   # real-API memory benchmark (needs ANTHROPIC_API_KEY)
+git clone https://github.com/pranavpage/tools-as-graphs && cd tools-as-graphs && uv sync
+uv run python -m toolgraph.show                   # no API key: opens store/toolgraph.rl, shows the Cypher, makes a suggestion
+uv run python -m demo.race                        # needs ANTHROPIC_API_KEY: two agents race the same task, with and without memory
+claude --plugin-dir plugin/toolgraph              # the plugin in your own Claude Code
 ```
 
 ## Links
+- Persistent Relate store: [`store/toolgraph.rl`](store/toolgraph.rl), with its picture at [`store/toolgraph.html`](store/toolgraph.html)
 - Slides (15): [`docs/explainer-video.html`](docs/explainer-video.html)
 - Explainer, with five trace reviews: [`docs/explainer.html`](docs/explainer.html)
 - Reports:
