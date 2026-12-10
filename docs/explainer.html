@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tools as Graphs: a memory for which tools a job needs</title>
+<style>
+  /* standalone defaults (inside Conductor, its theme supplies these) */
+  :root { color-scheme: light dark;
+    --background: light-dark(#ffffff, #161616); --foreground: light-dark(#1a1a1a, #ececec);
+    --card: light-dark(#fafafa, #1e1e1e); --card-foreground: var(--foreground);
+    --muted: light-dark(#f1f1f1, #262626); --muted-foreground: light-dark(#666666, #9c9c9c);
+    --border: light-dark(#e3e3e3, #333333); --input: light-dark(#d6d6d6, #3a3a3a);
+    --success: light-dark(#23874c, #3fb871); --warning: light-dark(#b37a00, #e0a630); --destructive: light-dark(#c93c3c, #ec6a6a);
+    --radius: 8px; --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+  code, pre { font-family: var(--font-mono); }
+  a { color: light-dark(#1f6fd1, #5aa2f0); }
+</style>
+<style>
+  :root {
+    --s1: light-dark(#257de0, #338ced);
+    --s2: light-dark(#f47230, #e76624);
+    --s1-tint: color-mix(in oklab, var(--s1) 14%, transparent);
+    --s2-tint: color-mix(in oklab, var(--s2) 14%, transparent);
+    --ok-tint: color-mix(in oklab, var(--success, #2e9e5b) 14%, transparent);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.6; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 28px 16px 28px 20px;
+            border-right: 1px solid var(--border); font-size: 13px; }
+  nav.toc .t { font-weight: 600; margin-bottom: 10px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; font-size: 11px; }
+  nav.toc a { display: block; color: var(--muted-foreground); text-decoration: none; padding: 3px 0 3px 8px; border-left: 2px solid transparent; }
+  nav.toc a:hover { color: var(--foreground); border-left-color: var(--s1); }
+  nav.toc a.sub { padding-left: 20px; font-size: 12px; }
+  main { padding: 32px 48px 80px; max-width: 860px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav.toc { display: none; } main { padding: 20px; } }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.01em; }
+  h2 { font-size: 23px; margin: 56px 0 6px; padding-top: 16px; border-top: 1px solid var(--border); letter-spacing: -.01em; }
+  h3 { font-size: 17px; margin: 30px 0 6px; }
+  h4 { font-size: 15px; margin: 22px 0 4px; }
+  p, li { font-size: 15px; }
+  .lede { font-size: 17px; color: var(--muted-foreground); margin: 0 0 20px; }
+  .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground); margin-bottom: 6px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 8px; }
+  @media (max-width: 700px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; background: var(--card); }
+  .tile .v { font-size: 26px; font-weight: 650; line-height: 1.2; }
+  .tile .l { font-size: 12.5px; color: var(--muted-foreground); }
+  .box { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin: 18px 0; background: var(--card); }
+  .box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+  .box .bt { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .fp { border-left: 4px solid var(--s1); } .fp .bt { color: var(--s1); }
+  .plain { border-left: 4px solid var(--success); } .plain .bt { color: var(--success); }
+  .warn { border-left: 4px solid var(--warning); } .warn .bt { color: var(--warning); }
+  .judge { border-left: 4px solid var(--s2); } .judge .bt { color: var(--s2); }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; color: var(--muted-foreground); font-size: 12.5px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font-size: 0.88em; background: var(--muted); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--muted); padding: 12px 14px; border-radius: var(--radius); overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 22px 0; }
+  figcaption { font-size: 13px; color: var(--muted-foreground); margin-top: 6px; }
+  svg text { fill: var(--foreground); font-family: var(--font-sans); }
+  svg .muted { fill: var(--muted-foreground); }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted-foreground); margin: 6px 0; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .trace { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  @media (max-width: 760px) { .trace { grid-template-columns: 1fr; } }
+  .trace .col { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .trace .hd { padding: 8px 12px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+  .trace .hd.a { background: var(--s1-tint); } .trace .hd.b { background: var(--s2-tint); }
+  .trace ol { margin: 0; padding: 8px 12px 10px 30px; font-size: 12.5px; font-family: var(--font-mono); line-height: 1.55; }
+  .trace li { font-size: 12.5px; margin: 2px 0; }
+  .trace .s { color: var(--s1); } .trace .e { color: var(--destructive); } .trace .m { color: var(--muted-foreground); }
+  .steps { counter-reset: st; list-style: none; padding-left: 0; }
+  .steps li { counter-increment: st; position: relative; padding-left: 36px; margin: 10px 0; }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%;
+                      background: var(--s1-tint); color: var(--s1); font-weight: 650; font-size: 13px; display: grid; place-items: center; }
+  .choice { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+  .choice label { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; user-select: none; }
+  .choice input { display: none; }
+  .choice input:checked + span { color: var(--s2); font-weight: 600; }
+  .choice label:has(input:checked) { border-color: var(--s2); background: var(--s2-tint); }
+  textarea { width: 100%; min-height: 54px; border: 1px solid var(--input); border-radius: var(--radius); padding: 8px 10px;
+             font: inherit; font-size: 13.5px; background: var(--background); color: var(--foreground); resize: vertical; }
+  #summary { white-space: pre-wrap; font-family: var(--font-mono); font-size: 12.5px; }
+  .pill { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted-foreground); margin-right: 4px; }
+  .appx h2 { border-top: 2px solid var(--border); }
+  .small { font-size: 13px; color: var(--muted-foreground); }
+  hr.thin { border: 0; border-top: 1px dashed var(--border); margin: 26px 0; }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+  <div class="t">Contents</div>
+  <a href="#short">The short version</a>
+  <a href="#fp">1. First principles: what an agent pays for</a>
+  <a href="#idea">2. The idea: a graph of jobs and tools</a>
+  <a class="sub" href="#similar">How “similar” works</a>
+  <a class="sub" href="#recipe">The recipe, step by step</a>
+  <a class="sub" href="#learn">How it learns</a>
+  <a class="sub" href="#health">Tool health</a>
+  <a href="#plugin">3. The plugin in Claude Code</a>
+  <a class="sub" href="#hooks">What a hook is</a>
+  <a class="sub" href="#use-cc">How to use it</a>
+  <a href="#custom">4. With your own agent</a>
+  <a href="#evidence">5. What we measured</a>
+  <a class="sub" href="#journey">The journey</a>
+  <a class="sub" href="#why-differ">Why results differ by setting</a>
+  <a class="sub" href="#curve">The learning curve</a>
+  <a class="sub" href="#outage">When a tool breaks</a>
+  <a class="sub" href="#sure">How sure are we?</a>
+  <a href="#judge">6. Judgement calls (yours)</a>
+  <a href="#mine">Your judgement, collected</a>
+  <a href="#appx">Appendix: 5 deep dives</a>
+  <a class="sub" href="#dd1">A. Where the savings come from</a>
+  <a class="sub" href="#dd2">B. Memory can’t fix a bad tool</a>
+  <a class="sub" href="#dd3">C. The regression that wasn’t</a>
+  <a class="sub" href="#dd4">D. What gets remembered</a>
+  <a class="sub" href="#dd5">E. The 👎 that erased memory</a>
+  <a href="#gloss">Glossary</a>
+  <a href="#sources">Where every number comes from</a>
+</nav>
+
+<main>
+<div class="kicker">Tools as Graphs · Relate hackathon · Dec 10, 2026 · about 30 minutes</div>
+<h1>A memory for which tools a job needs</h1>
+<p class="lede">An AI agent with hundreds of tools spends a lot of effort working out which few it needs for the job in
+front of it. People repeat their work, though. This page explains, from the ground up, a small graph that remembers
+which tools each kind of job used, hands the agent those tools next time, and learns as it goes. It also covers
+what we measured, where it does and doesn’t help, and the decisions that are still yours to make.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="v">−53%</div><div class="l">tokens per repeat job, agent with 363 tools and hidden tool names</div></div>
+  <div class="tile"><div class="v">+28 pts</div><div class="l">success vs Anthropic’s tool search, on our 294-tool benchmark</div></div>
+  <div class="tile"><div class="v">1 job</div><div class="l">is enough to learn a kind of job</div></div>
+  <div class="tile"><div class="v">~−10%</div><div class="l">tokens inside Claude Code, where the gain is small (and why)</div></div>
+</div>
+
+<h2 id="short">The short version</h2>
+<ul>
+  <li><b>The cost:</b> an agent has to read a description of every tool it might use, on every step. Hundreds of
+    tools means tens of thousands of words, re-read many times per job.</li>
+  <li><b>Today’s two fixes</b> are to show everything (expensive) or to make the agent search for tools as it goes.
+    Search is cheaper, but each search costs a step, and it fails when it misses the right tool.</li>
+  <li><b>Our fix:</b> remember. Keep a small graph, a map of dots and lines, recording which tools each past job
+    used. When a similar job comes in, hand the agent those tools up front.</li>
+  <li><b>It learns by itself.</b> After every job it records what was used, whether it worked, and the user’s
+    👍/👎. It also notices tools that keep failing, such as an expired login.</li>
+  <li><b>Results:</b> it helps a lot when tool names are hidden behind search (−53% tokens, −97% searches on repeat
+    jobs), and only a little inside Claude Code, which already shows the agent every tool name.</li>
+  <li><b>What it isn’t:</b> it doesn’t make the agent smarter, and it can’t fix a broken tool or an API that simply
+    doesn’t have the data. The <a href="#appx">deep dives</a> show both.</li>
+</ul>
+
+<!-- ============================================================ 1 -->
+<h2 id="fp">1. First principles: what an agent pays for</h2>
+
+<h3>An agent is a loop, and it rereads everything each time</h3>
+<p>An AI agent works in a loop. It reads the conversation, decides what to do, calls a tool (look up an order,
+send an email, search arXiv), reads the result, and goes round again until the job is done. The model has <b>no
+memory between steps</b>: every step sends it the <i>whole</i> conversation again, including the instructions and
+the menu of tools.</p>
+
+<h3>A tool is a short manual, and the menu is long</h3>
+<p>To the model, a tool is a name, a description of what it does, and a list of the inputs it takes. Each costs a
+hundred or so tokens. (A token is roughly ¾ of a word, and you pay per token.) Our fake company has 294 tools, so
+its menu alone was about <b>54,000 tokens per step</b>. A typical 10-step job re-sent it 10 times, which came to
+about <b>274,000 tokens per job</b>, measured.</p>
+
+<div class="box fp"><div class="bt">First principles</div>
+<p>Cost ≈ (size of what the model reads per step) × (number of steps). There are exactly two levers: make each step
+smaller (show fewer tools), or take fewer steps (don’t waste steps hunting for tools). Prompt caching makes re-reading
+about ten times cheaper, but it’s still paid on every step.</p></div>
+
+<h3>Option A: show everything</h3>
+<p>Simple, and the model then sees every option. Surprisingly, it was <b>not confused</b>. With all 294 tools,
+including look-alikes like “Outlook” beside “Gmail” and “PayPal” beside “Payments”, Claude Haiku 5.5 completed 100%
+of our test jobs. The problem is purely cost: every step reads the whole menu.</p>
+
+<h3>Option B: hide the tools and let the agent search</h3>
+<p>The menu is hidden. When the agent needs something it searches (“send email to a customer”), and the 3–5
+best-matching tools appear. This is what Anthropic’s tool search does. It’s much cheaper per step, but it has two
+costs of its own:</p>
+<ul>
+  <li><b>Each need costs a search,</b> and every tool a search returns joins the conversation for the rest of the
+    job, including the ones that weren’t needed.</li>
+  <li><b>Search can miss.</b> On our benchmark, a search for “send email Gmail support customer” returned Gmail’s
+    “create draft” but not its “send”. The agent saved a draft and stopped. Search finished only 69% of jobs,
+    against 100% with everything shown.</li>
+</ul>
+
+<h3>Option C (ours): remember</h3>
+<p>Most work repeats. A support lead handles damaged-item refunds every morning, and a developer checks package
+releases every week. The first time, the agent has to discover which tools a job needs. The second time, we already
+know.</p>
+
+<div class="box plain"><div class="bt">In plain words</div>
+<p>A mechanic doing an oil change for the hundredth time doesn’t look through the whole garage. They grab the oil-change
+kit. We give the agent a kit for each kind of job it has done before, and keep the garage open in case something new
+comes up.</p></div>
+
+<!-- ============================================================ 2 -->
+<h2 id="idea">2. The idea: a graph of jobs and tools</h2>
+<p>A <b>graph</b> here just means dots joined by lines. We keep it in <a href="#gloss">Relate</a>, a small graph
+database that lives in one file on your machine.</p>
+
+<figure>
+<svg viewBox="0 0 760 300" width="100%" role="img" aria-label="Jobs connected to the tools they used">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--muted-foreground, #8a8a8a)"/></marker>
+  </defs>
+  <!-- jobs -->
+  <g font-size="12.5">
+    <rect x="20" y="30" width="200" height="54" rx="8" fill="var(--s1-tint)" stroke="var(--s1)"/>
+    <text x="34" y="52" font-weight="600">Job: release check</text><text x="34" y="70" class="muted" font-size="11.5">“httpx and react: latest versions…”</text>
+    <rect x="20" y="120" width="200" height="54" rx="8" fill="var(--s1-tint)" stroke="var(--s1)"/>
+    <text x="34" y="142" font-weight="600">Job: release check</text><text x="34" y="160" class="muted" font-size="11.5">“fastapi and express: …”</text>
+    <rect x="20" y="210" width="200" height="54" rx="8" fill="var(--s1-tint)" stroke="var(--s1)"/>
+    <text x="34" y="232" font-weight="600">Job: trip check</text><text x="34" y="250" class="muted" font-size="11.5">“Lisbon, Dec 14–18: weather…”</text>
+  </g>
+  <!-- tools -->
+  <g font-size="12.5">
+    <rect x="470" y="18" width="190" height="34" rx="17" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="490" y="40">pypi_get_package</text>
+    <rect x="470" y="66" width="190" height="34" rx="17" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="490" y="88">npm_get_package</text>
+    <rect x="470" y="114" width="190" height="34" rx="17" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="490" y="136">npm_downloads</text>
+    <rect x="470" y="162" width="190" height="34" rx="17" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="490" y="184">osv_query_vulns</text>
+    <rect x="470" y="222" width="190" height="34" rx="17" fill="var(--s2-tint)" stroke="var(--s2)"/><text x="490" y="244">weather_forecast</text>
+  </g>
+  <g stroke="var(--muted-foreground, #8a8a8a)" stroke-width="1.3" fill="none" marker-end="url(#ar)">
+    <path d="M220,50 C340,40 380,35 468,35"/><path d="M220,57 C340,70 380,83 468,83"/><path d="M220,62 C340,110 380,130 468,131"/><path d="M220,67 C340,150 380,175 468,179"/>
+    <path d="M220,140 C340,60 380,40 468,38"/><path d="M220,145 C340,100 380,85 468,85"/><path d="M220,150 C340,140 380,133 468,133"/><path d="M220,155 C340,175 380,180 468,181"/>
+    <path d="M220,237 C340,240 380,239 468,239"/>
+  </g>
+  <text x="300" y="285" class="muted" font-size="12">USED: “this job called this tool” · dashed FOLLOWED_BY: “this tool came next”</text>
+  <g stroke="var(--s2)" stroke-width="1.3" fill="none" marker-end="url(#ar)" stroke-dasharray="4 3">
+    <path d="M665,35 C700,50 700,70 665,83"/><path d="M665,83 C700,98 700,118 665,131"/><path d="M665,131 C700,146 700,166 665,179"/>
+  </g>
+  <text x="700" y="110" class="muted" font-size="11" transform="rotate(90 700 110)">FOLLOWED_BY</text>
+</svg>
+<figcaption>Two kinds of dots, <b>jobs</b> (blue) and <b>tools</b> (orange), and two kinds of lines: a job USED a tool, and
+one tool was FOLLOWED_BY another. Each job also stores its text, a “meaning fingerprint” of that text, and how well
+it went.</figcaption>
+</figure>
+
+<h3 id="similar">How “similar” works</h3>
+<p>A new request never matches an old one word for word: “refund the damaged item on TCK-6100” and “ticket TCK-6107
+needs a refund for a broken item” share almost no words. So we compare <b>meaning</b> instead. A small, free model
+(bge-small) turns any text into a list of 384 numbers, an <i>embedding</i>, built so that texts that mean similar
+things get similar lists. Relate can find the stored jobs whose lists are closest to the new one, and scores each
+match between 0 and 1.</p>
+<div class="box warn"><div class="bt">A lesson we learned the hard way</div>
+<p>Our first similarity cut-off was 0.8, and it matched a “refund a damaged item” job to a “reship a missing item” job.
+It turned out Relate’s score is (1 + cosine) / 2, so 0.8 was far looser than it looked. Measured on our requests, the
+same kind of job scores 0.90 or higher and different kinds at most 0.86. We now use <b>0.88</b>. The gap is narrow,
+and a real user’s wording will vary more than our pretend users’ did.</p></div>
+
+<h3 id="recipe">The recipe, step by step (before each job)</h3>
+<ol class="steps">
+  <li><b>Find look-alikes.</b> Take the new request’s fingerprint and fetch up to 5 past jobs scoring at least 0.88 that
+    weren’t marked as failures.</li>
+  <li><b>Let them vote.</b> Each past job votes for the tools it used, weighted by how similar it is and how well it went.</li>
+  <li><b>Keep the regulars.</b> Keep tools that got at least about a third of the vote (up to 30), and drop tools
+    that are currently failing.</li>
+  <li><b>Put them in working order.</b> Sort the tools by where they usually came in a job: look up the ticket first,
+    then the order, then the refund.</li>
+  <li><b>Add remembered values.</b> Pass on argument values that were the same in most of those jobs and didn’t come
+    from the request itself, like the Slack channel <code>eng-escalations</code> or <code>sort=stars</code>. Only one value
+    per argument, and only if it appeared in at least 2 jobs and 60% of the matches.</li>
+  <li><b>Hand it over.</b> Load those tools for the agent and add a short note: “Similar past requests used these tools
+    in this order…”. If nothing matched, do nothing; the agent searches as usual.</li>
+</ol>
+
+<h3 id="learn">How it learns (after each job)</h3>
+<p>When a job finishes, it becomes a new dot. It links to the tools that worked at least once, records the order they
+were called in, and saves short argument values. It also gets a <b>weight</b> for how much to trust it next time:</p>
+<table>
+  <tr><th>What happened</th><th class="num">Weight</th><th>Why</th></tr>
+  <tr><td>No tool errors</td><td class="num">1.0</td><td>Clean run: trust it.</td></tr>
+  <tr><td>Some errors, but every failing tool later worked</td><td class="num">0.7</td><td>The agent recovered; the tools were right.</td></tr>
+  <tr><td>Some tool never worked (an expired login, say)</td><td class="num">0.3</td><td>Probably not a good template.</td></tr>
+  <tr><td>User says 👍</td><td class="num">1.0</td><td>Overrides the automatic weight.</td></tr>
+  <tr><td>User says 👎</td><td class="num">0.4</td><td>Weakens the job without erasing it. A 👎 is usually about the answer, not the tools (<a href="#dd5">deep dive E</a>).</td></tr>
+</table>
+
+<h3 id="health">Tool health</h3>
+<p>Every tool call also updates that tool’s record: how often it worked, how often it failed, and how many times in a
+row it has failed. After <b>2 failures in a row</b> a tool is flagged. It’s left out of suggestions, and the agent is
+told: “this tool failed on its last calls; try it once, and if it fails again, don’t retry or switch to a different
+system; tell the user which integration needs reconnecting.” One successful call clears the flag, and the flag also
+expires after an hour.</p>
+
+<h3>What it deliberately doesn’t do</h3>
+<ul>
+  <li>It never removes tools from the agent. The full search is always there for anything new.</li>
+  <li>It doesn’t write the answer or choose arguments. Remembered values are hints.</li>
+  <li>It doesn’t share anything. The graph is one file on your machine and starts empty.</li>
+</ul>
+
+<!-- ============================================================ 3 -->
+<h2 id="plugin">3. The plugin in Claude Code</h2>
+
+<h3 id="hooks">What a hook is</h3>
+<p>Claude Code lets a plugin register <b>hooks</b>: small programs it runs at set moments, like “the user just sent a
+message” or “a tool just finished”. A hook can read what happened and add a line of context for the model. The
+toolgraph plugin is only hooks. It adds no tools of its own, so it doesn’t make the menu any longer.</p>
+
+<figure>
+<svg viewBox="0 0 760 250" width="100%" role="img" aria-label="Timeline of one request with the plugin's hooks">
+  <line x1="40" y1="120" x2="730" y2="120" stroke="var(--border, #d9d9d9)" stroke-width="2"/>
+  <g font-size="12.5">
+    <circle cx="70" cy="120" r="7" fill="var(--s1)"/><text x="40" y="100" font-weight="600">You send a request</text>
+    <rect x="40" y="140" width="190" height="92" rx="8" fill="var(--s1-tint)" stroke="var(--s1)"/>
+    <text x="52" y="160" font-weight="600">UserPromptSubmit hook</text>
+    <text x="52" y="178" font-size="11.5">find similar past jobs →</text>
+    <text x="52" y="194" font-size="11.5">add “use these tools, in this</text>
+    <text x="52" y="210" font-size="11.5">order” + remembered values</text>
+    <text x="52" y="226" font-size="11.5" class="muted">~0.3 s</text>
+
+    <circle cx="330" cy="120" r="7" fill="var(--s2)"/><text x="280" y="100" font-weight="600">Claude works</text>
+    <text x="250" y="68" font-size="11.5" class="muted">one ToolSearch “select:” loads</text>
+    <text x="250" y="83" font-size="11.5" class="muted">all suggested tools at once</text>
+    <rect x="250" y="140" width="190" height="76" rx="8" fill="var(--s2-tint)" stroke="var(--s2)"/>
+    <text x="262" y="160" font-weight="600">PostToolUse hook</text>
+    <text x="262" y="178" font-size="11.5">after every MCP tool call:</text>
+    <text x="262" y="194" font-size="11.5">log it, update tool health</text>
+
+    <circle cx="560" cy="120" r="7" fill="var(--success, #2e9e5b)"/><text x="515" y="100" font-weight="600">Claude answers</text>
+    <rect x="470" y="140" width="190" height="76" rx="8" fill="var(--ok-tint)" stroke="var(--success, #2e9e5b)"/>
+    <text x="482" y="160" font-weight="600">Stop hook</text>
+    <text x="482" y="178" font-size="11.5">add this job to the graph,</text>
+    <text x="482" y="194" font-size="11.5">weighted by how it went</text>
+
+    <circle cx="700" cy="120" r="7" fill="var(--muted-foreground, #8a8a8a)"/><text x="655" y="100" font-weight="600">Your 👍/👎</text>
+    <text x="640" y="160" font-size="11.5" class="muted">optional:</text>
+    <text x="640" y="176" font-size="11.5" class="muted">overrides the</text>
+    <text x="640" y="192" font-size="11.5" class="muted">job’s weight</text>
+  </g>
+</svg>
+<figcaption>One request, end to end. Only the first hook changes what Claude sees; the others watch and record.</figcaption>
+</figure>
+
+<h3>What you see</h3>
+<p>One line per request in the Claude Code window:</p>
+<pre><code>🧠 toolgraph: no similar past job yet, learning from this one
+🧠 toolgraph: matched 2 past job(s) (best 0.96), preloading 29 tools, 4 remembered values
+⚠️ toolgraph: 1 tool(s) failing lately: gmail_send_email</code></pre>
+<p>And Claude itself gets a note like:</p>
+<pre><code>toolgraph: 2 similar past request(s) (best match 0.96) were done with these tools, in this order:
+helpdesk_get_ticket -> shop_list_order_items -> payments_list_charges -> payments_create_refund -> helpdesk_add_comment -> helpdesk_update_ticket
+Load them all at once with ToolSearch query "select:mcp__acme__helpdesk_get_ticket,…". Search for anything else you need.
+toolgraph: these argument values were the same in the similar past jobs; reuse them instead of looking them up
+(unless this request says otherwise): slack_post_message(channel='eng-escalations'); shipping_create_shipment(carrier='UPS')</code></pre>
+
+<h3 id="use-cc">How to use it</h3>
+<pre><code># once, in the repo
+uv sync
+
+# start Claude Code with the plugin for this session
+claude --plugin-dir plugin/toolgraph
+
+# optional: tell it a job went well or badly (session id is in the session log)
+uv run python -m toolgraph.hooks feedback &lt;session_id&gt; up      # or: down
+
+# look inside
+uv run python -m toolgraph.hooks stats
+uv run python -m toolgraph.hooks suggest "release check for httpx and react"
+
+# start over
+rm -rf ~/.toolgraph</code></pre>
+<ul>
+  <li><b>Where the memory lives:</b> <code>~/.toolgraph/graph.rl</code>, or wherever <code>TOOLGRAPH_DB</code> points,
+    plus a small log per session next to it. Nothing leaves your machine.</li>
+  <li><b>What it watches:</b> only MCP tools (names starting <code>mcp__</code>): Slack, Gmail, Linear, your company’s
+    servers. It ignores Claude Code’s own tools like Bash, Read and Edit, so it learns nothing from ordinary coding.</li>
+  <li><b>The demo:</b> <code>demo/claude.sh 1</code>, then <code>2</code>, <code>3</code>… opens Claude Code on a fake
+    company’s daily five-ticket queue and copies that day’s request to your clipboard. From day 2 you’ll see the
+    “🧠 preloading” line. <code>BROKEN=gmail demo/claude.sh 5</code> simulates an expired Gmail login.</li>
+</ul>
+
+<div class="box warn"><div class="bt">Honest limit</div>
+<p>Inside Claude Code the gain is small (about −10% tokens, and noisy). Claude Code already lists every tool’s
+<i>name</i> for the model, so on a familiar job it can load the right tools in one search by itself. The plugin mostly
+saves the second and third searches. <a href="#why-differ">Section 5</a> explains why the same memory saves half the
+tokens elsewhere.</p></div>
+
+<!-- ============================================================ 4 -->
+<h2 id="custom">4. With your own agent</h2>
+<p>The plugin is a thin wrapper. The memory itself is one Python class, <code>LiveGraph</code>, and any agent can use it
+with four calls: <b>suggest</b> before the job, <b>observe</b> each tool call, <b>record</b> the job at the end, and
+optionally pass on <b>feedback</b>.</p>
+<pre><code>from pathlib import Path
+from toolgraph import LiveGraph
+from toolgraph.hooks import implicit_signal
+
+g = LiveGraph(Path("~/.my-agent/graph.rl").expanduser())
+
+# 1. before the job: what did similar jobs use?
+s = g.suggest(request)          # {"tools": [...], "facts": [(tool, arg, value)], "broken": {tool: error}, "jobs": [...]}
+
+# load the suggested tools up front; everything else stays behind search
+tools = [{**t, "defer_loading": t["name"] not in s["tools"]} for t in ALL_TOOLS] + [TOOL_SEARCH]
+system = BASE_PROMPT + memory_note(s)   # "similar jobs used: a -> b -> c"; remembered values; failing tools
+
+# 2. during the job: every tool call updates tool health
+calls = []
+for name, args, ok, err in run_agent(system, tools, request):
+    g.observe_call(name, ok, err)
+    calls.append({"tool": name, "ok": ok, "args": args})
+
+# 3. after the job: add it to memory
+g.record_job(job_id, request, calls, implicit_signal(calls))
+
+# 4. optional: the user's reaction (👎 weakens, doesn't erase)
+g.feedback(job_id, 1.0 if thumbs_up else LiveGraph.DOWN)</code></pre>
+<p>This is exactly what our real-API benchmark does (<code>experiments/realapis/bench.py</code>), using Anthropic’s
+tool search with <code>defer_loading</code>: tools memory suggests are loaded, the rest stay hidden behind search.</p>
+
+<h3>Which way to plug it in?</h3>
+<table>
+  <tr><th>Way</th><th>Who decides to use memory</th><th>Good for</th><th>Status</th></tr>
+  <tr><td>Claude Code plugin (hooks)</td><td>Automatic, every request</td><td>People using Claude Code with many MCP servers</td><td>Built, measured</td></tr>
+  <tr><td>Library in your agent loop</td><td>Automatic, your code</td><td>Custom agents with big toolboxes</td><td>Built, measured</td></tr>
+  <tr><td>Memory as a tool (<code>recall_tools</code>)</td><td>The agent chooses</td><td>Any framework that speaks MCP</td><td>Not built</td></tr>
+</table>
+
+<!-- ============================================================ 5 -->
+<h2 id="evidence">5. What we measured</h2>
+<p>Every request and every 👍/👎 in these experiments came from <b>pretend users</b>: other AI agents playing a
+support lead, a researcher, a traveler. No real person’s usage was used. The agent was Claude Haiku 5.5 throughout,
+plus one check with DeepSeek.</p>
+
+<h3 id="journey">The journey, in five steps</h3>
+<table>
+  <tr><th>Step</th><th>Question</th><th>What we found</th></tr>
+  <tr><td>v0.1–v0.4 (tau3, an airline and retail benchmark)</td><td>Do lots of tools confuse the model? Does a graph-picked shortlist help?</td>
+      <td>Not confused, even at 277 tools. A fixed shortlist lost accuracy; a shortlist plus a “find more tools” fallback kept
+      it within noise at ~89% fewer tokens.</td></tr>
+  <tr><td>Our company benchmark (294 tools)</td><td>Graph shortlist vs Anthropic’s tool search?</td>
+      <td>97% vs 69% of jobs done, with 59% fewer tokens. Search failed by missing tools.</td></tr>
+  <tr><td>Live graph in Claude Code</td><td>Can it learn on the fly inside a real product?</td>
+      <td>Yes, from the second job of a kind. Small saving (~−10% tokens, −28% searches). Handled a Gmail outage well.</td></tr>
+  <tr><td>Real public APIs (363 tools)</td><td>Does memory help an agent whose tool names are hidden?</td>
+      <td>Yes: −53% tokens, −35% cost, −97% searches on repeat jobs.</td></tr>
+  <tr><td>Deep dives</td><td>Where does it help, fail or mislead?</td><td>See the <a href="#appx">appendix</a>.</td></tr>
+</table>
+
+<figure>
+<div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Token saving from the graph (higher is better)</span></div>
+<svg viewBox="0 0 760 190" width="100%" role="img" aria-label="Token savings by setting">
+  <g font-size="12.5">
+    <text x="0" y="36">Real public APIs, hidden names</text>
+    <text x="0" y="52" class="muted" font-size="11">memory vs no memory, repeat jobs</text>
+    <rect x="290" y="22" width="371" height="24" rx="4" fill="var(--s1)"/><text x="668" y="39" font-weight="600">−53%</text>
+    <text x="0" y="96">Company benchmark</text>
+    <text x="0" y="112" class="muted" font-size="11">graph + find_tools vs Anthropic search</text>
+    <rect x="290" y="82" width="413" height="24" rx="4" fill="var(--s1)"/><text x="710" y="99" font-weight="600">−59%</text>
+    <text x="0" y="156">Claude Code with the plugin</text>
+    <text x="0" y="172" class="muted" font-size="11">plugin vs Claude Code’s own search</text>
+    <rect x="290" y="142" width="70" height="24" rx="4" fill="var(--s1)"/><text x="367" y="159" font-weight="600">~−10% (noisy)</text>
+  </g>
+  <line x1="290" y1="12" x2="290" y2="176" stroke="var(--border, #d9d9d9)"/>
+</svg>
+<figcaption>Same core idea, very different payoffs. Why? See the next section. (The company benchmark also gained 28 points
+of success; the other two were already at the same success rate with and without the graph.)</figcaption>
+</figure>
+
+<h3 id="why-differ">Why the same memory saves 53% in one place and 10% in another</h3>
+<div class="box fp"><div class="bt">First principles</div>
+<p>Memory can only save what the agent would otherwise have spent <i>finding</i> tools. So the payoff depends on how
+expensive finding is in each setting.</p></div>
+<ul>
+  <li><b>Hidden names (Anthropic’s BM25 search):</b> the agent doesn’t know what exists. For a release check it fired
+    4 searches (“PyPI package latest version”, “npm weekly download count”…). Each returned 5 tools, some
+    irrelevant (<code>inventory_adjust_stock</code>, <code>analytics_request_data_export</code>). That’s about 19 tool
+    descriptions added to the conversation and re-read on every later step. Memory replaces all of that with the 4
+    tools actually needed. Big saving.</li>
+  <li><b>Visible names (Claude Code):</b> Claude Code lists every tool’s name for the model. On a familiar job it already
+    loads ~35 likely tools in one go. There’s little left to save, mainly an occasional second search.</li>
+  <li><b>Company benchmark vs BM25:</b> here the graph also <i>fixed failures</i>. Search missed Gmail’s “send” and the
+    HR lookup, and the graph’s shortlist already contained them.</li>
+</ul>
+
+<h3 id="curve">The learning curve</h3>
+<p>Real public APIs, after fixing the tool bugs. Three pretend users each sent their job six times. Average input
+tokens per job, by how many times that kind of job had been seen:</p>
+<figure>
+<div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Without memory</span><span><span class="sw" style="background:var(--s2)"></span>With memory</span></div>
+<svg id="curve-svg" viewBox="0 0 760 280" width="100%" role="img" aria-label="Tokens per job by repeat number"></svg>
+<figcaption>The first job of each kind costs the same either way: memory has nothing to offer yet. From the second job,
+memory roughly halves the tokens. The bump at repeat 6 is Bangkok, where the holidays API had no data for Thailand
+(<a href="#dd3">deep dive C</a>). Hover over the points for numbers.</figcaption>
+</figure>
+<table>
+  <tr><th>Job (repeats 2–6)</th><th class="num">Tokens without memory</th><th class="num">With memory</th><th class="num">Searches without → with</th></tr>
+  <tr><td>Research brief (arXiv, Hacker News, GitHub, Wikipedia)</td><td class="num">22k</td><td class="num">8k</td><td class="num">4.0 → 0.0</td></tr>
+  <tr><td>Release check (PyPI, npm, downloads, vulnerabilities)</td><td class="num">14k</td><td class="num">6k</td><td class="num">3.9 → 0.0</td></tr>
+  <tr><td>Trip check (weather, holidays, currency, air quality)</td><td class="num">14k</td><td class="num">9k</td><td class="num">4.0 → 0.3</td></tr>
+  <tr><td><b>All repeat jobs</b> (95% confidence range)</td><td class="num">16.8k</td><td class="num">7.9k</td><td class="num"><b>−53%</b> (−61% to −43%)</td></tr>
+</table>
+
+<h3 id="outage">When a tool breaks</h3>
+<p>Inside Claude Code we simulated Gmail’s login expiring for six jobs, then coming back.</p>
+<ul>
+  <li><b>Without the plugin,</b> every affected job tried Gmail again, sometimes twice, including saving drafts.</li>
+  <li><b>With the plugin,</b> after two failed jobs Gmail was flagged. The next job tried it once, then finished the
+    rest of the work and told the user which integration needed reconnecting.</li>
+  <li><b>After the reconnect,</b> the next job tried Gmail, it worked, and the flag cleared by itself.</li>
+  <li><b>Neither condition</b> wrote to a look-alike system like Outlook or SMS.</li>
+</ul>
+
+<h3 id="sure">How sure are we?</h3>
+<table>
+  <tr><th>Claim</th><th>Strength</th><th>Why</th></tr>
+  <tr><td>Memory cuts tokens when tool names are hidden</td><td><span class="pill">strong</span></td><td>Paired comparison, two independent runs each, the range excludes zero by a wide margin (−61% to −43%).</td></tr>
+  <tr><td>It learns from one example</td><td><span class="pill">strong</span></td><td>Seen in every job kind and every setting.</td></tr>
+  <tr><td>Graph beats Anthropic’s search on success</td><td><span class="pill">medium</span></td><td>+28 points (range +12 to +43), but on a benchmark we built ourselves.</td></tr>
+  <tr><td>Small gain inside Claude Code</td><td><span class="pill">medium</span></td><td>Searches clearly drop; tokens swing ±50% between identical runs.</td></tr>
+  <tr><td>Handles broken tools gracefully</td><td><span class="pill">weak</span></td><td>One simulated outage, a handful of jobs.</td></tr>
+  <tr><td>Works for real people’s work</td><td><span class="pill">untested</span></td><td>All users were pretend; real wording varies more.</td></tr>
+</table>
+<p class="small">Other caveats: one model family (Haiku 5.5; DeepSeek only on tau3). Small samples (36 paired real-API jobs, 20
+single jobs and 24 queue-days in Claude Code). Success is checked by whether each part of the request was covered, not by
+judging answer quality. Total spend for everything on this page was a few dollars.</p>
+
+<!-- ============================================================ 6 -->
+<h2 id="judge">6. Judgement calls (yours)</h2>
+<p>These are the decisions the data doesn’t settle. Each has the evidence, the options and my lean. Pick your own and
+add notes, and the page collects them at the end. <span class="small">(Nothing is saved: copy the summary before closing.)</span></p>
+
+<div class="box judge" data-j="1"><div class="bt">Judgement 1 · What is this, really?</div>
+<p><b>The question:</b> is this a Claude Code plugin, or memory for custom agents with big toolboxes?</p>
+<p><b>Evidence:</b> −53% tokens for an agent with hidden tool names; ~−10% inside Claude Code. The same code serves both.</p>
+<p><b>My lean:</b> lead with memory for custom agents. That’s where the measured gain is. The plugin is the easiest
+way to <i>see</i> it, not the headline.</p>
+<div class="choice">
+  <label><input type="radio" name="j1" value="Lead with memory for custom agents"><span>Memory for custom agents</span></label>
+  <label><input type="radio" name="j1" value="Lead with the Claude Code plugin"><span>Claude Code plugin</span></label>
+  <label><input type="radio" name="j1" value="Present both equally"><span>Both equally</span></label>
+  <label><input type="radio" name="j1" value="Unsure"><span>Unsure</span></label>
+</div><textarea placeholder="Your reasoning…"></textarea></div>
+
+<div class="box judge" data-j="2"><div class="bt">Judgement 2 · What should teach the memory?</div>
+<p><b>The question:</b> which signals should change how much a past job is trusted?</p>
+<p><b>Evidence:</b> the pretend user’s 👍/👎 matched our automatic check on only about half the jobs. Most 👎 were about
+missing data (an air-quality forecast that doesn’t reach far enough), not wrong tools. Tool errors are precise but narrow.</p>
+<p><b>My lean:</b> learn mostly from tool-level signals: errors, and whether the agent had to search again. Count 👍
+as a boost and 👎 as a weak dent.</p>
+<div class="choice">
+  <label><input type="radio" name="j2" value="Tool-level signals first; 👍/👎 weak"><span>Tool signals first</span></label>
+  <label><input type="radio" name="j2" value="User 👍/👎 should dominate"><span>User feedback first</span></label>
+  <label><input type="radio" name="j2" value="Ask a judge model to grade each job"><span>An AI judge</span></label>
+  <label><input type="radio" name="j2" value="Unsure"><span>Unsure</span></label>
+</div><textarea placeholder="Your reasoning…"></textarea></div>
+
+<div class="box judge" data-j="3"><div class="bt">Judgement 3 · Should it remember argument values?</div>
+<p><b>The question:</b> pass on values that were the same across past jobs, like a Slack channel or a sort order?</p>
+<p><b>Evidence:</b> it saves lookups such as listing Slack channels. But it also remembered coincidences
+(<code>warehouse=WH-EAST</code>, which depends on stock) and leftovers from retries (<code>max_results=10</code>). See
+<a href="#dd4">deep dive D</a>.</p>
+<p><b>My lean:</b> keep it as a hint, but only for values used on the first try and not tied to changing state.</p>
+<div class="choice">
+  <label><input type="radio" name="j3" value="Keep, with stricter rules"><span>Keep, stricter</span></label>
+  <label><input type="radio" name="j3" value="Keep as is"><span>Keep as is</span></label>
+  <label><input type="radio" name="j3" value="Drop it; tools only"><span>Drop it</span></label>
+  <label><input type="radio" name="j3" value="Unsure"><span>Unsure</span></label>
+</div><textarea placeholder="Your reasoning…"></textarea></div>
+
+<div class="box judge" data-j="4"><div class="bt">Judgement 4 · Automatic, or the agent’s choice?</div>
+<p><b>The question:</b> should memory always be applied (hooks), or offered as a tool the agent can call when it wants?</p>
+<p><b>Evidence:</b> automatic preloading produced every saving we measured. Agents also sometimes skip optional tools.</p>
+<p><b>My lean:</b> automatic preload, plus an optional <code>recall_tools</code> tool for inspection and odd cases.</p>
+<div class="choice">
+  <label><input type="radio" name="j4" value="Automatic (hooks / library)"><span>Automatic</span></label>
+  <label><input type="radio" name="j4" value="Agent-called tool"><span>Agent’s choice</span></label>
+  <label><input type="radio" name="j4" value="Both"><span>Both</span></label>
+  <label><input type="radio" name="j4" value="Unsure"><span>Unsure</span></label>
+</div><textarea placeholder="Your reasoning…"></textarea></div>
+
+<div class="box judge" data-j="5"><div class="bt">Judgement 5 · Private, or shared across a team?</div>
+<p><b>The question:</b> each person’s memory stays local, or a team shares one?</p>
+<p><b>Evidence:</b> one example is enough to learn a job, so a shared memory would help newcomers on day one. But job
+text can be sensitive (customer names, ticket contents).</p>
+<p><b>My lean:</b> local by default. If shared, share only tool-level knowledge (which tools go together, which are
+broken), never the request text.</p>
+<div class="choice">
+  <label><input type="radio" name="j5" value="Local only"><span>Local only</span></label>
+  <label><input type="radio" name="j5" value="Share tool-level knowledge only"><span>Share tool knowledge</span></label>
+  <label><input type="radio" name="j5" value="Share everything within a team"><span>Share all</span></label>
+  <label><input type="radio" name="j5" value="Unsure"><span>Unsure</span></label>
+</div><textarea placeholder="Your reasoning…"></textarea></div>
+
+<div class="box judge" data-j="6"><div class="bt">Judgement 6 · Is the evidence enough to claim?</div>
+<p><b>The question:</b> what can we say out loud?</p>
+<p><b>Evidence:</b> see the <a href="#sure">strength table</a>. The real-API result is solid but uses pretend users. The
+company benchmark is ours.</p>
+<p><b>My lean:</b> claim the mechanism and the real-API numbers, with their ranges. Say plainly that the Claude Code
+gain is small, and that no real users have tried it yet.</p>
+<div class="choice">
+  <label><input type="radio" name="j6" value="Claim as leaned, with caveats"><span>Claim with caveats</span></label>
+  <label><input type="radio" name="j6" value="Need a real-user pilot first"><span>Real users first</span></label>
+  <label><input type="radio" name="j6" value="Need a stronger model / more tasks first"><span>More tests first</span></label>
+  <label><input type="radio" name="j6" value="Unsure"><span>Unsure</span></label>
+</div><textarea placeholder="Your reasoning…"></textarea></div>
+
+<div class="box judge" data-j="7"><div class="bt">Judgement 7 · What to build next?</div>
+<p><b>Options:</b></p>
+<ul>
+  <li>Make tool health tell “this input isn’t supported” apart from “this tool is down” (<a href="#dd3">deep dive C</a>).</li>
+  <li>Learn each tool’s limits, like “the forecast only goes 5 days ahead, so don’t retry”.</li>
+  <li>A memory-as-a-tool MCP server.</li>
+  <li>A pilot with real users.</li>
+</ul>
+<div class="choice">
+  <label><input type="radio" name="j7" value="Smarter tool health"><span>Smarter health</span></label>
+  <label><input type="radio" name="j7" value="Learn tool limits"><span>Tool limits</span></label>
+  <label><input type="radio" name="j7" value="MCP memory tool"><span>MCP memory tool</span></label>
+  <label><input type="radio" name="j7" value="Real-user pilot"><span>Real-user pilot</span></label>
+</div><textarea placeholder="Your reasoning…"></textarea></div>
+
+<h3 id="mine">Your judgement, collected</h3>
+<div class="box"><div id="summary">Pick options above; your choices and notes appear here.</div></div>
+
+<!-- ============================================================ APPENDIX -->
+<div class="appx">
+<h2 id="appx">Appendix: 5 deep dives</h2>
+<p>Five traces, read step by step. Each one taught something the averages hide. All five are from the first real-API
+run, before the fixes. That run is where the problems showed up, and the fixes were then measured in the second run.
+Any job can be replayed with <code>uv run python -m experiments.realapis.bench trace &lt;run&gt; &lt;job&gt;</code>.</p>
+
+<h3 id="dd1">A. Where the savings come from: a clean side-by-side</h3>
+<p><span class="pill">release check #2</span><span class="pill">fastapi + express</span><span class="pill">job 4</span></p>
+<p><b>The request:</b> latest version and publish date of <code>fastapi</code> (PyPI) and <code>express</code> (npm),
+express’s weekly downloads, and any known vulnerabilities in those versions.</p>
+<div class="trace">
+  <div class="col"><div class="hd a"><span>Without memory</span><span>13.7k tokens</span></div><ol>
+    <li class="s">SEARCH “PyPI package latest version release date”</li>
+    <li class="s">SEARCH “npm package latest version publish date”</li>
+    <li class="s">SEARCH “npm weekly download count”</li>
+    <li class="s">SEARCH “vulnerability database query package version”</li>
+    <li class="m">→ ~20 tool descriptions loaded, incl. inventory_adjust_stock, analytics_request_data_export</li>
+    <li>pypi_get_package(fastapi) · npm_get_package(express) · npm_downloads(express)</li>
+    <li>osv_query_vulns(PyPI, fastapi, 0.166.0) · osv_query_vulns(npm, express, 5.3.0)</li>
+    <li class="m">answer: 0.166.0 (Dec 9), 5.3.0 (Oct 9), 224M downloads, no known vulnerabilities</li>
+  </ol></div>
+  <div class="col"><div class="hd b"><span>With memory (match 0.96)</span><span>6.0k tokens</span></div><ol>
+    <li class="m">memory note: pypi_get_package → npm_get_package → npm_downloads → osv_query_vulns (already loaded)</li>
+    <li>pypi_get_package(fastapi) · npm_get_package(express) · npm_downloads(express)</li>
+    <li>osv_query_vulns(PyPI, fastapi, 0.166.0) · osv_query_vulns(npm, express, 5.3.0)</li>
+    <li class="m">answer: identical</li>
+  </ol></div>
+</div>
+<div class="box fp"><div class="bt">What it shows</div>
+<ul>
+  <li><b>Same work, less reading.</b> Both agents made the same 5 calls with the same arguments, in the same 3 model
+    steps, and wrote the same answer.</li>
+  <li><b>The saving is retrieval overhead, all of it</b> (−56%). The searches run inside the first step, so they add
+    no steps, but every tool they return stays in the conversation.</li>
+  <li><b>This is the purest case of what memory does:</b> the same thinking with a smaller pile to read.</li>
+</ul></div>
+
+<h3 id="dd2">B. Memory can’t fix a bad tool</h3>
+<p><span class="pill">research brief #2</span><span class="pill">graph neural networks</span><span class="pill">job 3</span></p>
+<p><b>The request:</b> the 5 newest arXiv papers on graph neural networks, Hacker News stories from the past week, the
+most-starred GitHub repo, and a Wikipedia summary.</p>
+<div class="trace">
+  <div class="col"><div class="hd a"><span>Without memory</span><span>36k tokens</span></div><ol>
+    <li class="s">4 searches → found the arXiv, Hacker News, GitHub and Wikipedia tools</li>
+    <li>arxiv_search(“graph neural networks”, newest first) <span class="e">→ newest papers on <i>anything</i></span></li>
+    <li>hn_search(past 7 days) <span class="e">→ empty</span> · gh_search_repos ✓ · wikipedia ✓</li>
+    <li class="m">“The arXiv results are unrelated and HN is empty, so I’ll retry both with different queries.”</li>
+    <li>4 retries → salvaged 5 GNN papers from a wider search</li>
+    <li class="m">user 👎: “the past-week HN list is missing”</li>
+  </ol></div>
+  <div class="col"><div class="hd b"><span>With memory (match 0.92)</span><span>21k tokens</span></div><ol>
+    <li class="m">memory: arxiv_search → hn_search → gh_search_repos → wikipedia_get_summary</li>
+    <li>the same 4 first calls, with no searches <span class="e">→ the same unrelated papers, the same empty HN</span></li>
+    <li>3 retries, also unrelated</li>
+    <li class="m">“Newest arXiv papers on GNNs: not found…” (said plainly)</li>
+    <li class="m">user 👎: “two of four items missing”</li>
+  </ol></div>
+</div>
+<div class="box fp"><div class="bt">What it shows</div>
+<ul>
+  <li><b>The bug was ours.</b> Our arXiv tool sent <code>all:graph neural networks</code>, which arXiv reads as “any of
+    these words”. So “newest first” returned the newest papers mentioning <i>graph</i> or <i>neural</i> or <i>networks</i>.</li>
+  <li><b>Memory sped up the right calls,</b> but couldn’t make a broken tool return good data.</li>
+  <li><b>The fix:</b> search for the exact phrase. With it, the retries disappeared. In the second run, a repeat
+    research brief cost 22k tokens without memory (down from 48k) and 8k with it.</li>
+  <li><b>Lesson:</b> the quality of the tools caps the quality of the memory.</li>
+</ul></div>
+
+<h3 id="dd3">C. The regression that wasn’t</h3>
+<p><span class="pill">trip check #6</span><span class="pill">Bangkok</span><span class="pill">job 17</span></p>
+<p><b>Why we looked:</b> in the first run, trip checks scored 100% without memory and 80% with it. Memory seemed to be
+making things worse.</p>
+<div class="trace">
+  <div class="col"><div class="hd a"><span>Without memory: counted a “success”</span><span>23k</span></div><ol>
+    <li>weather ✓ · currency ✓ · air quality ✓</li>
+    <li>holidays_public(TH, 2026) <span class="e">→ ERROR “bad arguments: JSONDecodeError”</span></li>
+    <li>retry <span class="e">→ same error</span></li>
+    <li>holidays_next(TH) <span class="e">→ same error</span> · holidays_long_weekends(TH) → <b>[]</b> (no error)</li>
+    <li class="m">our checker: “a holidays tool returned without error” → part covered ✓</li>
+  </ol></div>
+  <div class="col"><div class="hd b"><span>With memory: counted a “failure”</span><span>18k</span></div><ol>
+    <li class="m">memory: forecast → holidays_public → fx_convert → air quality; values: days=9 <b>and</b> days=16</li>
+    <li>holidays_public(TH) <span class="e">→ same error</span>, retried once</li>
+    <li class="s">1 search for another source → holidays_next(TH) <span class="e">→ error</span></li>
+    <li class="m">never tried long_weekends → checker: holidays not covered ✗</li>
+  </ol></div>
+</div>
+<div class="box fp"><div class="bt">What it shows</div>
+<ul>
+  <li><b>Both runs failed the same way.</b> The holidays service simply doesn’t cover Thailand, and returns an empty
+    reply. Neither agent could answer that part.</li>
+  <li><b>The “success” was our checker’s mistake.</b> It counted an empty list as an answer. In the second run, with a clear
+    error message, both conditions score the same 80%.</li>
+  <li><b>A misleading error made it worse.</b> “Bad arguments” sent both agents into pointless retries. With the clear
+    message (“this country is not covered”) the agent stopped after one try.</li>
+  <li><b>It also exposed two real memory flaws:</b>
+    <ul>
+      <li><b>Contradictory hints</b> (<code>days=9</code> and <code>days=16</code>). Now fixed: one value per argument.</li>
+      <li><b>Health that’s too coarse.</b> Two failures for one unsupported country would flag the holidays tool as broken
+        for <i>every</i> country. Not fixed yet (<a href="#judge">Judgement 7</a>).</li>
+    </ul></li>
+</ul></div>
+
+<h3 id="dd4">D. What gets remembered</h3>
+<p><span class="pill">research brief #6</span><span class="pill">mixture of experts</span><span class="pill">job 15</span></p>
+<p><b>The request:</b> the same four-part research brief, for mixture-of-experts models. The memory note matched 3
+past briefs and passed on these values:</p>
+<table>
+  <tr><th>Remembered value</th><th>Is it really stable?</th></tr>
+  <tr><td><code>gh_search_repos(sort='stars')</code></td><td>✓ yes, the user always wants “most-starred”</td></tr>
+  <tr><td><code>hn_search(since_days='7')</code></td><td>✓ yes, “past week”</td></tr>
+  <tr><td><code>arxiv_search(sort_by='submittedDate')</code></td><td>✓ yes, “newest”</td></tr>
+  <tr><td><code>arxiv_search(max_results='10')</code>, <code>hn_search(limit='10')</code></td><td>✗ no, leftovers from earlier <i>retries</i></td></tr>
+  <tr><td><code>arxiv_search(sort_by='relevance')</code></td><td>✗ contradicts the value above; also a retry leftover</td></tr>
+</table>
+<p>The agent used the sensible values, ignored the rest, made a single pass (6.5k tokens, the cheapest brief in the run)
+and flagged the noisy arXiv results instead of retrying.</p>
+<div class="box fp"><div class="bt">What it shows</div>
+<ul>
+  <li><b>“Same across jobs” isn’t the same as “intended”.</b> When an agent retries the same way each time, the retry
+    looks stable too.</li>
+  <li><b>A better test:</b> remember a value only if it was used on the <i>first</i> try, and not when it came from a
+    lookup of changing state (stock levels, today’s rate).</li>
+  <li><b>Done:</b> one value per argument. <b>Still open:</b> the first-try rule (<a href="#judge">Judgement 3</a>).</li>
+</ul></div>
+
+<h3 id="dd5">E. The 👎 that erased memory</h3>
+<p><span class="pill">all 72 jobs, first run</span><span class="pill">feedback</span></p>
+<p><b>What happened:</b> in our very first attempt, a 👎 set a job’s weight to zero, which removed it from memory. The
+pretend users gave 👎 to most research briefs and trip checks, so those jobs were erased the moment they finished, and
+memory never kicked in for them. Only release checks, which mostly got 👍, were learned.</p>
+<p><b>Why the 👎?</b> Reading every complaint:</p>
+<table>
+  <tr><th>Complaint</th><th class="num">Mentions</th><th>Whose fault?</th></tr>
+  <tr><td>Air quality only forecast to Dec 14, trip runs to Dec 18</td><td class="num">21</td><td>The API’s limit (~5 days ahead)</td></tr>
+  <tr><td>Fewer than 5 relevant arXiv papers</td><td class="num">17</td><td>Our tool’s bug (<a href="#dd2">deep dive B</a>)</td></tr>
+  <tr><td>No holidays for Thailand</td><td class="num">16</td><td>The API’s coverage (<a href="#dd3">deep dive C</a>)</td></tr>
+  <tr><td>Hacker News past week empty</td><td class="num">10</td><td>Real data: few stories that week</td></tr>
+  <tr><td>Exchange rate is Dec 9’s, not today’s</td><td class="num">5</td><td>How the ECB publishes rates</td></tr>
+</table>
+<div class="box fp"><div class="bt">What it shows</div>
+<ul>
+  <li><b>A 👎 bundles everything.</b> “Wrong tools”, “bad tool”, “the data doesn’t exist” and “I wanted more” all
+    look the same. Almost none of these were about tool choice; the agent had used the right tools.</li>
+  <li><b>So a 👎 now weakens a job (weight 0.4)</b> instead of erasing it. The memory condition was re-run with that change.</li>
+  <li><b>It agreed with our automatic check on only about half the jobs</b> (37 of 72 in the second run). Pretend users
+    were strict, and real users would be different again.</li>
+  <li><b>Lesson:</b> to learn <i>which tools</i>, listen to tool-level evidence; use opinions to learn <i>what the
+    user wants</i> (<a href="#judge">Judgement 2</a>).</li>
+</ul></div>
+
+<p class="small">Three more findings are in <code>runs/real/REPORT.md</code>. On the first job of a kind, memory costs nothing
+extra. Search pulled ~3 look-alike company tools into each job, and none were ever called. The air-quality horizon is the
+kind of limit memory could learn, but doesn’t yet.</p>
+</div>
+
+<h2 id="gloss">Glossary</h2>
+<table>
+  <tr><td><b>Agent</b></td><td>An AI model in a loop: read, decide, call a tool, read the result, repeat.</td></tr>
+  <tr><td><b>Tool</b></td><td>Something the agent can do: “get order”, “send email”. The model sees its name, description and inputs.</td></tr>
+  <tr><td><b>Token</b></td><td>About ¾ of a word. Models charge per token read and written.</td></tr>
+  <tr><td><b>Prompt caching</b></td><td>Reusing text the model has just read, at ~10% of the price. It helps, but you still pay on every step.</td></tr>
+  <tr><td><b>Tool search / deferred tools</b></td><td>Hide tools until the agent searches for them. Anthropic’s BM25 version matches words; Claude Code’s version also lists tool names.</td></tr>
+  <tr><td><b>MCP</b></td><td>Model Context Protocol: the standard way to plug a set of tools (a “server”) into an agent.</td></tr>
+  <tr><td><b>Hook</b></td><td>A small program Claude Code runs at a set moment (message sent, tool finished, answer done).</td></tr>
+  <tr><td><b>Graph / Relate</b></td><td>Dots and lines. <a href="#idea">Relate</a> is a small graph database in one file, queried with Cypher.</td></tr>
+  <tr><td><b>Embedding</b></td><td>A list of numbers capturing a text’s meaning; similar meanings give nearby lists.</td></tr>
+  <tr><td><b>Similarity score</b></td><td>How close two embeddings are. Relate reports (1 + cosine) / 2; we use 0.88 as “same kind of job”.</td></tr>
+  <tr><td><b>Confidence range (95% CI)</b></td><td>The range the true effect very likely falls in, given our small samples.</td></tr>
+  <tr><td><b>Pretend user</b></td><td>An AI agent playing a person: it writes requests in its own words and reacts 👍/👎.</td></tr>
+</table>
+
+<h2 id="sources">Where every number comes from</h2>
+<table>
+  <tr><th>Number</th><th>File</th></tr>
+  <tr><td>−53% tokens, −35% cost, −97% searches; learning curve</td><td><code>runs/real/REPORT.md</code>, <code>runs/real/analysis.md</code></td></tr>
+  <tr><td>Deep dives A–E</td><td><code>runs/real/*/raw/NN.json</code> (first run: <code>search</code>, <code>search_mem</code>, <code>*_r2</code>)</td></tr>
+  <tr><td>+28 points / −59% vs Anthropic search; 54k tokens per step; 274k per job</td><td><code>runs/sprawl/REPORT.md</code></td></tr>
+  <tr><td>Claude Code: −28% searches, ~−10% tokens; Gmail outage</td><td><code>runs/live/REPORT.md</code></td></tr>
+  <tr><td>Not confused at 277 tools; DeepSeek check</td><td><code>runs/v0.3/REPORT.md</code>, <code>runs/v0.4/REPORT.md</code></td></tr>
+  <tr><td>Recipe numbers (0.88, ⅓ vote, 30 tools, 2 failures, 1 hour, 👎 = 0.4)</td><td><code>toolgraph/graph.py</code>, <code>toolgraph/hooks.py</code></td></tr>
+</table>
+</main>
+</div>
+
+<script>
+// ---------- learning curve (real APIs, fixed tools; mean input tokens per job, all 3 kinds pooled)
+const noMem = [16, 17, 19, 14, 17, 18], mem = [19, 8, 6, 7, 8, 11];
+(function () {
+  const svg = document.getElementById("curve-svg");
+  const W = 760, H = 280, L = 52, R = 20, T = 20, B = 44, max = 25;
+  const x = i => L + (W - L - R) * i / 5, y = v => T + (H - T - B) * (1 - v / max);
+  let s = "";
+  for (let v = 0; v <= 25; v += 5) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border, #d9d9d9)"/>` +
+    `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="muted" font-size="11">${v}k</text>`;
+  for (let i = 0; i < 6; i++) s += `<text x="${x(i)}" y="${H - B + 20}" text-anchor="middle" class="muted" font-size="11.5">${i + 1}${i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} time</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="muted" font-size="11.5">how many times that kind of job has been seen</text>`;
+  const line = (d, c) => `<polyline points="${d.map((v, i) => `${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s += line(noMem, "var(--s1)") + line(mem, "var(--s2)");
+  const dots = (d, c, lab) => d.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${c}" stroke="var(--background)" stroke-width="2"><title>${lab}, ${i + 1}${["st","nd","rd","th","th","th"][i]} time: ${v}k tokens</title></circle>`).join("");
+  s += dots(noMem, "var(--s1)", "Without memory") + dots(mem, "var(--s2)", "With memory");
+  s += `<text x="${x(5) + 6}" y="${y(noMem[5]) - 8}" text-anchor="end" font-size="12" font-weight="600">${noMem[5]}k</text>`;
+  s += `<text x="${x(3)}" y="${y(mem[3]) + 20}" text-anchor="middle" font-size="12" font-weight="600">${mem[3]}k</text>`;
+  s += `<text x="${x(5) - 4}" y="${y(mem[5]) + 22}" text-anchor="end" font-size="11" class="muted">11k: includes Bangkok (no holiday data)</text>`;
+  s += `<text x="${x(0) + 8}" y="${y(19) - 10}" font-size="11" class="muted">nothing learned yet</text>`;
+  svg.innerHTML = s;
+})();
+
+// ---------- judgement summary
+function updateSummary() {
+  const out = [];
+  document.querySelectorAll(".judge").forEach(box => {
+    const title = box.querySelector(".bt").textContent;
+    const pick = box.querySelector("input:checked");
+    const note = box.querySelector("textarea").value.trim();
+    if (pick || note) out.push(`${title}\n  choice: ${pick ? pick.value : "(none)"}${note ? `\n  notes: ${note}` : ""}`);
+  });
+  document.getElementById("summary").textContent = out.length ? out.join("\n\n") : "Pick options above; your choices and notes appear here.";
+}
+document.querySelectorAll(".judge input, .judge textarea").forEach(el => el.addEventListener("input", updateSummary));
+document.querySelectorAll(".judge input").forEach(el => el.addEventListener("change", updateSummary));
+</script>
+</body>
+</html>
