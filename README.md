@@ -3,7 +3,9 @@
 Show an agent only the few tools it is likely to need, picked from a graph of past runs.
 Checkpoints: [`runs/v0.1/REPORT.md`](runs/v0.1/REPORT.md) (is there a gap?), [`runs/v0.2/REPORT.md`](runs/v0.2/REPORT.md) (graph vs text shortlists on held-out tasks) and [`runs/v0.3/REPORT.md`](runs/v0.3/REPORT.md) (277 tools).
 
-**Where it stands (v0.3):** with 277 tools (aliases, decoys, 14 unrelated systems), Haiku 5.5 still isn't confused: all tools gives 82% success. The graph shortlist + `find_tools` keeps 76% (−6 pts, within noise) with 89% fewer tokens and 14k-token prompts instead of 81k. With prompt caching on both, it costs $0.0065 per run against $0.0156. It's a context and cost win at scale, not an accuracy win.
+**Where it stands (MCP sprawl bench, our own 294-tool benchmark):** graph shortlist + `find_tools` beats Anthropic's built-in BM25 tool search by +28 pts success (97% vs 69%) with 59% fewer input tokens. It matches all tools (−3 pts, not significant) with 92% fewer tokens. On repeated workflows it needs no search at all; on unseen workflows it's roughly level with search. See [`runs/sprawl/REPORT.md`](runs/sprawl/REPORT.md) and [`sprawl/`](sprawl/).
+
+**v0.3 (tau3, 277 tools):** with 277 tools (aliases, decoys, 14 unrelated systems), Haiku 5.5 still isn't confused: all tools gives 82% success. The graph shortlist + `find_tools` keeps 76% (−6 pts, within noise) with 89% fewer tokens and 14k-token prompts instead of 81k. With prompt caching on both, it costs $0.0065 per run against $0.0156. It's a context and cost win at scale, not an accuracy win.
 
 **v0.2:** on tau3 (airline + retail, 43 merged tools, Haiku 5.5), a fixed per-task shortlist from the Relate graph loses ~36 pts of success vs showing all tools. It still beats a text-similarity shortlist by ~24 pts. With a graph-backed `find_tools` fallback it comes within ~9 pts at about half the tokens, but prompt caching the full tool list saves more (−63% cost, no measurable success loss).
 
