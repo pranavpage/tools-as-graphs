@@ -1,0 +1,11 @@
+{"type": "prompt", "prompt": "Hi there! I've got a bit of a situation to sort out and was hoping you could take it from here. Noah Tanaka (noah.tanaka34@example.com) reached out to say the Cooler 45qt never made it into his order, ord_1084. Could you check which warehouse has that cooler in stock and reserve a unit from there? Once it's reserved, please get a replacement shipped out to him. After that, send him an email with the tracking number so he knows where it is. Thanks so much for helping me get this squared away for him!", "ts": 1796881135.234727, "suggested": [], "matches": [], "broken": []}
+{"type": "call", "tool": "mcp__acme__shop_get_order", "ok": true, "error": "", "ts": 1796881138.1791732}
+{"type": "call", "tool": "mcp__acme__shop_list_order_items", "ok": true, "error": "", "ts": 1796881138.35214}
+{"type": "call", "tool": "mcp__acme__shop_search_products", "ok": true, "error": "", "ts": 1796881138.521292}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881140.1894872}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881140.409826}
+{"type": "call", "tool": "mcp__acme__shop_get_customer_by_email", "ok": true, "error": "", "ts": 1796881140.515442}
+{"type": "call", "tool": "mcp__acme__inventory_reserve_stock", "ok": true, "error": "", "ts": 1796881142.818269}
+{"type": "call", "tool": "mcp__acme__shipping_create_shipment", "ok": true, "error": "", "ts": 1796881144.783319}
+{"type": "call", "tool": "mcp__acme__gmail_send_email", "ok": true, "error": "", "ts": 1796881147.405333}
+{"type": "stop", "job_id": "72d643dc-2bf8-4c00-8bf9-7a31a24e1458:1", "signal": 1.0, "ts": 1796881150.200224}

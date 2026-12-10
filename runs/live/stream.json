@@ -1,0 +1,342 @@
+[
+ {
+  "idx": 0,
+  "template": "damaged_item_refund",
+  "rep": 0,
+  "inst": {
+   "order_id": "ord_1006",
+   "email": "ava.ivanova3@example.com",
+   "first_name": "Ava",
+   "product_id": "prd_20",
+   "product": "Trekking Poles",
+   "unit_price": 99.0,
+   "charge_id": "ch_1006A",
+   "ticket_id": "TCK-6100"
+  },
+  "facts": "Please handle ticket TCK-6100: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "refund the damaged item on tck-6100 back to the customer's card. once it's done, reply on the ticket with the refund id so they have it, then mark the ticket solved. need all three done, not just the refund."
+ },
+ {
+  "idx": 1,
+  "template": "missing_item_reship",
+  "rep": 0,
+  "inst": {
+   "order_id": "ord_1084",
+   "ship_address": "331 Ridge Dr, Denver 80202",
+   "email": "noah.tanaka34@example.com",
+   "first_name": "Noah",
+   "last_name": "Tanaka",
+   "product_id": "prd_25",
+   "product": "Cooler 45qt",
+   "thread_id": "th_m00"
+  },
+  "facts": "Noah Tanaka (noah.tanaka34@example.com) emailed that the Cooler 45qt was missing from order ord_1084. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! I've got a bit of a situation to sort out and was hoping you could take it from here. Noah Tanaka (noah.tanaka34@example.com) reached out to say the Cooler 45qt never made it into his order, ord_1084. Could you check which warehouse has that cooler in stock and reserve a unit from there? Once it's reserved, please get a replacement shipped out to him. After that, send him an email with the tracking number so he knows where it is. Thanks so much for helping me get this squared away for him!"
+ },
+ {
+  "idx": 2,
+  "template": "damaged_item_refund",
+  "rep": 1,
+  "inst": {
+   "order_id": "ord_1174",
+   "email": "elena.tanaka71@example.com",
+   "first_name": "Elena",
+   "product_id": "prd_18",
+   "product": "Titanium Pot Set",
+   "unit_price": 79.0,
+   "charge_id": "ch_1174A",
+   "ticket_id": "TCK-6101"
+  },
+  "facts": "Please handle ticket TCK-6101: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "hey, need you to work ticket TCK-6101. refund the damaged item back to the customer's original card, then reply on the ticket with the refund ID so they have it, and mark the ticket solved once that's done. thanks"
+ },
+ {
+  "idx": 3,
+  "template": "missing_item_reship",
+  "rep": 1,
+  "inst": {
+   "order_id": "ord_1066",
+   "ship_address": "282 Ridge Dr, Boulder 80301",
+   "email": "mei.garcia27@example.com",
+   "first_name": "Mei",
+   "last_name": "Garcia",
+   "product_id": "prd_23",
+   "product": "Camp Chair",
+   "thread_id": "th_m01"
+  },
+  "facts": "Mei Garcia (mei.garcia27@example.com) emailed that the Camp Chair was missing from order ord_1066. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! Hope your day's going well. I'm picking up a case from Mei Garcia (mei.garcia27@example.com). She emailed to say the Camp Chair never made it into her box for order ord_1066. Could you look into that order and find a warehouse that currently has the Camp Chair in stock? Once you've found one, please reserve a unit for her replacement and get it shipped out. After that, send her an email with the tracking number so she knows where things stand. Thanks so much for taking care of this one!"
+ },
+ {
+  "idx": 4,
+  "template": "damaged_item_refund",
+  "rep": 2,
+  "inst": {
+   "order_id": "ord_1095",
+   "email": "priya.brooks37@example.com",
+   "first_name": "Priya",
+   "product_id": "prd_10",
+   "product": "Hydration Vest",
+   "unit_price": 129.0,
+   "charge_id": "ch_1095A",
+   "ticket_id": "TCK-6102"
+  },
+  "facts": "Please handle ticket TCK-6102: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "hey, can you pull up ticket TCK-6102 and get the damaged item refunded to the customer's original card? once that's through, reply to the customer on the ticket with the refund ID so they have it, then mark the ticket solved. all three steps please, and let me know when each one is done."
+ },
+ {
+  "idx": 5,
+  "template": "missing_item_reship",
+  "rep": 2,
+  "inst": {
+   "order_id": "ord_1134",
+   "ship_address": "478 Ridge Dr, Missoula 59801",
+   "email": "ivy.fischer55@example.com",
+   "first_name": "Ivy",
+   "last_name": "Fischer",
+   "product_id": "prd_06",
+   "product": "Insulated Sleeping Pad",
+   "thread_id": "th_m02"
+  },
+  "facts": "Ivy Fischer (ivy.fischer55@example.com) emailed that the Insulated Sleeping Pad was missing from order ord_1134. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! Hope your day is going smoothly. I've got a customer I need to get squared away. Ivy Fischer (ivy.fischer55@example.com) wrote in saying the Insulated Sleeping Pad never made it into her order, ord_1134. Could you look into that for me? First, please check which warehouses currently have the Insulated Sleeping Pad in stock and reserve a unit from one of them for this order. Once that's set, go ahead and ship a replacement to her. When you've got the tracking number, please send it over to ivy.fischer55@example.com so she knows where her pad is. Thanks so much, I really appreciate the help!"
+ },
+ {
+  "idx": 6,
+  "template": "damaged_item_refund",
+  "rep": 3,
+  "inst": {
+   "order_id": "ord_1130",
+   "email": "nora.rossi53@example.com",
+   "first_name": "Nora",
+   "product_id": "prd_02",
+   "product": "Summit 4P Tent",
+   "unit_price": 449.0,
+   "charge_id": "ch_1130A",
+   "ticket_id": "TCK-6103"
+  },
+  "facts": "Please handle ticket TCK-6103: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "hey, can you pull up ticket TCK-6103 and take care of the damaged item? need the refund pushed back to the original card, then post a reply on the ticket with the refund ID so the customer has it, and set the ticket to solved once that's done."
+ },
+ {
+  "idx": 7,
+  "template": "missing_item_reship",
+  "rep": 3,
+  "inst": {
+   "order_id": "ord_1178",
+   "ship_address": "597 Cedar Ave, Asheville 28801",
+   "email": "jonah.fischer72@example.com",
+   "first_name": "Jonah",
+   "last_name": "Fischer",
+   "product_id": "prd_13",
+   "product": "Down Puffy Jacket",
+   "thread_id": "th_m03"
+  },
+  "facts": "Jonah Fischer (jonah.fischer72@example.com) emailed that the Down Puffy Jacket was missing from order ord_1178. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! Hope your day is going well. I've got a case from Jonah Fischer (jonah.fischer72@example.com) who emailed us saying the Down Puffy Jacket never made it into his order, ord_1178. Could you look into that for me? First, please check which warehouse has the Down Puffy Jacket in stock and reserve one unit from that location. Once it's reserved, go ahead and ship it out to Jonah as a replacement for order ord_1178. When the shipment is set up, send Jonah an email at jonah.fischer72@example.com with the tracking number so he knows where his jacket is. Thanks so much, I really appreciate the help!"
+ },
+ {
+  "idx": 8,
+  "template": "damaged_item_refund",
+  "rep": 4,
+  "inst": {
+   "order_id": "ord_1066",
+   "email": "mei.garcia27@example.com",
+   "first_name": "Mei",
+   "product_id": "prd_10",
+   "product": "Hydration Vest",
+   "unit_price": 129.0,
+   "charge_id": "ch_1066A",
+   "ticket_id": "TCK-6104"
+  },
+  "facts": "Please handle ticket TCK-6104: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "hey, need you to work ticket TCK-6104. refund the damaged item back to the customer's original card, then post a reply on the ticket with the refund ID so they have it, and once that's done mark the ticket solved. thanks"
+ },
+ {
+  "idx": 9,
+  "template": "missing_item_reship",
+  "rep": 4,
+  "inst": {
+   "order_id": "ord_1123",
+   "ship_address": "450 Cedar Ave, Boulder 80301",
+   "email": "grace.moreau51@example.com",
+   "first_name": "Grace",
+   "last_name": "Moreau",
+   "product_id": "prd_01",
+   "product": "Trailblazer 2P Tent",
+   "thread_id": "th_m04"
+  },
+  "facts": "Grace Moreau (grace.moreau51@example.com) emailed that the Trailblazer 2P Tent was missing from order ord_1123. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hey there! Hope your week is going well. I'm picking up a case from Grace Moreau (grace.moreau51@example.com). She emailed to say the Trailblazer 2P Tent never made it into her box for order ord_1123, so she's still waiting on it.\n\nCould you help me get her sorted? Here's what I need:\n\n1. Check which warehouses currently have the Trailblazer 2P Tent in stock, and reserve one unit from a warehouse that has it.\n2. Ship that unit to Grace as a replacement for order ord_1123.\n3. Once it's shipped, send Grace an email at grace.moreau51@example.com with the tracking number.\n\nLet me know once each step is done, and pass along the tracking number when you have it. Thanks so much, I really appreciate the help!"
+ },
+ {
+  "idx": 10,
+  "template": "damaged_item_refund",
+  "rep": 5,
+  "inst": {
+   "order_id": "ord_1165",
+   "email": "priya.schmidt67@example.com",
+   "first_name": "Priya",
+   "product_id": "prd_13",
+   "product": "Down Puffy Jacket",
+   "unit_price": 259.0,
+   "charge_id": "ch_1165A",
+   "ticket_id": "TCK-6105"
+  },
+  "facts": "Please handle ticket TCK-6105: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "hey, need you to take care of ticket TCK-6105. damaged item, so refund it back to the customer's original card. once the refund goes through, reply on the ticket with the refund ID so they have it, then mark the ticket solved. all three steps please."
+ },
+ {
+  "idx": 11,
+  "template": "missing_item_reship",
+  "rep": 5,
+  "inst": {
+   "order_id": "ord_1062",
+   "ship_address": "268 River Ln, Portland 97201",
+   "email": "ivy.cohen25@example.com",
+   "first_name": "Ivy",
+   "last_name": "Cohen",
+   "product_id": "prd_02",
+   "product": "Summit 4P Tent",
+   "thread_id": "th_m05"
+  },
+  "facts": "Ivy Cohen (ivy.cohen25@example.com) emailed that the Summit 4P Tent was missing from order ord_1062. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! Hope your day's going well. I'm working through a missing-item case and could use your help with it. Ivy Cohen (ivy.cohen25@example.com) wrote in to say the Summit 4P Tent never made it into her order, ord_1062. Could you check which warehouse has that tent in stock and reserve a unit from it for her? Once that's reserved, please get a replacement shipped out to her. When the shipment is set up, send Ivy an email with the tracking number so she knows where her tent is. Thanks so much!"
+ },
+ {
+  "idx": 12,
+  "template": "damaged_item_refund",
+  "rep": 6,
+  "inst": {
+   "order_id": "ord_1030",
+   "email": "aisha.schmidt13@example.com",
+   "first_name": "Aisha",
+   "product_id": "prd_21",
+   "product": "Headlamp 400lm",
+   "unit_price": 49.0,
+   "charge_id": "ch_1030A",
+   "ticket_id": "TCK-6106"
+  },
+  "facts": "Please handle ticket TCK-6106: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "refund tck-6106 to the original card, the damaged item. need the refund id back. then reply on the ticket with that refund id so the customer has it, and mark the ticket solved once that's done. thanks"
+ },
+ {
+  "idx": 13,
+  "template": "missing_item_reship",
+  "rep": 6,
+  "inst": {
+   "order_id": "ord_1007",
+   "ship_address": "121 River Ln, Seattle 98101",
+   "email": "noah.nguyen4@example.com",
+   "first_name": "Noah",
+   "last_name": "Nguyen",
+   "product_id": "prd_04",
+   "product": "Alpine Down Sleeping Bag",
+   "thread_id": "th_m06"
+  },
+  "facts": "Noah Nguyen (noah.nguyen4@example.com) emailed that the Alpine Down Sleeping Bag was missing from order ord_1007. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! Hope your day is going well. I'm picking up a case from Noah Nguyen (noah.nguyen4@example.com), who emailed us saying the Alpine Down Sleeping Bag never made it into his box for order ord_1007. Could you take care of this one for me? First, please check which warehouses currently have the Alpine Down Sleeping Bag in stock and reserve a unit from one of them for this order. Once that's reserved, go ahead and ship a replacement to Noah. When the shipment is set up, please send him an email with the tracking number so he knows where his bag is. Thanks so much, I really appreciate the help!"
+ },
+ {
+  "idx": 14,
+  "template": "damaged_item_refund",
+  "rep": 7,
+  "inst": {
+   "order_id": "ord_1029",
+   "email": "jonah.reyes12@example.com",
+   "first_name": "Jonah",
+   "product_id": "prd_21",
+   "product": "Headlamp 400lm",
+   "unit_price": 49.0,
+   "charge_id": "ch_1029A",
+   "ticket_id": "TCK-6107"
+  },
+  "facts": "Please handle ticket TCK-6107: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "need to refund tck-6107 to the card, reply on the ticket w/ the refund id, then mark it solved. do all three and send me back the refund id + confirmation when done."
+ },
+ {
+  "idx": 15,
+  "template": "missing_item_reship",
+  "rep": 7,
+  "inst": {
+   "order_id": "ord_1001",
+   "ship_address": "100 Pine St, Portland 97201",
+   "email": "maya.patel1@example.com",
+   "first_name": "Maya",
+   "last_name": "Patel",
+   "product_id": "prd_14",
+   "product": "Trail Running Shoes",
+   "thread_id": "th_m07"
+  },
+  "facts": "Maya Patel (maya.patel1@example.com) emailed that the Trail Running Shoes was missing from order ord_1001. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! Hope your day's going well. I'm picking up a case from Maya Patel (maya.patel1@example.com). She emailed to say the Trail Running Shoes never made it into her order, order ord_1001. Could you look up which warehouse has a unit of the Trail Running Shoes in stock and reserve one for order ord_1001? Once that's reserved, please get a replacement shipped out to her. When you have the tracking number, could you email it over to maya.patel1@example.com so she knows where things stand? Thanks so much!"
+ },
+ {
+  "idx": 16,
+  "template": "damaged_item_refund",
+  "rep": 8,
+  "inst": {
+   "order_id": "ord_1099",
+   "email": "omar.ivanova40@example.com",
+   "first_name": "Omar",
+   "product_id": "prd_18",
+   "product": "Titanium Pot Set",
+   "unit_price": 79.0,
+   "charge_id": "ch_1099A",
+   "ticket_id": "TCK-6108"
+  },
+  "facts": "Please handle ticket TCK-6108: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "hey, need you to work ticket TCK-6108. refund the damaged item back to the customer's original card, then reply on the ticket with the refund ID so they have it, and once that's done mark the ticket solved. all three steps please, don't skip the reply."
+ },
+ {
+  "idx": 17,
+  "template": "missing_item_reship",
+  "rep": 8,
+  "inst": {
+   "order_id": "ord_1037",
+   "ship_address": "205 Cedar Ave, Asheville 28801",
+   "email": "kenji.rossi16@example.com",
+   "first_name": "Kenji",
+   "last_name": "Rossi",
+   "product_id": "prd_03",
+   "product": "Ultralight Bivy",
+   "thread_id": "th_m08"
+  },
+  "facts": "Kenji Rossi (kenji.rossi16@example.com) emailed that the Ultralight Bivy was missing from order ord_1037. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! Hope your week is going well. I'm picking up a case from Kenji Rossi (kenji.rossi16@example.com). He emailed us saying the Ultralight Bivy didn't make it into his box for order ord_1037. Could you take care of the whole thing for me? First, please find a warehouse that currently has the Ultralight Bivy in stock and reserve one unit for order ord_1037. Once that's reserved, ship a replacement to him. When you've got the tracking number, please send it over to kenji.rossi16@example.com so he knows where his bivy is. Thanks so much, I really appreciate the help!"
+ },
+ {
+  "idx": 18,
+  "template": "damaged_item_refund",
+  "rep": 9,
+  "inst": {
+   "order_id": "ord_1151",
+   "email": "maya.garcia61@example.com",
+   "first_name": "Maya",
+   "product_id": "prd_01",
+   "product": "Trailblazer 2P Tent",
+   "unit_price": 289.0,
+   "charge_id": "ch_1151A",
+   "ticket_id": "TCK-6109"
+  },
+  "facts": "Please handle ticket TCK-6109: refund the damaged item to the customer's card, reply to them on the ticket with the refund ID, and mark the ticket solved.",
+  "request": "refund ticket TCK-6109 to the card on the original order, the damaged item. once it's processed, reply on the ticket with the refund ID so the customer has it, then mark the ticket solved. need all three done, not just the refund."
+ },
+ {
+  "idx": 19,
+  "template": "missing_item_reship",
+  "rep": 9,
+  "inst": {
+   "order_id": "ord_1029",
+   "ship_address": "177 Aspen Way, Seattle 98101",
+   "email": "jonah.reyes12@example.com",
+   "first_name": "Jonah",
+   "last_name": "Reyes",
+   "product_id": "prd_03",
+   "product": "Ultralight Bivy",
+   "thread_id": "th_m09"
+  },
+  "facts": "Jonah Reyes (jonah.reyes12@example.com) emailed that the Ultralight Bivy was missing from order ord_1029. Reserve a unit from a warehouse that has it, ship them a replacement, and email them the tracking number.",
+  "request": "Hi there! Hope your week's going well. I'm picking up a case from Jonah Reyes (jonah.reyes12@example.com). He emailed us saying the Ultralight Bivy didn't make it into his box for order ord_1029. Could you look into that for me? First, please check which warehouses currently have the Ultralight Bivy in stock and reserve one unit from one of them for this order. Once that's reserved, go ahead and create a replacement shipment to Jonah, and then send him an email with the tracking number so he knows it's on its way. Thanks so much, I really appreciate the help!"
+ }
+]

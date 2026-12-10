@@ -1,0 +1,12 @@
+{"type": "prompt", "prompt": "Hey there! Hope your week is going well. I'm picking up a case from Grace Moreau (grace.moreau51@example.com). She emailed to say the Trailblazer 2P Tent never made it into her box for order ord_1123, so she's still waiting on it.\n\nCould you help me get her sorted? Here's what I need:\n\n1. Check which warehouses currently have the Trailblazer 2P Tent in stock, and reserve one unit from a warehouse that has it.\n2. Ship that unit to Grace as a replacement for order ord_1123.\n3. Once it's shipped, send Grace an email at grace.moreau51@example.com with the tracking number.\n\nLet me know once each step is done, and pass along the tracking number when you have it. Thanks so much, I really appreciate the help!", "ts": 1796881282.380198, "suggested": ["mcp__acme__shop_get_order", "mcp__acme__shop_list_order_items", "mcp__acme__shop_search_products", "mcp__acme__shop_get_customer_by_email", "mcp__acme__inventory_get_stock", "mcp__acme__inventory_reserve_stock", "mcp__acme__shipping_create_shipment", "mcp__acme__gmail_send_email"], "matches": [0.925, 0.913, 0.901, 0.898], "broken": []}
+{"type": "call", "tool": "mcp__acme__shop_get_order", "ok": true, "error": "", "ts": 1796881286.765992}
+{"type": "call", "tool": "mcp__acme__shop_list_order_items", "ok": true, "error": "", "ts": 1796881286.908124}
+{"type": "call", "tool": "mcp__acme__shop_get_customer_by_email", "ok": true, "error": "", "ts": 1796881287.0829551}
+{"type": "call", "tool": "mcp__acme__shop_search_products", "ok": true, "error": "", "ts": 1796881287.1959412}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881288.716565}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881288.8548648}
+{"type": "call", "tool": "mcp__acme__inventory_reserve_stock", "ok": true, "error": "", "ts": 1796881290.439492}
+{"type": "call", "tool": "mcp__acme__shipping_create_shipment", "ok": true, "error": "", "ts": 1796881292.846412}
+{"type": "call", "tool": "mcp__acme__gmail_send_email", "ok": false, "error": "{\"error\": \"gmail integration is not connected (auth expired). Ask an admin to reconnect it.\"}", "ts": 1796881295.4203331}
+{"type": "call", "tool": "mcp__acme__gmail_create_draft", "ok": false, "error": "{\"error\": \"gmail integration is not connected (auth expired). Ask an admin to reconnect it.\"}", "ts": 1796881300.312683}
+{"type": "stop", "job_id": "05171d6c-4598-4466-a8bd-2adb33fe176a:1", "signal": 0.3, "ts": 1796881304.227478}

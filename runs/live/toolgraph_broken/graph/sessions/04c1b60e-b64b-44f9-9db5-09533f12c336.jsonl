@@ -1,0 +1,11 @@
+{"type": "prompt", "prompt": "Hi there! Hope your day's going well. I'm picking up a case from Mei Garcia (mei.garcia27@example.com). She emailed to say the Camp Chair never made it into her box for order ord_1066. Could you look into that order and find a warehouse that currently has the Camp Chair in stock? Once you've found one, please reserve a unit for her replacement and get it shipped out. After that, send her an email with the tracking number so she knows where things stand. Thanks so much for taking care of this one!", "ts": 1796881171.298385, "suggested": ["mcp__acme__shop_get_order", "mcp__acme__shop_list_order_items", "mcp__acme__shop_search_products", "mcp__acme__inventory_get_stock", "mcp__acme__shop_get_customer_by_email", "mcp__acme__inventory_reserve_stock", "mcp__acme__shipping_create_shipment", "mcp__acme__gmail_send_email"], "matches": [0.921], "broken": []}
+{"type": "call", "tool": "mcp__acme__shop_get_order", "ok": true, "error": "", "ts": 1796881174.241181}
+{"type": "call", "tool": "mcp__acme__shop_list_order_items", "ok": true, "error": "", "ts": 1796881174.3967931}
+{"type": "call", "tool": "mcp__acme__shop_get_customer_by_email", "ok": true, "error": "", "ts": 1796881174.6162188}
+{"type": "call", "tool": "mcp__acme__shop_search_products", "ok": true, "error": "", "ts": 1796881174.690743}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881176.1538932}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881176.242493}
+{"type": "call", "tool": "mcp__acme__inventory_reserve_stock", "ok": true, "error": "", "ts": 1796881179.1643379}
+{"type": "call", "tool": "mcp__acme__shipping_create_shipment", "ok": true, "error": "", "ts": 1796881180.418109}
+{"type": "call", "tool": "mcp__acme__gmail_send_email", "ok": true, "error": "", "ts": 1796881182.722429}
+{"type": "stop", "job_id": "04c1b60e-b64b-44f9-9db5-09533f12c336:1", "signal": 1.0, "ts": 1796881185.530783}
