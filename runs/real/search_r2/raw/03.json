@@ -1,0 +1,392 @@
+{
+ "request": "Morning. Need a quick brief on graph neural networks before reading group.\n\nPlease pull:\n- The 5 newest arXiv papers on GNNs\n- Hacker News stories about them from the past week\n- The most-starred GitHub repo for GNNs\n- A short Wikipedia summary of \"Graph neural network\"\n\nKeep names, package names, places, dates and amounts exactly as the sources give them. Short bullets are fine. Thanks.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Need a quick brief on graph neural networks before reading group.\n\nPlease pull:\n- The 5 newest arXiv papers on GNNs\n- Hacker News stories about them from the past week\n- The most-starred GitHub repo for GNNs\n- A short Wikipedia summary of \"Graph neural network\"\n\nKeep names, package names, places, dates and amounts exactly as the sources give them. Short bullets are fine. Thanks."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSuwUKEAgUGAI4AUIIdGhpbmtpbmcSDNag+jsosmw5z68DXBoMDDLje2H4RcB9yi0LIjCJWinuvbEbeJTxbVOV7LXTnLj7Cvw05HMFYAiMx28KuUvzmqiYxiw13uycgNTtq+Uq2AQ3/fQn0Ejlt/ZfOuyxU+rI1pO5I79nwOQ7WWw+IFD91Z/2QdU0u6W2bDFRxOehPofyz68cCzMUYoMiwROmZu/Y4+bE2jM4gONO9Yo52cHDHCkuvfUSI9v0o9v74/KooB8ClYKNTIu+tDBrnebZ/IUW4dnS5Y0Dt0JM/vdShCC5Uh83DEXzoHzQtMaXAEf/KQODD7e0NH1Y+NR2TnJbOwSqctjwGQhqxFuNRBRWA4CFTe/UhTWa0+2k7VmFroCYh99xkTEabv3kXLj4BLtaIW0Ixp/ESj/uLGw5uchha8HNvQwfq+CCDwJwcvuFssss5+zMDk2odAcdRptRatAcMmTkbPY4SQHlCrV8bU4y9bkZCRZzOhv2sDAA7E7YMZQ5LMyumdx6oyZ+DqRGcCuUDw6NnKg1Y6b9HFWpXtFN91/pbZazm76QFl/SuOwL5Lz4v9qer+KO186REiop+T69Ag16u0LXUx+Fp/orBhO3dcdAjfSTbqgKsiCSUCotY7l6dmNNIbtd95fTDAPbQZr8dGCGaXUKn6Rd0RNCitNPAjT8B/7MYGEAD66alVuOocHNlK9I+wcuSvD0/Hbo5JVA7I05QM/J5jI/O94oCaRpBBTvC1Icz+6xj7vkOA1xfSDB9DmB60bwL2Me3OiypKGvsVvVAZ92WbZPGydw/ZX005UemNnyWffe9AYQaVMpzoUQIr/gfjVndFVI/OzW8P3Erudrhh7y5KZKhfNHMI95vfVf/j+tNpoH+ZadSbkQWc8YvlqvDfLXfVL0b/4d+sfMDxyaiarW74yVPHcYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01THiAHjBAeGFfD4FWkmX6Ze",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01CXZkMGeAi29DaSnmS4giHw",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01JBuS9EFGFLogvDovXKuXKX",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01HshG4dBzwJwaLTjKF71x9e",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01THiAHjBAeGFfD4FWkmX6Ze",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01CXZkMGeAi29DaSnmS4giHw",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01JBuS9EFGFLogvDovXKuXKX",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01HshG4dBzwJwaLTjKF71x9e",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01JAv1JJrAyyBzAXFEua8FpY",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "graph neural networks",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01DBFEVjkbmbecE1DdRSmsPn",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "graph neural networks",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_018xvXJNZqRjxT2CLMBiLFmC",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "graph neural network",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01KDTBw7sKLaqSjikoWLz1j8",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Graph neural network"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01JAv1JJrAyyBzAXFEua8FpY",
+     "content": "[{\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15484v1\", \"title\": \"Strong edge coloring of bipartite graphs with restricted Ore-degree\", \"published\": \"2026-12-09\", \"authors\": [\"Eshal Adnan\", \"Runze Wang\"], \"abstract\": \"In a strong edge coloring, any two edges that are incident or joined by a third edge receive distinct colors. The Ore-degree of a graph is the maximum sum of the degrees of the endpoints of an edge. We conjecture that every bipartite graph of Ore-degree $\\u03b8$ admits a strong edge coloring with at most $\\\\lfloor\\\\frac{\\u03b8^2}{4}\\\\rfloor$ colors. We prove the conjecture fractionally and asymptotically; the \\u2026\"}, {\"id\": \"2612.15477v1\", \"title\": \"An Intrinsically Active Ordered Phase on a Tree\", \"published\": \"2026-12-09\", \"authors\": [\"Zac Tobias\", \"Charles Stahl\", \"Vedika Khemani\"], \"abstract\": \"We introduce a simple, spatially uniform nonreciprocal majority-vote rule on the Cayley tree that stabilizes long-range order (LRO) that cannot exist in equilibrium. The Ising model on a tree with free boundary conditions, like its one-dimensional counterpart, cannot host LRO in thermal equilibrium because it has no loops, so arbitrarily large domains can be flipped at a finite energy cost. This a\\u2026\"}, {\"id\": \"2612.15472v1\", \"title\": \"A deterministic $2$-approximation via linear programming for directed feedback vertex sets in tournaments\", \"published\": \"2026-12-09\", \"authors\": [\"Ebrahim Ghorbani\", \"Matthias Mnich\"], \"abstract\": \"We give a deterministic $2$-approximation algorithm for the node-weighted Directed Feedback Vertex Set problem in tournaments, with run time $O(n^{701})$ (suppressing factors polynomial in the encoding length of the weights). Our approach combines linear programming and dynamic programming. We derive new valid inequalities for variables indexed by nodes and pairs of nodes, using the analysis of th\\u2026\"}, {\"id\": \"2612.15461v1\", \"title\": \"Parameterized Complexity of Cutwidth and Imbalance\", \"published\": \"2026-12-09\", \"authors\": [\"Klara Jacobsen\", \"Klaus Jansen\", \"Lis Pirotton\", \"Bj\\u00f6rn Schumacher\"], \"abstract\": \"Imbalance and Cutwidth are classical layout problems where, given a graph $G$, the goal is to find a linear ordering of the vertices such that a prescribed objective is minimized. We consider parameterized complexity of both problems and obtain the following results: We show that Cutwidth is fixed-parameter tractable when parameterized by either vertex integrity or neighborhood diversity. We prove\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01DBFEVjkbmbecE1DdRSmsPn",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_018xvXJNZqRjxT2CLMBiLFmC",
+     "content": "[{\"full_name\": \"pyg-team/pytorch_geometric\", \"stars\": 24177, \"description\": \"Graph Neural Network Library for PyTorch\", \"language\": \"Python\", \"updated\": \"2026-11-06\"}, {\"full_name\": \"thunlp/GNNPapers\", \"stars\": 16848, \"description\": \"Must-read papers on graph neural networks (GNN)\", \"language\": null, \"updated\": \"2023-12-20\"}, {\"full_name\": \"magicleap/SuperGluePretrainedNetwork\", \"stars\": 4120, \"description\": \"SuperGlue: Learning Feature Matching with Graph Neural Networks (CVPR 2020, Oral)\", \"language\": \"Python\", \"updated\": \"2024-08-30\"}, {\"full_name\": \"weslynn/AlphaTree-graphic-deep-neural-network\", \"stars\": 3027, \"description\": \"AI Roadmap:\\u673a\\u5668\\u5b66\\u4e60(Machine Learning)\\u3001\\u6df1\\u5ea6\\u5b66\\u4e60(Deep Learning)\\u3001\\u5bf9\\u6297\\u795e\\u7ecf\\u7f51\\u7edc(GAN\\uff09\\uff0c\\u56fe\\u795e\\u7ecf\\u7f51\\u7edc\\uff08GNN\\uff09\\uff0cNLP\\uff0c\\u5927\\u6570\\u636e\\u76f8\\u5173\\u7684\\u53d1\\u5c55\\u8def\\u4e66(roadmap), \\u5e76\\u9644\\u6d77\\u91cf\\u6e90\\u7801\\uff08python\\uff0cpytorch\\uff09\\u5e26\\u5927\\u5bb6\\u6d88\\u5316\\u57fa\\u672c\\u77e5\\u8bc6\\u70b9\\uff0c\\u7a81\\u7834\\u9762\\u8bd5\\uff0c\\u5b8c\\u6210\\u4ece\\u65b0\\u624b\\u5230\\u5408\\u683c\\u5de5\\u7a0b\\u5e08\\u7684\\u8de8\\u8d8a\\uff0c\\u5176\\u4e2d\\u6df1\\u5ea6\\u5b66\\u4e60\\u76f8\\u5173\\u8bba\\u6587\\u9644\\u6709tensorflow caffe\\u5b98\\u65b9\\u6e90\\u7801\\uff0c\\u5e94\\u7528\\u90e8\\u5206\\u542b\\u63a8\\u8350\\u7b97\\u6cd5\\u548c\\u77e5\\u8bc6\\u2026\", \"language\": null, \"updated\": \"2026-10-13\"}, {\"full_name\": \"graphdeeplearning/benchmarking-gnns\", \"stars\": 2668, \"description\": \"Repository for benchmarking graph neural networks (JMLR 2023)\", \"language\": \"Jupyter Notebook\", \"updated\": \"2023-06-22\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01KDTBw7sKLaqSjikoWLz1j8",
+     "content": "{\"title\": \"Graph neural network\", \"description\": \"Class of artificial neural networks\", \"summary\": \"Graph neural networks (GNNs) are artificial neural networks designed for tasks whose inputs are graphs.\", \"url\": \"https://en.wikipedia.org/wiki/Graph_neural_network\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS4AgKEAgUGAI4AUIIdGhpbmtpbmcSDFV/gkiHM/G9P3M0gRoM97nluBl+bbGk2YZfIjAJpCZRfd9Zygp5faWG1Pd0gbuidTxt0YGh/+jWoWqqT1FsjgS+0VZkkTjQt9v5Z4gq/QcNS435qqL+M/U6TE1RleesOMvWlLmTtCfzpuLdYTI2vHrEPZlLbS+YP4SXJsAKopbqUbvDf3O8DYKihaWv76oNAo2fNGM00Eg4qeB4WZPHxOP/xqajvGszuuxF1YlJ6SHhYN+skEEO1a+XjpkKN/i5UH6N/pY8ZoHHVCJu6fSHKV/jJBkj5r/GuhETszhLI84KixC5tqv44OO+j5YjmXQ+HkppyjxcSQxIE1fI5VRoLaL//KZg2MUexztyc/LQCdpb1YgA19YgtUu10XGDR5mmYWPCTcz1mm0H91L0SfPcqSFow08igRFz9mltoH8PLXXcabidT62S2l2KH/7RSIOP+vSjLaXpc/8kqkZsjYIhuu0e79QdslL/kKcrMUUeUKQb70nEjdKeuDcFnDy6mLAiVVkaT7Ww8KORgi0rrJF/H4f7rrgiPBEklJu+yW52pkex99v/oHbcAolR9ST4TE0NGnWHVZYJwbFHL0fB7YMG5PmlRsD9jgzWC8vVIo2jTP9ngEbr1H3RmfA0xN7VKJQ1Y6KURcAkJSpP1Dvc2ftCWYq42jWiMuSpb3osiiKfLRjWXndW4Ki9u8Tf3pmBu8fLxkojzbk5FxBhRFvQ1gxb16mlzsw2nOWZslsHuJRIBu9nWYeBDzqyURMaTohphQSzjDvwmq2AwrzPNlKcptKW20luIGVlJiinx+TO2puIQ38aa2602qA7sCyAEJBe7pYfngDUK31DSAeDmvCnXWcQWsnJbv1uWiS6THjnj4eEQabGxG4THYO9wePqr5ERKAnKiKQsa/Mn6977nZjEmy3blhPivq4oi7PX8XfmpNJBMfNJYlansGqdWqggZ2N2aSN0h/JDKZj9WESu+pDoXVXLFpOw5F4toeTaU0F4CF+etXiayaXNi3MOK+GuE8rNFrJmz7rzbLh0Y7sVqgum4RKSHWSJbEuOYrD4VM5WlJ92OeYCA+cOTsyDqcwmVw+9frFP3TnKoUyrMiSib1fDdqnEPrIST7vjve3sqf99/zSNmIuAclcpHfbpWmlf/ln1oJJ/75Tj6YGRgnnNAKNjgkFQNkslQlIS2frbvuIpemUq+MhuRzVYO3MDp14jlYt1Rkez263zFPWqQMf31rKkUuNmvWLqu+RNma/sXgo9MqDRdzKBF6LMNzUOANMpBwgv0x6u/K+agggIuehzx/wIL+vDt/7EpC4ib5eem5rqgBpsb0WdfwWkpuqyvXC/Pt6PozHz9fGI68JKYc6HPDdE6pQt9VoxXxamY18vJUwFR4vqnHD4oJlbAJ6+JmSK83zy+ABITnWh4NrJFbVNbTGUaj46QnSCXrHojuZ4haGbhAmhgSz8bYddo9vy3GRwTp+OGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "The arXiv keyword search returned unrelated papers and Hacker News returned nothing for the past week, so I'll retry both with different queries.",
+     "type": "text"
+    },
+    {
+     "id": "toolu_01MLie6khT7RS86FY4Pi7riT",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "\"graph neural network\" GNN message passing",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01WfijeLE3HW1n7V1t9R4KdB",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GNN graph neural network",
+      "since_days": 7,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01AnjvGic2XRn6tDf1qkQFk2",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "graph neural networks",
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01MLie6khT7RS86FY4Pi7riT",
+     "content": "[{\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15420v1\", \"title\": \"Geometry-Aware 3D Scene Graphs for Occlusion Reasoning in Agricultural Robotics\", \"published\": \"2026-12-09\", \"authors\": [\"Aurora Rossi\", \"Rohit Menon\", \"Petra Mutzel\", \"Maren Bennewitz\"], \"abstract\": \"Robots that harvest or monitor fruits must consider the visibility of the fruits and occlusions caused by leaves. Although this problem has inherent geometric symmetries, existing learned models do not explicitly exploit them. We analyze how respecting these symmetries affects not only prediction consistency but also the architectural complexity. We show that, with an appropriate geometric represe\\u2026\"}, {\"id\": \"2612.15419v1\", \"title\": \"When English Says Only \\\"You\\\": Script and Social Register in LLM Generation\", \"published\": \"2026-12-09\", \"authors\": [\"Madhu Sudhan Rao Beesetty\", \"Surbhi Sharma\", \"Deepa Batlahalli Shivanna\"], \"abstract\": \"Does requesting Latin-script romanization change the address register an LLM chooses when translating English \\\"you\\\"? We test eight models from five vendors on seven languages, with 242 message frames in three social contexts. Under the tested prompts, judges label romanized output as more familiar in every language; the instruction's friend cue may contribute. Judge-derived sensitivity does not de\\u2026\"}, {\"id\": \"2612.15395v1\", \"title\": \"Coding Agents Can Hide and Restore Facts in Model Weights\", \"published\": \"2026-12-09\", \"authors\": [\"Avinash Goutham Aluguvelly\"], \"abstract\": \"Coding agents can now edit a language model's weights directly. We show that one such agent can hide facts in a small fine-tuned model without any gradient training, and that a second agent, given only the edited weights, can usually restore them. The first agent makes a model (Qwen, Llama or Gemma, about 1B parameters) stop answering ten of the hundred invented facts it was trained on, using a li\\u2026\"}, {\"id\": \"2612.15331v1\", \"title\": \"From Sensing to Action: 99 Percent Accurate, and Still the Wrong Decision?\", \"published\": \"2026-12-09\", \"authors\": [\"Michael Beigl\"], \"abstract\": \"Wearable computers increasingly not only recognize what happens on and around the body, but act on it: they call for help, give health advice and intervene. In this paper I argue that sensing accuracy alone is not a sufficient criterion for such systems, because accuracy is a property of the sensor, while trust is a property of the decision. I propose an evidence ladder of five steps - signal fide\\u2026\"}, {\"id\": \"2612.15327v1\", \"title\": \"How a quantum repeller is built\", \"published\": \"2026-12-09\", \"authors\": [\"Leonardo Ermann\", \"Gabriel G. Carlo\"], \"abstract\": \"Open chaotic quantum systems with a projective opening, the simplest models of chaotic scat- tering, decay through resonances that are organized by the classical repeller. We follow how these resonances change along quantum routes to chaos in the open baker map, where an opening of decreasing size takes the repeller from a single periodic orbit to a fat chaotic set. We study how the long-lived res\\u2026\"}, {\"id\": \"2612.15318v1\", \"title\": \"Feel the swirl: how whisker bending signals encode vortices for underwater perception\", \"published\": \"2026-12-09\", \"authors\": [\"Biao Geng\", \"Sandhya Vaidyanathan\", \"Samuel Scheinbach\", \"Jessica Shang\", \"Qian Xue\"], \"abstract\": \"Seals can follow hydrodynamic trails left by moving objects, yet how their whiskers encode the vortices within these trails remains unknown. Combining analytical modeling, whisker-flow simulations, and physical sensor measurements, we show that individual vortices produce structured, decodable bending responses. Vortex rotation, core radius, circulation, and passing side generate distinct lift and\\u2026\"}, {\"id\": \"2612.15283v1\", \"title\": \"AI agents write the fastest GPU molecular dynamics engine\", \"published\": \"2026-12-09\", \"authors\": [\"Gianni De Fabritiis\", \"Stefan Doerr\"], \"abstract\": \"AI coding agents can write a molecular dynamics (MD) engine that is faster than the fastest GPU code that we know of when their only constraint is to respect the physics: starting from the source of the 2009 ACEMD code, groups of up to 20 agents working in parallel wrote a GPU engine, acemd-engine, in about 49 hours of elapsed time, free to change any algorithm. A verifier that they could not modi\\u2026\"}, {\"id\": \"2612.15271v1\", \"title\": \"Cooperation Bench: Tools Are Easy, People Are Hard\", \"published\": \"2026-12-09\", \"authors\": [\"Razvan-Gabriel Dumitru\", \"Tu Trinh\", \"Edgar Arakelyan\", \"Kelvin Luu\", \"Rohit Agarwal\"], \"abstract\": \"An agent can get every tool call right and still fail the job. Large language model (LLM) agents are starting to take on office work for enterprises, such as reading mail, updating records, and drafting documents, yet existing benchmarks mostly grade whether an agent can handle its tools. This work is done with other people, and that is the hard part: asking the colleague who knows, waiting for th\\u2026\"}, {\"id\": \"2612.15189v1\", \"title\": \"CoSTA: Conversation State-Aware Routing for Multi-Turn Assistants\", \"published\": \"2026-12-09\", \"authors\": [\"Bhavyaa Goyal\", \"Kartik Basavaraj Angadi\", \"Wiktor Sobanski\", \"Sourav Verma\", \"Hooman Sedghamiz\"], \"abstract\": \"Language-model routing must match model capabilities to task demands that may be unclear from the latest user message in multi-turn conversations. We introduce CoSTA (Con",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01WfijeLE3HW1n7V1t9R4KdB",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01AnjvGic2XRn6tDf1qkQFk2",
+     "content": "[{\"id\": \"42468214\", \"title\": \"A Gentle Introduction to Graph Neural Networks (2021)\", \"points\": 362, \"comments\": 33, \"created\": \"2024-12-20\", \"url\": \"https://distill.pub/2021/gnn-intro/\"}, {\"id\": \"24386584\", \"title\": \"Traffic Prediction with Advanced Graph Neural Networks\", \"points\": 222, \"comments\": 42, \"created\": \"2020-09-05\", \"url\": \"https://deepmind.com/blog/article/traffic-prediction-with-advanced-graph-neural-networks\"}, {\"id\": \"28397556\", \"title\": \"A Gentle Introduction to Graph Neural Networks\", \"points\": 214, \"comments\": 7, \"created\": \"2021-09-02\", \"url\": \"https://distill.pub/2021/gnn-intro/\"}, {\"id\": \"22342601\", \"title\": \"Graph Neural Networks \\u2013 An Overview\", \"points\": 185, \"comments\": 28, \"created\": \"2020-02-16\", \"url\": \"https://theaisummer.com/Graph_Neural_Networks/\"}, {\"id\": \"29268780\", \"title\": \"TensorFlow Graph Neural Networks\", \"points\": 160, \"comments\": 21, \"created\": \"2021-11-18\", \"url\": \"https://blog.tensorflow.org/2021/11/introducing-tensorflow-gnn.html\"}, {\"id\": \"25632592\", \"title\": \"Why I'm Lukewarm on Graph Neural Networks\", \"points\": 149, \"comments\": 47, \"created\": \"2021-01-04\", \"url\": \"https://www.singlelunch.com/2020/12/28/why-im-lukewarm-on-graph-neural-networks/\"}, {\"id\": \"22518263\", \"title\": \"Transformers Are Graph Neural Networks\", \"points\": 142, \"comments\": 19, \"created\": \"2020-03-08\", \"url\": \"https://graphdeeplearning.github.io/post/transformers-are-gnns/\"}, {\"id\": \"18852974\", \"title\": \"Graph Neural Networks: A Review of Methods and Applications\", \"points\": 134, \"comments\": 15, \"created\": \"2019-01-08\", \"url\": \"https://arxiv.org/abs/1812.08434\"}, {\"id\": \"24453294\", \"title\": \"Transformers Are Graph Neural Networks\", \"points\": 132, \"comments\": 25, \"created\": \"2020-09-12\", \"url\": \"https://thegradient.pub/transformers-are-graph-neural-networks/\"}, {\"id\": \"37571535\", \"title\": \"Graph Neural Networks use graphs when they shouldn't\", \"points\": 130, \"comments\": 22, \"created\": \"2023-09-19\", \"url\": \"https://arxiv.org/abs/2309.04332\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS6QkKEAgUGAI4AUIIdGhpbmtpbmcSDIVCEwng9J+YeTQQthoMU5LfY+D+AiP++LEbIjBC9FMCxVA1f3QQfDJADd4Z3ZoFn5xPTozBtscrR24KTKShjOmyBeVEgVZ0pu3bd3kqhgmHr/e28LbJqiMEp0VNFQr2f2eJqGmd4cXnzR8g+gYX7M9Sw4Sckknh9Gl8hwABxi1OqICI6dE+KtVEnegTEK2R4Inr+iIU4RmYnAJBwD27BvqKNcRc76gcHXpWmcNUNrrhQp8Yx5iSqbMGLNlTDF2sUs60OhFVaV7Xkd166VC16E7G5MoG+OFYcbsjXg1VvanGkjarkjuxYMd2Ti8l9bJLrE4pbdmvV1jfkiXiu0GXIk1z2nTSnBTTc/KRmUHHnW98FjqzKNMQrZaC7fzDSwwVZqlaIEIDFnx52IAyykm54E6cT82nyRej+ahEDFg3YfwugQuaAzf6/iN1VLZEgzDsxl+tY34H701L+uIX/iEICosFWawaEAq+KfrdJG02FT0ajN42AZxeHa6LBxCrYVHj8e5j8/VJ410xGyiWi9RSZeOM79Pnt0kX8oe62GzmheS2NxrGmi9z01CkARkYDcpGHU8vw+rGXm5LO0Zoy9iDQNf2troAippwM+S+CDkeO2c8k+zO222AL+RxfHNan7xdeunVVG1GgkvJP59j1ulGqH9+6Zg+cZt62HaIRE1s4ZHunLQmL6bQ2S9CmqFgJjPe68buN176XjMuKAJexLcQW5WdNf8wX/bXxd526zDsutj2V8/xROfcOPLn8ug9TV2o8MVy5NVDATotRV30uWsO/yG7w8ODRaYtjYIHecU42HD/pEv4fVV6VYhN5CPijgX1Y9HarLViTY0nc7J/Kn6eQJ0wFRPfVqOm0hFlDZ1rOnjZN2U4JdOd0wtxjgDP/Y5MIk3Qv7wnnGFh0r+4jueLTbBWpX2t9sGp8mBuE/GnnUzkabhP66k33e+wGsugwW2afN3lUXQxG5yaCkQbuK4I7wXWSVCDGTxrPBc1CCCJIev+x0kJk0+loHDiiC9kUal4pyn7CTI3bPjstVvoYPFFLAgcHM09U1H7yzA/50qDzIiDp6Yt4p4z6ZuRUeDoVlgKJfBMpkUaYXGWZee+rdB0WxwyPUl6RMaeLL63LUgn/7Yk6Lpnd8cXfrROhF1TMsuTAfkj+Sys/EiEIU7+pClbv/jeKWtxxDnJu6xlXn8vKQilCDj3bo8NhoFt+3aPFjF5quWTtUAjVY7cZGtPjiMo1kcUTH9xwYBzjdNTCYLLuf/GRMrmP2BhN4X+WCXg4I1DOynFyKO3+WQWZ3/ewhD+6uefv/DnjZtzFAzLYwoeMxq/2sZlg3MKwYaNt1TgQfo9IWd/lzPgZMm3DAMvVfmmocHuZSPFlxfSHZnFSKo5pKyV9go7I9nbDuyBp//ixOFIUwMI9qz37iGHqhpSmkgtS6nVACDIjipF7ErnUshiz3g3mvFs/2B+3Ftv/dWxc/8e8Oc8HM54ZYbxsaMo/mgahe2S9LPEjRJbgO8woi+afip2yU7yTTCkdc6+pqJLymNzts+gzy52J8aXZ+SXRdnJPliTH1gh6naZP5TM2YSmcVqxP8mIVQKZewjHg4agcwRAvX1VXANvTsvR2B18TnV2niZ9/u4ujyyclYT2t30il6LeoENAsCcYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01XcxiByofYdHLnWmANa35hA",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GNN",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01XcxiByofYdHLnWmANa35hA",
+     "content": "[{\"id\": \"2612.15420v1\", \"title\": \"Geometry-Aware 3D Scene Graphs for Occlusion Reasoning in Agricultural Robotics\", \"published\": \"2026-12-09\", \"authors\": [\"Aurora Rossi\", \"Rohit Menon\", \"Petra Mutzel\", \"Maren Bennewitz\"], \"abstract\": \"Robots that harvest or monitor fruits must consider the visibility of the fruits and occlusions caused by leaves. Although this problem has inherent geometric symmetries, existing learned models do not explicitly exploit them. We analyze how respecting these symmetries affects not only prediction consistency but also the architectural complexity. We show that, with an appropriate geometric represe\\u2026\"}, {\"id\": \"2612.15128v1\", \"title\": \"Learning-Free Attribute Hypergraphs for Relational Retrieval\", \"published\": \"2026-12-09\", \"authors\": [\"Tsuyoshi Yamashita\", \"Andrew Shin\", \"Kunitake Kaneko\"], \"abstract\": \"Graph neural networks (GNNs) are the default for relational retrieval, such as prior-art search and recommendation, but they need labeled training data and retraining whenever the data change. We study a learning-free alternative. Items are vertices of a hypergraph whose hyperedges are shared attribute values or interactions -- terms, classification codes, applicants, past citations, readers, tags\\u2026\"}, {\"id\": \"2612.14794v1\", \"title\": \"Market-Merit-Preserving Control Selection for AC Optimal Power Flow Using Explainable and Physics-Informed Graph Neural Networks\", \"published\": \"2026-12-09\", \"authors\": [\"Mohamed Abuella\"], \"abstract\": \"Solving the AC Optimal Power Flow (AC-OPF) problem in large transmission grids is demanding because of high control dimensionality, and unrestricted redispatch can depart from the wholesale market schedule. This paper presents a two-stage, market-merit-preserving control-selection framework on the rated IEEE 300-bus benchmark (294 controls) under three load levels: 1.0x, 1.1x, and 1.2x. Starting f\\u2026\"}, {\"id\": \"2612.14726v1\", \"title\": \"Message Passing GNN for Graph Based Wireless Communication Models\", \"published\": \"2026-12-09\", \"authors\": [\"Arthur Michon\", \"Charly Poulliat\", \"Antonio Maria Cipriano\"], \"abstract\": \"This paper presents a message passing Graph Neural Networks (GNN) for symbol estimation in different communication scenarios presented under a unique system model. Even if the properties such as the correlations or sparsity of the channel matrix may vary, the use of the underlying graph representation enables a generic definition of learned or non-learned message-passing algorithm for different co\\u2026\"}, {\"id\": \"2612.14718v1\", \"title\": \"Graph Neural Networks versus Gated Recurrent Units Only for approximate bayesian MU-MIMO detectors\", \"published\": \"2026-12-09\", \"authors\": [\"Arthur Michon\", \"Charly Poulliat\", \"Antonio Maria Cipriano\"], \"abstract\": \"Multi-User Multiple-Input Multiple-Output (MU-MIMO) communications is one of the technological cornerstones of cellular systems, starting from 4G, up to 5G and beyond. Representation of this kind of transmission via a factor graph has been proven to be an effective way to define message-passing algorithms for detection. These algorithms may be classified into two main categories. The first class r\\u2026\"}, {\"id\": \"2612.13395v1\", \"title\": \"Atmospheric graph for wind power forecasting\", \"published\": \"2026-12-08\", \"authors\": [\"Abdourahman Khaireh-Walieh\", \"Seifeddine Ben Elghali\"], \"abstract\": \"Graph neural networks (GNNs) have emerged as a powerful approach for wind power forecasting, with state-of-the-art methods typically representing the wind farm as a graph. However, these approaches generally require turbine-level sensing, where each turbine is equipped with dedicated sensors to capture local atmospheric conditions. In this study, we propose an atmospheric graph constructed from we\\u2026\"}, {\"id\": \"2612.13178v2\", \"title\": \"GeoFedGNN: Unifying Urban Graph Federation through Ownership-Conditioned Transfer\", \"published\": \"2026-12-08\", \"authors\": [\"Minwei Zhao\", \"Guangyu Xiang\", \"Zhecheng Shi\", \"Dailuo Zhang\", \"Filip Biljecki\"], \"abstract\": \"Urban graph learning often spans agencies holding complementary attributes for the same locations (e.g., environmental indicators versus census records in London, inducing vertical federation) and jurisdictions controlling disjoint spatial units and their local topology (e.g., 33 boroughs, inducing horizontal federation); real urban systems combine both. Existing federated graph learning (FGL) met\\u2026\"}, {\"id\": \"2612.13129v1\", \"title\": \"Learning Which Mistakes Matter: Topology- and Repair-Aware Neural Large Neighborhood Search for Mixed-Integer Programming\", \"published\": \"2026-12-08\", \"authors\": [\"Bojun Du\", \"Dailin Wu\", \"Hongyang Jia\", \"Qingchun Hou\", \"Ning Zhang\"], \"abstract\": \"Large Neighborhood Search (LNS) improves mixed-integer programming (MIP) solutions by unfixing binary variables and repairing the induced subproblem. Neural LNS methods learn this destroy policy from solver trajectories, but typically rely on bounded-hop graph neural networks (GNNs) and uniform imitation losses, overlooking global graph dependencies and the unequal repair consequences of variable-\\u2026\"}, {\"id\": \"2612.12813v1\", \"title\": \"SDVIFusion: Visible-Only Infrared-Visible Image Fusion for Scalable Downstream Tasks\", \"published\": \"2026-12-08\", \"authors\": [\"Meng Ma\", \"Yafei Zhang\", \"Huafeng Li\", \"Wen Wang\", \"Pu Li\"], \"abstract\": \"Infrared-visible image fusion is crucial for various visual perception tasks. However, in real-world scenarios, the infrared modality is often missing or unstable due to sensor cost, device limitations. Existing missing-infrared fusion methods usually suffer from distorted fusion results, high parameter costs, and limited adaptability to scalable downstream tasks. To address these issues, this pap\\u2026\"}, {\"id\": \"2612.12701v1\", \"title\": \"Gannet: Accelerating Full-Batch GCN Training on Multi-SLR FPGAs\", \"published\": \"2026-12-08\", \"authors\": [\"Kevin Jude Concessao\", \"Unnikrishnan Cheramangalath\"], \"abstract\": \"Graph ",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**Graph neural networks: reading group brief**\n\n**5 newest arXiv papers (GNN-related, from a keyword search sorted by date)**\n- 2612.15128, \"Learning-Free Attribute Hypergraphs for Relational Retrieval\" (Yamashita, Shin, Kaneko), published 2026-12-09. Proposes a learning-free alternative to GNNs for relational retrieval.\n- 2612.14794, \"Market-Merit-Preserving Control Selection for AC Optimal Power Flow Using Explainable and Physics-Informed Graph Neural Networks\" (Mohamed Abuella), published 2026-12-09.\n- 2612.14726, \"Message Passing GNN for Graph Based Wireless Communication Models\" (Michon, Poulliat, Cipriano), published 2026-12-09.\n- 2612.14718, \"Graph Neural Networks versus Gated Recurrent Units Only for approximate bayesian MU-MIMO detectors\" (Michon, Poulliat, Cipriano), published 2026-12-09.\n- 2612.13395, \"Atmospheric graph for wind power forecasting\" (Khaireh-Walieh, Ben Elghali), published 2026-12-08.\n\n**Hacker News, past week**\n- No GNN stories found in the last 7 days. Search returned nothing for that window, so I can't give you a past-week list.\n- Top all-time matches, for context:\n  - \"A Gentle Introduction to Graph Neural Networks (2021)\", 362 points, created 2024-12-20 (https://distill.pub/2021/gnn-intro/)\n  - \"Traffic Prediction with Advanced Graph Neural Networks\", 222 points, created 2020-09-05\n  - \"Graph Neural Networks: A Review of Methods and Applications\", 134 points, created 2019-01-08\n\n**Most-starred GitHub repo**\n- pyg-team/pytorch_geometric: \"Graph Neural Network Library for PyTorch\", 24,177 stars, Python, last updated 2026-11-06.\n\n**Wikipedia summary (\"Graph neural network\")**\n- \"Graph neural networks (GNNs) are artificial neural networks designed for tasks whose inputs are graphs.\"\n- Source: https://en.wikipedia.org/wiki/Graph_neural_network",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

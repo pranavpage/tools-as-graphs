@@ -1,0 +1,178 @@
+{
+ "request": "Research brief on mixture of experts models: the 5 newest arXiv papers on it, Hacker News stories about it from the past week, the most-starred GitHub repository for it, and a short Wikipedia summary of 'Mixture of experts'.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.\n\nMemory: 3 similar past request(s) were done with these tools, in this order (already loaded for you): arxiv_search -> hn_search -> gh_search_repos -> wikipedia_get_summary -> arxiv_list_recent. Search for anything else you need.\nMemory: argument values that were the same in those jobs (reuse unless this request says otherwise): hn_search(since_days='7'); arxiv_search(max_results='10'); arxiv_search(sort_by='relevance'); gh_search_repos(sort='stars'); arxiv_search(sort_by='submittedDate'); hn_search(limit='10'); arxiv_list_recent(max_results='30')",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Research brief on mixture of experts models: the 5 newest arXiv papers on it, Hacker News stories about it from the past week, the most-starred GitHub repository for it, and a short Wikipedia summary of 'Mixture of experts'."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS7woKEAgUGAI4AUIIdGhpbmtpbmcSDP7uYipjaBZZXgnfhxoMkCHV4HGjIRmreXqQIjAegMl3pRX6u8X49x96XT0ucXmpsMbgdAvyzF4vCtn4KSkm4LKO6oSeWMn1ZYXWbqsqjAo4XObIArrBvJvWrbYmTs+6FHL/bCTjZNymBhSiL85ERvx//YoD3TA/9HeDTgI97q+gNJIDv1v4qXASdZNzmdgz/IZXSIjDqW5EMTLGrwk6Tstlnj1Wo3qkBHn6jmnPrQr7APeMLYk+Szsel8ByTgyjjdbV9Co06qGMoEsm4/8pEkkslTpSbqnsGs9oxwpgk54AZRQVJENP5UUlwed2LdJZjwn/wz3n3TqEjR1x6wM9HNGYKjomZdGw0KK4ilunmMBxb06Zk+EWXlTdox1go1IVjIQ6IInmmTDtB6IXbJ8eoXeLNoJG1JmBKrFU+xM31ZSp3IcBV9rXtZa84MeYywP71sgUucFT7Oz6j7jmqvmfF7iKv5xVtbF0f+NWtP2aIDrhB0NyYVNjUIiSYDJNtzIlkSUhHH8OhTF84rE6x8APZEYiQJi0JAwy4j475stMYTGCzq0kYAiMs/xasMEJCadgckGv0JxrNbWEEAVWpGMOQFlLnrfGC1y8JSeemGX1jtUy2o3NTs7w5ZJXjhP7xsG0eZv650Ck3ZP7Y9a7S994EAHienPq9POtW9sP0ftIlmzH28BT2r+dzsaX+OKEW0NayG6JPa9QVx/LdVxVskYDQLJLoFr+5hjRTDBggUBny8QbJzvbvyQEYIcS7vDlPYusU43wQDVL8IgVXGT5f3t0E45J18G5ElspvBqHJDFEB1TdznkjSHSy5jfcb2x0Spysm+lrzXLlpFbVDleNq8Ut9/Mx8Vwv3duAtSuDg57LeMATlk02mUzH3sQ0UqoFi+9yBa3tbLq492AQBPKrJ4jkeq9t8v1sFVDsaUriWul3UKbDHLVB87gcweWn3n2XGer0tctZ68HzTJrN4G8v7v8w7/q6Y2lRojuUNETDPPpvaFqdicpJKysw2qlb7TzEuDnhahntd+WBmytVTl8qgsLc9Yb5+DcPkReIi/m70YwQoyFjgMNYQQ23T4YEL5vg2WMbaRdfs7OZfM/atLg07YsWcxxvYtYJjR0M5titbSJZFrnfmpfHr1pfjiwVDMBZPy+P8B2G1/Rz12THpFEAWeK0xtplOLWOy0Ggh+GfUBHKzhJ/jirXTGiA55q1K1HNl1tLjlh5r/oMgGXPLwro6HA2EybT7I4hgPwaukuFYw/MmR8WqzIhQAaUrCJMXoNGmAiOFgRZGVJ/eyNef8AGKg0HchFh6wHuRSC0BauAfRBqnY7ebWU5l0gpHhZj38wO9pAUpbXp0M51iFbug9vTJbx1QOxqwaHTg6x7gOgN+IU2fkS8rG+041yaced35giLlfMO/tuKZ6M7Q7VZwTb/XFZ8zaY3TVDseTQv1YZ8bw8FXtvBXXBRJRbwM714wnGHAbmEbYzedJcusOYAmqQ49NajvAt8ldnGDuD5UuWcCMVoyLwy3YkSbUPVxwSwcXDByzn1QyUgrmzKPj74u7ZTnOegGatMKjboHPUdqN5BIxtH2MMYgDtWInhxW9zswvPDx5U9uo18BkAkrJ4Em5S8E4+gqtyTmcl+UYblqVEIvOFfDjAC/rb2IddDXXvDrLELnCaN9y4bPc8EWksAP1Td4XgkJplISR9LQt836B+PpSNdiHNGPBiM0CGUMwT2X3oJwvhSqiPt4AUew19hSMw1HM/P8XNlCvgoHt1133ptx1a2nXvJGDNEKzpwMccydP/hf3GuDtEkq9LQRHkYDnLxZKxSY5kdwCyaifF8IcRHHxgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01Xz9UVtuW8eCBaecXK1c2pP",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "sort_by": "submittedDate",
+      "max_results": 5
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01GpFCQ6rrxE4rdjagCTwA6a",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "since_days": 7,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01QAVYmzNNMTxgkzD9D59UnV",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture of experts",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01HoWWSk8VBo4pZhJWQdof8G",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Mixture of experts"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Xz9UVtuW8eCBaecXK1c2pP",
+     "content": "[{\"id\": \"2612.15281v1\", \"title\": \"Bayesian Model Selection for Nonhomogeneous Hidden Semi-Markov Models with a Random Number of Regimes\", \"published\": \"2026-12-09\", \"authors\": [\"Riccardo Racca\", \"Martina Amongero\", \"Marco Mingione\", \"Gianluca Mastrantonio\"], \"abstract\": \"We propose a Bayesian approach to model selection for sequential data observed at equally spaced times within a nonhomogeneous hidden semi-Markov model framework, where the underlying dynamics depend on both elapsed dwell-time and exogenous covariates. The method addresses two related problems: the selection of the latent-process dynamics and the estimation of the number of regimes. First, we assi\\u2026\"}, {\"id\": \"2612.15243v1\", \"title\": \"Mapping Compact Stars Through Dimensionality Reduction and Clustering\", \"published\": \"2026-12-09\", \"authors\": [\"D. Neraki\", \"Th. Diakonidis\", \"Ch. C. Moustakidis\"], \"abstract\": \"In previous work, we demonstrated that supervised machine-learning methods can distinguish hadronic and quark-star configurations with high accuracy. Here, we investigate whether this distinction can also be recovered through clustering by exploiting the geometric structure of compact-star parameter space. We analyze 37528 stellar configurations generated from 3991 equations of state (EoSs), descr\\u2026\"}, {\"id\": \"2612.15224v1\", \"title\": \"DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training\", \"published\": \"2026-12-09\", \"authors\": [\"Zhixin Wang\", \"Junwei Chen\", \"Lantian Zhang\", \"Hanning Wang\", \"Zhaocheng Li\"], \"abstract\": \"Modern foundation models combine mixture-of-experts (MoE) layers, diverse attention mechanisms, multimodal encoders, and million-token contexts. Training them requires fast architectural iteration and high cluster throughput. Exposed communication stalls computation, while overlapped collectives can contend with computation for streaming multiprocessors (SMs). We present DModel, a distributed trai\\u2026\"}, {\"id\": \"2612.15211v1\", \"title\": \"Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training\", \"published\": \"2026-12-09\", \"authors\": [\"Zhuoru Ma\", \"Jiahao Zhang\", \"Chuijing Zeng\", \"Jinyuan Li\", \"Xiaoling Zhou\"], \"abstract\": \"Variable-length multimodal Diffusion Transformer (DiT) training has no single notion of \\\"sample size.\\\" Joint sequence lengths in one step span over an order of magnitude across resolutions, frame counts, and modality mixes. Quadratic FlashAttention, subset-routed Mixture-of-Experts (MoE) compute, per-tier piecewise activation memory, and the Ulysses-to-Ring shift in 2D Unified Sequence Parallelism\\u2026\"}, {\"id\": \"2612.15210v1\", \"title\": \"GeoAuto: Output-Level Geometry Supervision for Driving VLAs\", \"published\": \"2026-12-09\", \"authors\": [\"Feng Qiao\", \"Wei Liu\", \"Mingdian Liu\", \"Chongruo Wu\", \"Chenxi Lin\"], \"abstract\": \"Vision-Language-Action (VLA) models bring the world knowledge of vision-language models (VLMs) to end-to-end autonomous driving, but they are pre-trained on 2D image-text alignment and encode little metric 3D structure. Existing methods provide geometry to the VLM either at the input level, as LiDAR or estimated depth, or at the feature level, as the features of a frozen 3D foundation model. Howev\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01GpFCQ6rrxE4rdjagCTwA6a",
+     "content": "[{\"id\": \"50822260\", \"title\": \"Show HN: A modeling kernel for architecture based on paper surfaces, built solo\", \"points\": 15, \"comments\": 3, \"created\": \"2026-12-09\", \"url\": \"https://commonplace-technologies.github.io/kernel/testbed/\"}, {\"id\": \"50809364\", \"title\": \"Show HN: A program for researching one-dimensional cellular automata\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-08\", \"url\": \"https://kypaku.github.io/pages/ca2026/\"}, {\"id\": \"50808488\", \"title\": \"Ask HN: Feeling stuck as a senior dev in the AI era\", \"points\": 6, \"comments\": 7, \"created\": \"2026-12-08\", \"url\": null}, {\"id\": \"50807715\", \"title\": \"Ask HN: Software is music, what is a live concert?\", \"points\": 5, \"comments\": 6, \"created\": \"2026-12-08\", \"url\": null}, {\"id\": \"50747624\", \"title\": \"MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model\", \"points\": 569, \"comments\": 206, \"created\": \"2026-12-03\", \"url\": \"https://github.com/MiniMax-AI/MiniMax-M4\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01QAVYmzNNMTxgkzD9D59UnV",
+     "content": "[{\"full_name\": \"deepseek-ai/DeepSeek-VL2\", \"stars\": 5422, \"description\": \"DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding\", \"language\": \"Python\", \"updated\": \"2025-02-26\"}, {\"full_name\": \"deepseek-ai/DeepSeek-V2\", \"stars\": 5056, \"description\": \"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model\", \"language\": null, \"updated\": \"2024-09-25\"}, {\"full_name\": \"PKU-YuanGroup/MoE-LLaVA\", \"stars\": 2319, \"description\": \"\\u3010TMM 2025\\ud83d\\udd25\\u3011 Mixture-of-Experts for Large Vision-Language Models\", \"language\": \"Python\", \"updated\": \"2025-07-15\"}, {\"full_name\": \"deepseek-ai/DeepSeek-MoE\", \"stars\": 2008, \"description\": \"DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models\", \"language\": \"Python\", \"updated\": \"2024-01-16\"}, {\"full_name\": \"XueFuzhao/OpenMoE\", \"stars\": 1706, \"description\": \"A family of open-sourced Mixture-of-Experts (MoE) Large Language Models\", \"language\": \"Python\", \"updated\": \"2024-03-08\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01HoWWSk8VBo4pZhJWQdof8G",
+     "content": "{\"title\": \"Mixture of experts\", \"description\": \"Machine learning technique\", \"summary\": \"Mixture of experts (MoE) is a machine learning technique where multiple expert networks (learners) are used to divide a problem space into homogeneous regions. MoE represents a form of ensemble learning. They were also called committee machines.\", \"url\": \"https://en.wikipedia.org/wiki/Mixture_of_experts\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSiwkKEAgUGAI4AUIIdGhpbmtpbmcSDPx963GbmTjkxlR4hhoM++tOw6LGeWWPRXYKIjBbTS2eOBLk0sziopNS0eepwrrOrkLoxq1/8y4Fq/+uCL8jX5xrdDMUuNGmbriZIYMqqAjHXEeIKWW4acuA0ierHQ5HmGp7VcKb2BxcpTrwu1EwpzZ0MN7OBY/3FnxpCeM/DYHPRSgggETm2gMbEH5DtwQF7OEch9FOC4lFgWpf98I4LACnqNVKH3gwdMJeuv/ca0cFOZBA4grbN0JDi7gfoB9CTAnVu5CHobxWlobLUQQ7VjjsPNNaY0YZwyHMWISRPPUnOi5pNGLiZlYbIQ6+p6mB9GEtgEYVTtAhzn7SCiCDEf6E/82orRLMNRp2BD8HWqG6DkWZ1dalCl551rsbhZ9O4VHd4mCYH1wgEOyRlIAjuZoG6wpthB91s8nqkhJIiYbQWin02B5vsKbGQ0NIF2dnA6bY+isNqf58j7GHO9hv9+dMdkqQPIKOp2nJvdAVAjD2e8UjFz+wRLxgmmH+2bTDa1FyzzUrl5DjJbyz3bjBM9WbiI/nPRIM2m9Q//4fOO3KD0P0gOWogH6W8j8/nJ9lIhZRiL/+N5XydaVtQKZnPUvDJbEzfL6EEP+2bkdWvQ2Hl0Ogy9+r2tBcDh05n8fgWJypSJ10PgS9u/AnIto1Fg2UiSh9NFAiRbsQq9Az6vyAmqyriRLHXS9pdDkINmxB8fsImlhYi7GdPe48LeCV/8vapRg4/DxMkFGb2sHWzERN7A7gZU5iBFMmqrpQXy/3cN4nkFzawhA16W3GRe58WhvxQ/aZZAcDfWHCUnXp5C5wuye3C1KcJJqNWdnhC7CtllKeKC3ZFgnTSujqxCd21rFWFylcAaPm0AVEsj+LyXDtpHhN2b0rOuwxZnL6y+Zup/fpbuZUR7KIPRdwm7SRPqlWUENYZ7EeMN5WNwEpqAZW97XSIn10d+f6N4vEqwbFzhj8Z9jQJYTtT6NHhmUs/FIKTVdq8DlhLLfY3LUPHMm9XKhO+YouiOk8V5VrTniCN7AIkZHRCCPjAjoixBUwi7UXIegB2mkLggimwJGSB1tAdl4/l+y/kzXkGQbBKzC2k1dd6kMpMyVnC3jnR49z9EiQFm45pSei4hbMQQevbnErz2gDeGAlL1OfX/7ObCR+SJlAUxSwXQHeQ3kAPphfSfor6Kb60eYubfqCaemKLAfAdB1sqBZJfBRvYQiwYZYPC0idB3lN1w83ZDswD56GhYe2yPCH0Vr9+bGBwus8BqmRMU3OeY7cOyxk0x+nxc5/E+ueTBNzR3/HecPK00g4MkIE93OTvHvzCt8ZezOKM8rmtiTv56W81YAf33S1I2OYEHH7wQ2VqNder8tRs67bQ6j3MxkbaPcJbc3EgUyiCfPmant+Ggoh/zTTQDFliWpsSuMhJg7j/b7QJSNYeiOSpdSagn4TG3qktgA30ScsweFDghTM/DnjaxhKE6ZYCQ571029EK64w0bhOYELDPw4Uu3yGKp5gF+UuuNHZHlXA96Z7qdG8hggVBgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "The first arXiv and HN searches returned mostly off-topic matches. I'll run one more query to find papers and stories that are actually about MoE.",
+     "type": "text"
+    },
+    {
+     "id": "toolu_01W25PhP4J81YdrYvM6AD5S3",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "mixture-of-experts MoE routing experts language model",
+      "sort_by": "submittedDate",
+      "max_results": 10
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01LrQeYBrEjD5GcFtVdNLBLh",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "MoE model experts",
+      "since_days": 7,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01W25PhP4J81YdrYvM6AD5S3",
+     "content": "[{\"id\": \"2612.15491v1\", \"title\": \"Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers\", \"published\": \"2026-12-09\", \"authors\": [\"Yunjae Won\", \"Hyeonbin Hwang\", \"Minjoon Seo\", \"Seong Joon Oh\"], \"abstract\": \"Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propo\\u2026\"}, {\"id\": \"2612.15490v1\", \"title\": \"StreamJIT: Duplex inference for Timely Proactive Video Interaction\", \"published\": \"2026-12-09\", \"authors\": [\"Xuyi Yang\", \"Xiaohan Wang\", \"Wenhao Zhang\", \"Chenlong Wang\", \"Ziyu Xu\"], \"abstract\": \"Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-i\\u2026\"}, {\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15487v1\", \"title\": \"AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim\", \"published\": \"2026-12-09\", \"authors\": [\"Congrong Xu\", \"Siyuan Bian\", \"Jun Gao\"], \"abstract\": \"Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In\\u2026\"}, {\"id\": \"2612.15486v1\", \"title\": \"CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction\", \"published\": \"2026-12-09\", \"authors\": [\"Jisang Han\", \"Pedro V\\u00e9lez\", \"Mehdi S. M. Sajjadi\", \"Seungryong Kim\", \"Thiemo Alldieck\"], \"abstract\": \"Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight ad\\u2026\"}, {\"id\": \"2612.15485v1\", \"title\": \"DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion\", \"published\": \"2026-12-09\", \"authors\": [\"Yeji Choi\", \"Paul Hyunbin Cho\", \"Claire Kim\", \"Jaewon Min\", \"Jin Hyeon Kim\"], \"abstract\": \"Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors with\\u2026\"}, {\"id\": \"2612.15482v1\", \"title\": \"Learning to Reason over Long-Horizon Personal Visual Data\", \"published\": \"2026-12-09\", \"authors\": [\"Thao Nguyen\", \"Viet Nguyen\", \"Krishna Kumar Singh\", \"Eli Shechtman\", \"Alexei A. Efros\"], \"abstract\": \"Personal AI agents are gaining popularity, aiming to understand users' context and then act on their behalf, primarily through text-based interactions with users. Yet much of users' data and insights is multimodal, accumulated over years across their smart devices (e.g., photos, screenshots, videos, and slides). As a result, many user requests may involve reasoning over long-horizon multimodal per\\u2026\"}, {\"id\": \"2612.15481v1\", \"title\": \"An Excess of Gaia Giant Planets in Systems of Small Inner Planets\", \"published\": \"2026-12-09\", \"authors\": [\"Caleb Lammers\", \"Juan I. Espinoza-Retamal\", \"Joshua N. Winn\"], \"abstract\": \"Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates aroun\\u2026\"}, {\"id\": \"2612.15480v1\", \"title\": \"How squeezing shapes the relations between heat, spin, and photocurrents in open quantum systems\", \"published\": \"2026-12-09\", \"authors\": [\"Debopriyo Ghosh\", \"Devvrat Tiwari\", \"Subhashish Banerjee\"], \"abstract\": \"Heat and spin currents are central to quantum thermodynamics and transport, but they are expectation values of the system state, not what an experiment records. A detector monitoring the environment instead records quanta, whose statistics are given by full counting statistics (FCS). We compare heat and spin currents with the currents measured by photodetection of the bath, and derive exact relati\\u2026\"}, {\"id\": \"2612.15479v1\", \"title\": \"RobotArena$\\\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring\", \"published\": \"2026-12-09\", \"authors\": [\"Pa",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01LrQeYBrEjD5GcFtVdNLBLh",
+     "content": "[{\"id\": \"50825804\", \"title\": \"Ask HN: How would you handle bimodal token spend in a small org?\", \"points\": 1, \"comments\": 1, \"created\": \"2026-12-09\", \"url\": null}, {\"id\": \"50824680\", \"title\": \"Show HN: Partite Mesh \\u2013 a managed agent platform written in Go\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": \"https://github.com/partite-ai/mesh\"}, {\"id\": \"50823726\", \"title\": \"Ask HN: Where are all the AI Games?\", \"points\": 1, \"comments\": 1, \"created\": \"2026-12-09\", \"url\": null}, {\"id\": \"50823507\", \"title\": \"Show HN: Hydor, keep your agents' memory when you switch models\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": \"https://github.com/algoprog/hydor\"}, {\"id\": \"50822866\", \"title\": \"Show HN: Regex for Trees (Quarb)\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": \"https://quarb.org/articles/regex-for-trees.html\"}, {\"id\": \"50822734\", \"title\": \"Ask HN: Am I doing this right (SaaS)?\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": null}, {\"id\": \"50822260\", \"title\": \"Show HN: A modeling kernel for architecture based on paper surfaces, built solo\", \"points\": 15, \"comments\": 3, \"created\": \"2026-12-09\", \"url\": \"https://commonplace-technologies.github.io/kernel/testbed/\"}, {\"id\": \"50821736\", \"title\": \"Gotedo Impress Introduces Real-Time Inbox, Projector Designer, Verse Combiner...\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": null}, {\"id\": \"50820355\", \"title\": \"Ask HN: Has Neon been RL'd on commit messages?\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": null}, {\"id\": \"50811721\", \"title\": \"Show HN: HitPDX \\u2013 local events with hierarchical filtering\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-08\", \"url\": \"https://hitpdx.com/\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSnggKEAgUGAI4AUIIdGhpbmtpbmcSDFEDriIsiUl3kr2+RxoMQUwYNXpp+dW6q967IjAZ1bBHp317Mct8o226uPIarhbcH38muqokAEJQaEpfFZo09SEA8UKZ1Doj41V2yOkquwfY3mTlnvLValG01Btw/H8A4xPEK8PHoYqvgvr3T35+9nZATjU2yKmFgJTwtGu6KUM8mJjKqCOcTDEXYWdIpuktXq4SItF4sVKwPl36ruf/rTFUDjkZGJVcAPRs6vlaf6cs1jeVKjKPw3MWctWuv80W1lCJjaoPsyHP6cD3RRs7sZ6Tk1nCUY1XaelNaMWbKIzykUxyYM4rfoH7/lbQEJd7vTtjcgRG1ReVwH5ZfAcz21GyN8UA1vm0p4BLYSrRflTXa9ukUOmUxM/teTwYWCh4LvOfobyfZ4ywcKhrVTazu3jrzqVZFJko+9nv49TFZISahObrDLGXvGFLlLbp+p4c7mN4wleH4701X5fy7ixLYJDIOp5D0WO03t6dFI24Hj3r3Qcv8x9wPnp9lbzWVMPx0RO6LKuEBse4voySjAQ504RtAIBsLlbGxoG/XKTI5nFfyrh1UdAsURsr9fZCfY+zKDBNbAol+jraME5w0SBYlVen843HUu64fnsZh6zoIOI74/MUFRv6GHWH4slMyrlIHsaemHv+cQeH1E+k3RNOF4kUAFDolxkxLIy9Xbbm1sFfTaI0mJnISyG0BE+ou3MgyGvCHUarFJrQBqgBRwv6rbvMlvF03NZ+nzqhL5lxMtnH3zYbLE/+Bti0v284eqRaD4dJV9c8hYS0N59xd7yDlK+mm5Kgnm/M5hkX598tRESYU9sfQvWne/dbPfVSZFpwvZpbVGV4SjxsSLEVrI5Qwa/zbkhi6csGshdeSbhDSwgTEyatgG5UCmi5AxgMhoPzX9FM+LSRutXhu1Fh135sMqOcWxDl1eTb2hrOhHXzqUe/RH0mWBM+pF38mpexGKeFaKWQk+YRmHtUyTSEVkgCN/2zx5JASndHTzGckBL9I66H9YLDoGt1DnuUfWTvPPXBZ0h1qQrQr2NfhB61v5f+pMxAUXqxdecNQpTlqaUnqCWf7f6oxYreF2g4O283Dkz4Mv5Tx87fuPSPieAlqQ/2BBDfygN5/JsWPIeNS5aDZA6V1aFs6f+gvfAKewTZ+8zBYZcWoa/8wach3NZ1yMd8EiiMjYJ3GgDzOWjd2eUsrfgpeFoNOOhafizMtO5Mllor18EaD04DOA8Gh3K5TNBqbIW/B72NiOqDuWQh+cuDzqQ4ua3+8d5BsPdvZCBQlqDsR4lhEp6ZKwI3UMIqx24qU74YWj/9o57FHI+vU2KGduQ5CdD/lo5Qs50JnOluJEQFf5C/IaCjkRh8VWfbfZQy6ZgTIRq9WPK/35jQGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Here's the MoE research brief. The search tools returned a lot of off-topic results, so the MoE-specific items are few.\n\n**Newest arXiv papers (only two are actually about MoE)**\n1. **DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training** (arXiv 2612.15224, Dec 9, 2026). A distributed training system for foundation models that combine MoE layers with other architectural components.\n2. **Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training** (arXiv 2612.15211, Dec 9, 2026). Covers sequence parallelism for multimodal Diffusion Transformer training, including subset-routed MoE compute.\n\nThe other three results from the first search (2612.15281, 2612.15243, 2612.15210) were not about MoE, and my second query returned only unrelated papers. I did not fill the list with them.\n\n**Hacker News, past 7 days (one relevant story)**\n- **MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model** (569 points, 206 comments, Dec 3, 2026). https://github.com/MiniMax-AI/MiniMax-M4\n- The other results for \"mixture of experts\" and \"MoE model experts\" were unrelated, low-traction posts.\n\n**Most-starred GitHub repository**\n- **deepseek-ai/DeepSeek-VL2** (5,422 stars, Python): \"DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding.\" Last updated Feb 2025.\n- Close behind: DeepSeek-V2 (5,056 stars) and MoE-LLaVA (2,319 stars). The repo search does not show the most recent MoE projects, so newer work may not be captured.\n\n**Wikipedia summary (\"Mixture of experts\")**\nMixture of experts (MoE) is a machine learning technique where multiple expert networks (learners) are used to divide a problem space into homogeneous regions. MoE represents a form of ensemble learning. They were also called committee machines.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

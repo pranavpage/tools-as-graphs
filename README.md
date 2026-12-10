@@ -19,6 +19,10 @@ Checkpoints: [`runs/v0.1/REPORT.md`](runs/v0.1/REPORT.md) (is there a gap?), [`r
 
 Demo for a video: [`demo/README.md`](demo/README.md) (`demo/claude.sh 1`, `2`, … in your own Claude Code).
 
+## Tool-call memory on real public APIs
+
+[`runs/real/REPORT.md`](runs/real/REPORT.md). An agent with 363 tools (69 real tools over 18 public APIs, plus Acme's 294) uses Anthropic's BM25 tool search, with the same graph as memory. Three pretend users send recurring jobs: a research brief, a release check and a pre-trip check. From the second job of each kind, memory preloads the right tools: **−44% input tokens, −28% cost, −98% tool searches**, with 72 jobs and paired confidence intervals. The report includes 8 trace deep dives. They show where it helps (retrieval overhead), what it can't fix (bad tools, API limits) and what it gets wrong (remembering retry values; 👎 about missing data erasing tool memory, now fixed).
+
 ## Setup (v0.1)
 
 ```bash

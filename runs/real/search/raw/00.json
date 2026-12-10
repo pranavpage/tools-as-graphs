@@ -1,0 +1,490 @@
+{
+ "request": "Morning. Got a reading group in a few hours and need a quick brief on retrieval-augmented generation (RAG). Please pull:\n\n1. The 5 newest arXiv papers on RAG. Titles, authors, submission dates, and one line on each.\n2. Hacker News stories about RAG from the past week. Titles, links, points, and comment counts if you can get them.\n3. The most-starred GitHub repository for RAG. Name, URL, star count, and what it does.\n4. A short Wikipedia summary of \"Retrieval-augmented generation.\"\n\nKeep it tight. I'm reading on my phone on the way in.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Got a reading group in a few hours and need a quick brief on retrieval-augmented generation (RAG). Please pull:\n\n1. The 5 newest arXiv papers on RAG. Titles, authors, submission dates, and one line on each.\n2. Hacker News stories about RAG from the past week. Titles, links, points, and comment counts if you can get them.\n3. The most-starred GitHub repository for RAG. Name, URL, star count, and what it does.\n4. A short Wikipedia summary of \"Retrieval-augmented generation.\"\n\nKeep it tight. I'm reading on my phone on the way in."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS+QQKEAgUGAI4AUIIdGhpbmtpbmcSDO79gzwHS/DpfM8aARoMAXkxrHCK3Nni93X1IjBTcgjKsw3LyRoae+TCiTErHBNHCQRfXH00DXM3H1VNpOBzDywxGlVDsPUiXCHR5cwqlgS9ApDwKiv4mwcAYuedXGjgY6FAbpW2ClHN4cOULnhrIvcqFKksZQsNX49J/JqXNUPk7S20TSmuMQQGdP0Bh9t+3I1P0CPoWTe/aPTh7JvD1rj4Ti1H7t0TifiNew4g2MIPAtGRDFbCpU1uoikrU+2jwfqDWo7eNtO4ur0PiRZatjQwT5ru8AL1A6QNE8lBsfeICzPTJbGKAKPCY11fVyAXAaaiRyzITXR4KH/zNXqlYqws69ZDV44b3OzKQLaqCc4RUzvPSR9hvAtAarglpKCeNPbwVr6Kuq0Sg6OBuT7R8Ex9sMrxAhud9E/1OAQCGarOi47iJK2oFRH1D4mTZqkPgIDZ/3e4ed50C8qm19txYRf42+BxxDQNgg4hQ7Q4h1031LgpHae2fj88ktguu2JFVVLw8/38/d2Wfsv1UD9eZfngfMb+7DSHLWoVZMJM+gakHXkq679Y/iR6GVrzU6VLWwWEWKne44Q411MGIVJcGwwSq1Ft2IXRiRvpyGg6aZGVzLYJK6nUbtoax2BIxQi6noP4tjTU+6dQP1OhOttPxl4JULFScP79A+QA3UDgBsfWzyDYIEKx9ToeBsMIVNIauy7lIwJ6paGnIDMyXTnQNsd4essj/w4An36+3J6U2MiGNA2K6IMU514l6gYwvM4SPSFiL0FPTkQiC2Ma6w8wAvmUyLr32Jhu5bJpPAv7KPsPYpqigL0YAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01B4mCnNRZA6H2TRqfyoNtHg",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_012r9ZnECtqEzZbG3AYUEoXs",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01TETex78Ui8hsdCxqBgWQ25",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01KbCYg4EsbJjMmS3wmiWKwo",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01B4mCnNRZA6H2TRqfyoNtHg",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_012r9ZnECtqEzZbG3AYUEoXs",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01TETex78Ui8hsdCxqBgWQ25",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01KbCYg4EsbJjMmS3wmiWKwo",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_012Z4P7w5v8JpxtFxbpiaopF",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "retrieval-augmented generation",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01Jew3f7FpyjooHCYfThDc6V",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "RAG retrieval augmented generation",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01ECp692wcaZHfojWV7y6Hzu",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "retrieval augmented generation",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_019krmqH7xS5MqTUV5tHJjzr",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Retrieval-augmented generation"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_012Z4P7w5v8JpxtFxbpiaopF",
+     "content": "[{\"id\": \"2612.15492v1\", \"title\": \"One Wheel Is Enough: Control Strategies for the 3+1 Actuator Architecture Across Small Satellite Mission Profiles\", \"published\": \"2026-12-09\", \"authors\": [\"Niclas Scheuer\", \"Patrick McKeen\", \"Kerri Cahoy\"], \"abstract\": \"Small satellites commonly employ either magnetorquers alone or a full reaction-wheel set for attitude control, leaving intermediate actuator architectures comparatively unexplored. This paper investigates one such architecture, the \\\"3+1\\\" architecture, consisting of three orthogonal magnetorquers and a single variable-speed reaction wheel. Geometric analysis shows that the additional wheel substant\\u2026\"}, {\"id\": \"2612.15490v1\", \"title\": \"StreamJIT: Duplex inference for Timely Proactive Video Interaction\", \"published\": \"2026-12-09\", \"authors\": [\"Xuyi Yang\", \"Xiaohan Wang\", \"Wenhao Zhang\", \"Chenlong Wang\", \"Ziyu Xu\"], \"abstract\": \"Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-i\\u2026\"}, {\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15481v1\", \"title\": \"An Excess of Gaia Giant Planets in Systems of Small Inner Planets\", \"published\": \"2026-12-09\", \"authors\": [\"Caleb Lammers\", \"Juan I. Espinoza-Retamal\", \"Joshua N. Winn\"], \"abstract\": \"Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates aroun\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Jew3f7FpyjooHCYfThDc6V",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01ECp692wcaZHfojWV7y6Hzu",
+     "content": "[{\"full_name\": \"infiniflow/ragflow\", \"stars\": 95383, \"description\": \"RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.\", \"language\": \"Go\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"HKUDS/LightRAG\", \"stars\": 41093, \"description\": \"[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"microsoft/graphrag\", \"stars\": 36988, \"description\": \"A modular graph-based Retrieval-Augmented Generation (RAG) system\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"NirDiamant/RAG_Techniques\", \"stars\": 30697, \"description\": \"This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutorial.\", \"language\": \"Jupyter Notebook\", \"updated\": \"2026-11-02\"}, {\"full_name\": \"SciPhi-AI/R2R\", \"stars\": 8132, \"description\": \"SoTA production-ready AI retrieval system. Agentic Retrieval-Augmented Generation (RAG) with a RESTful API.\", \"language\": \"Python\", \"updated\": \"2025-11-07\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_019krmqH7xS5MqTUV5tHJjzr",
+     "content": "{\"title\": \"Retrieval-augmented generation\", \"description\": \"Type of information retrieval using LLMs\", \"summary\": \"Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries. These documents supplement information from the LLM's pre-existing training data. This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data. For example, this enables LLM-based chatbots to access internal company data or generate responses based on authoritative sources. The technique was first proposed in 2020 and has since become a widely adopted approach in modern AI systems.\", \"url\": \"https://en.wikipedia.org/wiki/Retrieval-augmented_generation\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS8QkKEAgUGAI4AUIIdGhpbmtpbmcSDO9MvUkVZjPdVwOgMRoMvyK9UhUWcFTilLzSIjBue4s+mrazMaye0nmn+JaMr1bXgp1bvx7RvqLvdiIGtnb/gJpNh7K2lbIM7GL8ojIqjglB1yPoDoTf9Mlrl8DljnhEe2KbUS6jcCb8dHfFyAo7wYQmXg5YLkmAwfL/g1N6mIx+/X9n1+8he5KdMZwI7Hyy1dpTQr4q9QkJws9/eWom1HT5N4X0JIr8FgBDJ+P4uYtcHT3ik/h1YEbYouI8iBcAhXTlEo5PslGP8PQ5F7zzhPHeNcRQCtfSh40Nmf90PG0v4Mry0VjWejN22QBo+g9kcGga5lpdAXb0Ovm2/IG4sKzBZ5WvIBQV1c/lXz79Q5BuDYRZmWuMvsyXbH81HZTdqwhd6OvwU19SU+hwgCLxhj+hADK1B3D3oFvhLM95g49ZeSkFDqfGBrPEo2py++P8+1Lztayc42wO9lBMb40886zKD3zDgyQLVmDnpksBS1B2D9dTpqis8to1t8KnW6YAcA2z4Dk6Fu9RmIPFndSBM/4Jll9mck599TA4L2WQ7ypGcBm4+6XMV/9FOkTyl9hNbeWai/EkABpB2ufMjG8jVATmTr2AGqHVfbB9di1Vuk3gdriQ/+kJUiMXvC8RVQprlHLAd3zdkE7zg6UwuUd176Q0mocZ3kLzFUQWuP4MEYxmd4PRiL6GdcZBatJW32OgF1zELBxOkrFGgm+YSoibmUCQlexZLXTv9NY9sDbz0ukDBHE+yN0gO/NMTYaTTnl7DeXYshVwGkcd1XoIwDfbricPu+CgC++sHVb88HENZMD4vmdokYrWOAIqJI/LtN3Co0F4+lbRa7B4pqSLOMq7bDPFAPNI9Q2wJFaPG9MLoDfE+37l5gOkZDozoWJ0SXlN8jM4a6bRtDdiuGW09sEGUrGUGpM7VpQJLSX2CBYagvcabcRV4V1ADceZ4nf35f+jOJGM5mz3AcLoBk+L73lNCzs/mRKdj+EsdHaAPj2thmZUcZU0Xz9jSoskhse8lNAehHb420zLBuqGFlOuXocXu+DORRFQP+FYP8xrcdfQI9vcwIdtYddzQthvT/spgVHU2eRRx3oIA5kUUhB0RZt6Fdv+jGlK4d9DJI2NcNdzH6URPTIUGA0P6azdL1YEziXcP8BXp1AU+7PGp5CmDsfo4Zv8y/Cx4velsOZW7egvqKeN91wQIo4Ts/oLPuPLDl8KOPEt5lJ4dUT3SIiQXnjiqw6gNOOd7qa3q+JATAd2iEU3Qw6MSKI0hC+s/wdAksa+YyP5IV+Am/XyTT5FHl7mtRdWG7c2VmBKZ3dgRtRl70geF11VSKpK7CNyyeD3L6qjnHeZlXkiWE8qxWo4BcZ1ux5PvYe2BivIgiEAoWBAdLcftb+tO7A+tqS0eJfnq7HbljvgP0yugrSWvAi4JgBShge2WDQIz1M7PxbSSj3HxFVBuj2ctEBPwK1d7X5I3lf+ticotllVDqBNPYoV6Bwa4z9kYHOqpVsRcUqrmdwOv+2eQPUZn7HXetyKXv/qzMxfs9r2upzp8no1sPqGk5HcZxj9+m4mXQk8nWdKPLGR2w5m267FSAottx1IN7qoqAyqyTWsKpF8pBYUJwvjVI5Ud3aHy6hEixwutYQJxzb2cAeTk0IWOcdmybyC7so4zBgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "The arXiv and Hacker News searches didn't return usable results, so I'm retrying with different parameters.",
+     "type": "text"
+    },
+    {
+     "id": "toolu_014m1FZk7BEYoR7u2KuxqgSX",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "category": "cs.CL",
+      "max_results": 30
+     },
+     "name": "arxiv_list_recent",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01KZiSy6QBXDYr7NrfSVZdM7",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "RAG",
+      "limit": 15
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01Fp3ijzeUwi7nxcCZzqcPxW",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "owner": "infiniflow",
+      "repo": "ragflow"
+     },
+     "name": "gh_get_repo",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_014m1FZk7BEYoR7u2KuxqgSX",
+     "content": "[{\"id\": \"2612.15491v1\", \"title\": \"Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers\", \"published\": \"2026-12-09\", \"authors\": [\"Yunjae Won\", \"Hyeonbin Hwang\", \"Minjoon Seo\", \"Seong Joon Oh\"], \"abstract\": \"Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propo\\u2026\"}, {\"id\": \"2612.15445v1\", \"title\": \"Training LLMs to Guide Research by Studying AI Research Papers\", \"published\": \"2026-12-09\", \"authors\": [\"Yuxiao Qu\", \"David Acuna\", \"Jan Kautz\", \"Ruslan Salakhutdinov\", \"Aviral Kumar\"], \"abstract\": \"Training language models to make progress on open-ended research problems is difficult because useful feedback is hard to predictably attribute to individual research decisions, such as proposing an idea, developing a method, or designing an experiment. Directly specifying rewards for such intermediate decisions can also become overly prescriptive, narrowing what counts as a promising strategy to \\u2026\"}, {\"id\": \"2612.15433v1\", \"title\": \"Can Language Models Learn from Failures Alone at Test Time?\", \"published\": \"2026-12-09\", \"authors\": [\"Songtao Wang\", \"Quang Hieu Pham\", \"Xi Ye\"], \"abstract\": \"Test-time training (TTT), where language models (LMs) undergo parameter updates during inference, has emerged as a promising approach for adapting LMs to individual problems. Prior work on problem-specific TTT often operates in hill-climbing settings, where candidate solutions can be evaluated with a fine-grained scalar reward. This paper asks: how far can test-time training go when learning only \\u2026\"}, {\"id\": \"2612.15419v1\", \"title\": \"When English Says Only \\\"You\\\": Script and Social Register in LLM Generation\", \"published\": \"2026-12-09\", \"authors\": [\"Madhu Sudhan Rao Beesetty\", \"Surbhi Sharma\", \"Deepa Batlahalli Shivanna\"], \"abstract\": \"Does requesting Latin-script romanization change the address register an LLM chooses when translating English \\\"you\\\"? We test eight models from five vendors on seven languages, with 242 message frames in three social contexts. Under the tested prompts, judges label romanized output as more familiar in every language; the instruction's friend cue may contribute. Judge-derived sensitivity does not de\\u2026\"}, {\"id\": \"2612.15402v1\", \"title\": \"MAPP: Cross-Lingual Transfer through Representation Alignment with Performance-Gap Probing\", \"published\": \"2026-12-09\", \"authors\": [\"Ruoxi Liu\", \"Philipp Koehn\"], \"abstract\": \"Cross-lingual representation alignment aims to improve large language model (LLM) performance in low-resource languages by encoding semantically equivalent inputs similarly across languages. This approach is motivated by the observed correlation between performance gaps relative to English and differences in middle-layer representations. Common alignment objectives, such as distance-based and cont\\u2026\"}, {\"id\": \"2612.15369v1\", \"title\": \"Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups\", \"published\": \"2026-12-09\", \"authors\": [\"Di Zhu\", \"Zihan Chen\", \"Lei Nico Zheng\"], \"abstract\": \"Recursive collective intelligence (RCI) is the collective counterpart of recursive self-improvement: a group of large language model (LLM) agents is trained on its own verified discussions, generation after generation, and its accuracy on tasks with distributed information rises without answer labels. We ask what such a multi-agent system learns. We rebuild the RCI chain of He et al. (2026) with a\\u2026\"}, {\"id\": \"2612.15368v1\", \"title\": \"HyperLean: Learning to Extract and Compose from Multi-Corpus Lean 4 Proof Hypergraphs\", \"published\": \"2026-12-09\", \"authors\": [\"Lin Yao\"], \"abstract\": \"Newly open-sourced research-level Lean 4 formalizations from Google DeepMind, OpenAI, Anthropic, and Teorth move neural theorem proving beyond self-contained competition problems, yet raw repositories remain unstratified, partially tainted by unfinished proofs, and flattened into isolated files. We introduce HyperLean, a unified multi-corpus Lean 4 AND-OR proof hypergraph, stratified dataset index\\u2026\"}, {\"id\": \"2612.15336v1\", \"title\": \"Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity\", \"published\": \"2026-12-09\", \"authors\": [\"Hanyun Cui\", \"Fansen Meng\", \"Yuan Meng\", \"Yufeng Yao\", \"Kangye Ji\"], \"abstract\": \"Weight pruning provides an effective means of deploying vision-language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked\\u2026\"}, {\"id\": \"2612.15303v1\", \"title\": \"Can a Language Model Lose Its Global Workspace Without Changing Its Behavior?\", \"published\": \"2026-12-09\", \"authors\": [\"Xin Zhang\", \"Na Wang\", \"Victor S. Sheng\"], \"abstract\": \"Recent research revealed signs of a global workspace within Claude. Global workspace theory says this is where information enters consciousness. In humans, it judges consciousness from brain activity, and experiments test these judgments using reports. Imagine part of the brain changes, but the reports do not. Once the judgment flips, it treats two people indistinguishable under any test different\\u2026\"}, {\"id\": \"2612.15282v1\", \"title\": \"How blind is blind review? Evaluating techniques for deanonymizing reviews\", \"published\": \"2026-12-09\", \"authors\": [\"Anna Gerchanovsky\", \"Michael K. Reiter\"], \"abstract\": \"In this work, we perform authorship attribution on a dataset of paper reviews to r",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01KZiSy6QBXDYr7NrfSVZdM7",
+     "content": "[{\"id\": \"25930214\", \"title\": \"GameStop Is Rage Against the Financial Machine\", \"points\": 1078, \"comments\": 1148, \"created\": \"2021-01-27\", \"url\": \"https://www.bloomberg.com/opinion/articles/2021-01-27/gamestop-short-squeeze-is-rage-against-the-financial-machine\"}, {\"id\": \"45645349\", \"title\": \"Production RAG: what I learned from processing 5M+ documents\", \"points\": 551, \"comments\": 114, \"created\": \"2025-10-20\", \"url\": \"https://blog.abdellatif.io/production-rag-processing-5m-documents\"}, {\"id\": \"49445727\", \"title\": \"RAG Is Simpler Than You Think\", \"points\": 516, \"comments\": 218, \"created\": \"2026-08-26\", \"url\": \"https://www.lighthousenewsletter.com/p/rag-is-simpler-than-you-think\"}, {\"id\": \"42174829\", \"title\": \"Show HN: FastGraphRAG \\u2013 Better RAG using good old PageRank\", \"points\": 457, \"comments\": 119, \"created\": \"2024-11-18\", \"url\": \"https://github.com/circlemind-ai/fast-graphrag\"}, {\"id\": \"45553577\", \"title\": \"Meta Superintelligence Labs' first paper is about RAG\", \"points\": 423, \"comments\": 271, \"created\": \"2025-10-11\", \"url\": \"https://paddedinputs.substack.com/p/meta-superintelligences-surprising\"}, {\"id\": \"17471251\", \"title\": \"Mark Zuckerberg and his empire of oily rags\", \"points\": 417, \"comments\": 232, \"created\": \"2018-07-06\", \"url\": \"https://craphound.com/news/2018/07/02/mark-zuckerberg-and-his-empire-of-oily-rags/\"}, {\"id\": \"46616529\", \"title\": \"Ask HN: How are you doing RAG locally?\", \"points\": 413, \"comments\": 156, \"created\": \"2026-01-14\", \"url\": null}, {\"id\": \"47618223\", \"title\": \"We replaced RAG with a virtual filesystem for our AI documentation assistant\", \"points\": 411, \"comments\": 151, \"created\": \"2026-04-02\", \"url\": \"https://www.mintlify.com/blog/how-we-built-a-virtual-filesystem-for-our-assistant\"}, {\"id\": \"46080364\", \"title\": \"So you wanna build a local RAG?\", \"points\": 390, \"comments\": 105, \"created\": \"2025-11-28\", \"url\": \"https://blog.yakkomajuri.com/blog/local-rag\"}, {\"id\": \"27825510\", \"title\": \"A privacy war is raging inside the W3C\", \"points\": 376, \"comments\": 217, \"created\": \"2021-07-13\", \"url\": \"https://www.protocol.com/policy/w3c-privacy-war\"}, {\"id\": \"25222370\", \"title\": \"Ragya \\u2013 Indian classical music played by time of the day\", \"points\": 341, \"comments\": 92, \"created\": \"2020-11-26\", \"url\": \"https://www.ragya.com/\"}, {\"id\": \"2342677\", \"title\": \"Cosmonaut Crashed Into Earth 'Crying In Rage' [in 1967]\", \"points\": 339, \"comments\": 62, \"created\": \"2011-03-19\", \"url\": \"http://www.npr.org/blogs/krulwich/2011/03/18/134597833/cosmonaut-crashed-into-earth-crying-in-rage?ft=1&f=1026\"}, {\"id\": \"44637715\", \"title\": \"Don't bother parsing: Just use images for RAG\", \"points\": 328, \"comments\": 72, \"created\": \"2025-07-21\", \"url\": \"https://www.morphik.ai/blog/stop-parsing-docs\"}, {\"id\": \"47499356\", \"title\": \"From zero to a RAG system: successes and failures\", \"points\": 322, \"comments\": 103, \"created\": \"2026-03-24\", \"url\": \"https://en.andros.dev/blog/aa31d744/from-zero-to-a-rag-system-successes-and-failures/\"}, {\"id\": \"39613669\", \"title\": \"Pg_vectorize: Vector search and RAG on Postgres\", \"points\": 295, \"comments\": 116, \"created\": \"2024-03-06\", \"url\": \"https://github.com/tembo-io/pg_vectorize\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Fp3ijzeUwi7nxcCZzqcPxW",
+     "content": "{\"full_name\": \"infiniflow/ragflow\", \"stars\": 95383, \"forks\": 11579, \"open_issues\": 1342, \"license\": \"Apache-2.0\", \"description\": \"RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.\", \"pushed\": \"2026-12-10\", \"default_branch\": \"main\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSpwkKEAgUGAI4AUIIdGhpbmtpbmcSDAkQ1XE3vKF+E7H4UxoMqqeCAz4o4tDji15IIjAx7e7chyjft6d9cU2QemGWRtmjmnVP7ZfkA5AgUep2hyC4CdSXpqF2SgQyCJvUpPsqxAhoR7OeyB+ZEGB5sxrGCyRqJJOhhUAF9wIofVw6uk9lllMSlFYB0LpqkA4ZVh7vaqLekQEATmme+eATOW6Ypdikq1FtGsu9x3jxeO1+GHVJU5zVCRS/18vAOJ71z9/Lzf1xa1aBxgeEmugdv0iwPOp9TyQeS0kIJK3Co1FZti2DnSEaaRRPM54OebPE+vCuxJ91WcO0Edzd2a5YIoYCToiP+bWg61p3HUtDjlElotj+dUOf/voCYg6SvGrP1MeiAKMwNlm4KEgLOrfbRp/T+yKvTXmPpsj7lZCGTUweKEBcGlnWnShFbSjNN24rOZP5ozdYWlaPaJSShToYLDw25ZLinasrCWn+8gEAyMdMSBcpLMd1Jn1I2V7YpGAax3hTDp9sSn0Ux2xaQehDZwGCdK5pZg8IpQXphQYDky6rksjBNqZlRBoZw+P4vrlio3d1/typv/JbypXmnEl8OSImD6BlyWWDtzuwRKPkR35il//J6r0nYS/VvVJktAn6w0qI22gwVjmiNyfKzEVRBafvi6NklQ/2MVUsTRELFcfVJx7vKNRP/M9zk4wPXHTnfM9xSURbba+BPHOJTa2415Odl0MR6CPwOdcymvK9CvAAm+Q/pkF8jXxqxrwKmhf21qjma4CCsDqwbiaZAxRzM8V8o9o1jr5m+z+ivg5z9NFS8Dao7uvk0m9PqS3beCfQzX9Fuf/vWB6V+5wrWWfDX+4aLj1VNSfolRgQmmqbvFa47nxVemj8ydR3JTQ82UGRk0EnkO7Af8rVFV9O5AIQYCkAz/7c5nrf9gW6Nxm8wXprHGqadtQx6PfbFxDpMnmVodZfPoFH0kVt4vq77r/xiOJq8k8OehvxgR2gwMx6CymRHmigh2WKx0EqsPONs0O/gm6gXwT1YLkjfgr5DFcbm9y48WNxb21yOKYeDjSZNFoqCV8UNqZQsFOdjEhNKU/lr6Pao5v/oP4n/VzDzpKCRYoBbL+29TuvZsjimWHJxa0/lmaQCuXAMgLxT236rf9MBeuEtJA/dnRT1GgXvNX7dkKAWbbA852X05feNDSR+iqN6LMNYgKN8TuTWn9LP6epMzpwPbiwk+xBXxEXdlo/R5dXxdDyA7R+Di28rrnL/WsOS06e6p0WeASkyFzYWDAJ+7nFsn6letW69Ujtvad8bhycTOM3K04zw2TfeXwHLVcHsQDgRyT91+hBmg6fOXCm/kmy8uAph0dGEoapPkCvHwn3uLbIhd4XjojfaMKVoJgvVbRRnCZ6k1BDrHGCLcvxidYbXUKEA9vxaBqMDiFbnHaf8uIhR09f0fLmNZjfKwQGMxtESKuBOweqeiVvvfF5/ikqbjBKgJ7v2reCVVyjmLOAbxUq9hWjnkHIbw6TtpdTol3sc/utO6JZumWV/fDuMA5qo0v9gimpj5K+nBCh1/D+JYHy8BSqLr6Hp1BOsyg1SI9DXX0IGdAYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Most results still aren't on-topic: the arXiv list is general CS and the HN hits are mostly old. I'll try a few more targeted queries.",
+     "type": "text"
+    },
+    {
+     "id": "toolu_01FQ7gi8Raby3uNK2Sdi2GNH",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "RAG large language models retrieval",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_011y6vN76oDvW1Q8rzHns8vQ",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "category": "cs.IR",
+      "max_results": 30
+     },
+     "name": "arxiv_list_recent",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_016CgCEfM5DUdUeTzeNCr7dS",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "retrieval augmented generation",
+      "since_days": 7,
+      "limit": 10,
+      "tags": "story"
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01FQ7gi8Raby3uNK2Sdi2GNH",
+     "content": "[{\"id\": \"2612.15491v1\", \"title\": \"Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers\", \"published\": \"2026-12-09\", \"authors\": [\"Yunjae Won\", \"Hyeonbin Hwang\", \"Minjoon Seo\", \"Seong Joon Oh\"], \"abstract\": \"Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propo\\u2026\"}, {\"id\": \"2612.15490v1\", \"title\": \"StreamJIT: Duplex inference for Timely Proactive Video Interaction\", \"published\": \"2026-12-09\", \"authors\": [\"Xuyi Yang\", \"Xiaohan Wang\", \"Wenhao Zhang\", \"Chenlong Wang\", \"Ziyu Xu\"], \"abstract\": \"Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-i\\u2026\"}, {\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15486v1\", \"title\": \"CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction\", \"published\": \"2026-12-09\", \"authors\": [\"Jisang Han\", \"Pedro V\\u00e9lez\", \"Mehdi S. M. Sajjadi\", \"Seungryong Kim\", \"Thiemo Alldieck\"], \"abstract\": \"Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight ad\\u2026\"}, {\"id\": \"2612.15485v1\", \"title\": \"DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion\", \"published\": \"2026-12-09\", \"authors\": [\"Yeji Choi\", \"Paul Hyunbin Cho\", \"Claire Kim\", \"Jaewon Min\", \"Jin Hyeon Kim\"], \"abstract\": \"Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors with\\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15482v1\", \"title\": \"Learning to Reason over Long-Horizon Personal Visual Data\", \"published\": \"2026-12-09\", \"authors\": [\"Thao Nguyen\", \"Viet Nguyen\", \"Krishna Kumar Singh\", \"Eli Shechtman\", \"Alexei A. Efros\"], \"abstract\": \"Personal AI agents are gaining popularity, aiming to understand users' context and then act on their behalf, primarily through text-based interactions with users. Yet much of users' data and insights is multimodal, accumulated over years across their smart devices (e.g., photos, screenshots, videos, and slides). As a result, many user requests may involve reasoning over long-horizon multimodal per\\u2026\"}, {\"id\": \"2612.15481v1\", \"title\": \"An Excess of Gaia Giant Planets in Systems of Small Inner Planets\", \"published\": \"2026-12-09\", \"authors\": [\"Caleb Lammers\", \"Juan I. Espinoza-Retamal\", \"Joshua N. Winn\"], \"abstract\": \"Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates aroun\\u2026\"}, {\"id\": \"2612.15480v1\", \"title\": \"How squeezing shapes the relations between heat, spin, and photocurrents in open quantum systems\", \"published\": \"2026-12-09\", \"authors\": [\"Debopriyo Ghosh\", \"Devvrat Tiwari\", \"Subhashish Banerjee\"], \"abstract\": \"Heat and spin currents are central to quantum thermodynamics and transport, but they are expectation values of the system state, not what an experiment records. A detector monitoring the environment instead records quanta, whose statistics are given by full counting statistics (FCS). We compare heat and spin currents with the currents measured by photodetection of the bath, and derive exact relati\\u2026\"}, {\"id\": \"2612.15479v1\", \"title\": \"RobotArena$\\\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring\", \"published\": \"20",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_011y6vN76oDvW1Q8rzHns8vQ",
+     "content": "[{\"id\": \"2612.15364v1\", \"title\": \"DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation\", \"published\": \"2026-12-09\", \"authors\": [\"Renugadevi N\", \"Vignesh Kumar Kembu\", \"Antonino Nocera\", \"Mitul Bhavesh Sheth\", \"Vinod P\"], \"abstract\": \"Large Language Models (LLMs) Retrieval-Augmented Generation (RAG) grounds LLMs in domain-specific knowledge bases, but introduces severe security vulnerabilities along the document supply chain. Existing security studies often evaluate isolated attack techniques, rely on rigid binary metrics, or assume unrealistic privileges such as access to model weights or pipeline code. To address these limita\\u2026\"}, {\"id\": \"2612.15137v1\", \"title\": \"Atlas-Patent: Developing a High-Fidelity Search Agent for Patent Practice\", \"published\": \"2026-12-09\", \"authors\": [\"Inhyuk Cho\", \"Ji Yong Cho\", \"Sungik Choi\", \"Jaeyeon Kihm\", \"Geon-Hyeong Kim\"], \"abstract\": \"We introduce Atlas-Patent, a high-fidelity agentic search system that we developed and deployed to support complex, constraint-driven searches in patent practice. Here, fidelity goes beyond conventional retrieval precision: it refers to faithful adherence to user-specified constraints, judgments grounded in the original source text, and verifiable supporting evidence. In this report, we trace the \\u2026\"}, {\"id\": \"2612.15128v1\", \"title\": \"Learning-Free Attribute Hypergraphs for Relational Retrieval\", \"published\": \"2026-12-09\", \"authors\": [\"Tsuyoshi Yamashita\", \"Andrew Shin\", \"Kunitake Kaneko\"], \"abstract\": \"Graph neural networks (GNNs) are the default for relational retrieval, such as prior-art search and recommendation, but they need labeled training data and retraining whenever the data change. We study a learning-free alternative. Items are vertices of a hypergraph whose hyperedges are shared attribute values or interactions -- terms, classification codes, applicants, past citations, readers, tags\\u2026\"}, {\"id\": \"2612.15097v1\", \"title\": \"WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales\", \"published\": \"2026-12-09\", \"authors\": [\"Junjie Zhou\", \"Ke Mei\", \"Lei Li\", \"Tianyi Wang\", \"Qijie Wei\"], \"abstract\": \"In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales. The family spans model sizes from 0.9B to 35B-A3B with flexible output dimensions and supports text, images, visual documents, standalone audio, and native audio--visual videos alongside arbitrarily interleaved inputs. All va\\u2026\"}, {\"id\": \"2612.14861v1\", \"title\": \"SpreadRAG: Evidence Spread as a Difficulty Axis for Multi-Evidence Retrieval\", \"published\": \"2026-12-09\", \"authors\": [\"Sahngmin Yoo\", \"Sehyun Kwon\"], \"abstract\": \"Multi-hop retrieval-augmented generation requires retrieving complementary passages within a limited top-K budget. A single-vector dense retriever ranks all passages from one query direction, even when the required evidence lies far apart in embedding space. We quantify this dispersion using evidence spread, the minimum angular radius of a spherical cap enclosing the gold-passage embeddings for a \\u2026\"}, {\"id\": \"2612.14821v1\", \"title\": \"LoRA Scope: Semantic Change Probing for LoRA Search and Evaluation\", \"published\": \"2026-12-09\", \"authors\": [\"Yuanhe Guo\", \"Yunkai Ji\", \"Ninghao Lu\", \"Liuyang Bai\", \"Haoming Liu\"], \"abstract\": \"The rapid growth of LoRA adapters for text-to-image diffusion models has made them difficult to understand, evaluate, and search beyond thumbnails and accompanying documentation. We introduce LoRA Scope, a framework that represents each LoRA by what it changes: the CLIP-space difference between matched base and LoRA-adapted generations. It connects three complementary components via diagnostic pro\\u2026\"}, {\"id\": \"2612.14742v1\", \"title\": \"GRIPS: Evidence-grounded RAG for Sustainable Public Procurement\", \"published\": \"2026-12-09\", \"authors\": [\"Yingqiang Gao\", \"Niklas Schmidt\", \"Luca Rolshoven\", \"Veton Matoshi\", \"Jeremy Austin Jan\"], \"abstract\": \"Sustainable public procurement requires evidence-based sustainability criteria, yet drafting them remains manual, time-consuming, and difficult to standardize across groups of goods and services. We present GRIPS (Grounded Retrieval In Procurement Sustainability), an accessible retrieval-augmented generation framework that assists procurement experts in drafting criteria grounded in authoritative \\u2026\"}, {\"id\": \"2612.14596v1\", \"title\": \"Geometric Signatures of Compounding Error in Sequential Recommendation\", \"published\": \"2026-12-09\", \"authors\": [\"Pervez Shaik\"], \"abstract\": \"When sequential recommenders feed their predictions back into the input history, an initial ranking error can affect subsequent recommendations. We study how this error propagation changes the geometry of the model's hidden states. By replacing items in observed user sequences with counterfactual alternatives, we compare continuations that return to the observed sequence with those generated autor\\u2026\"}, {\"id\": \"2612.14567v1\", \"title\": \"FLEKHS: Flexible Knowledge Harvesting with Human-in-the-Loop for Clinical Applications\", \"published\": \"2026-12-09\", \"authors\": [\"Jyotishka Das\", \"Francesca Bugiotti\", \"Paul-Henry Courn{\\u00e8}de\"], \"abstract\": \"We present FLEKHS, which harvests a knowledge base for clinical trial applications inside a MongoDB database without a large language model. Sensitive data never leave the server, and humans keep oversight, as clinical settings require. From collections that are flat, partly nested or fully nested, FLEKHS infers containment and associative relationships through heuristics and semantic similarity, \\u2026\"}, {\"id\": \"2612.14550v1\", \"title\": \"ALEX: Adaptive Legal RAG via Complexity-Aware Routing and Coherence-Driven Evidence Optimization\", \"published\": \"2026-12-09\", \"authors\": [\"Shiyuan Liu\", \"Ao Sun\", \"Beibei Hu\", \"Xiaoyang Wang\", \"Ying Zhang\"], \"abstract\": \"Legal retrieval-a",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_016CgCEfM5DUdUeTzeNCr7dS",
+     "content": "[{\"id\": \"50795837\", \"title\": \"Search, Vectors, and Retrieval-Augmented Generation\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-07\", \"url\": \"https://stochastic.blog/search-vectors-and-retrieval-augmented-generation/\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_015DU9meHQPh8z3Wnq52eEp7",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "RAG pipeline retriever generator evaluation",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01GoiFtD65JtEbUCHhx5fYdR",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "RAG",
+      "since_days": 7,
+      "limit": 15
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_015DU9meHQPh8z3Wnq52eEp7",
+     "content": "[{\"id\": \"2612.15492v1\", \"title\": \"One Wheel Is Enough: Control Strategies for the 3+1 Actuator Architecture Across Small Satellite Mission Profiles\", \"published\": \"2026-12-09\", \"authors\": [\"Niclas Scheuer\", \"Patrick McKeen\", \"Kerri Cahoy\"], \"abstract\": \"Small satellites commonly employ either magnetorquers alone or a full reaction-wheel set for attitude control, leaving intermediate actuator architectures comparatively unexplored. This paper investigates one such architecture, the \\\"3+1\\\" architecture, consisting of three orthogonal magnetorquers and a single variable-speed reaction wheel. Geometric analysis shows that the additional wheel substant\\u2026\"}, {\"id\": \"2612.15490v1\", \"title\": \"StreamJIT: Duplex inference for Timely Proactive Video Interaction\", \"published\": \"2026-12-09\", \"authors\": [\"Xuyi Yang\", \"Xiaohan Wang\", \"Wenhao Zhang\", \"Chenlong Wang\", \"Ziyu Xu\"], \"abstract\": \"Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-i\\u2026\"}, {\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15485v1\", \"title\": \"DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion\", \"published\": \"2026-12-09\", \"authors\": [\"Yeji Choi\", \"Paul Hyunbin Cho\", \"Claire Kim\", \"Jaewon Min\", \"Jin Hyeon Kim\"], \"abstract\": \"Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors with\\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15481v1\", \"title\": \"An Excess of Gaia Giant Planets in Systems of Small Inner Planets\", \"published\": \"2026-12-09\", \"authors\": [\"Caleb Lammers\", \"Juan I. Espinoza-Retamal\", \"Joshua N. Winn\"], \"abstract\": \"Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates aroun\\u2026\"}, {\"id\": \"2612.15479v1\", \"title\": \"RobotArena$\\\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring\", \"published\": \"2026-12-09\", \"authors\": [\"Pang-Chi Lo\", \"Kashu Yamazaki\", \"Yash Jangir\", \"Brian Yang\", \"Yidi Zhang\"], \"abstract\": \"Evaluating robot policies at scale remains a fundamental bottleneck: real-world testing is costly and difficult to reproduce, while simulation benchmarks require substantial environment engineering and manually designed task evaluators. We introduce RobotArena$\\\\infty$ 360, a framework for scalable, simulation-native evaluation of robot policies. Given a single image of a real manipulation environm\\u2026\"}, {\"id\": \"2612.15477v1\", \"title\": \"An Intrinsically Active Ordered Phase on a Tree\", \"published\": \"2026-12-09\", \"authors\": [\"Zac Tobias\", \"Charles Stahl\", \"Vedika Khemani\"], \"abstract\": \"We introduce a simple, spatially uniform nonreciprocal majority-vote rule on the Cayley tree that stabilizes long-range order (LRO) that cannot exist in equilibrium. The Ising model on a tree with free boundary conditions, like its one-dimensional counterpart, cannot host LRO in thermal equilibrium because it has no loops, so arbitrarily large domains can be flipped at a finite energy cost. This a\\u2026\"}, {\"id\": \"2612.15476v1\", \"title\": \"Flexibility of products of affine varieties\", \"published\": \"2026-12-09\", \"authors\": [\"Sergei Gaifullin\", \"Ananya Pal\", \"Alexander Perepechko\"], \"abstract\": \"We investigate flexibility and generically flexibility of products of affine algebraic varieties. Some sufficient conditions are obtained. As an application we study products of Danielewski surfaces and give an example of non-generically flexible variety with flexible square.\"}, {\"id\": \"2612.15473v1\", \"title\": \"Fast and differentiable integrals over products of Bessel functions for cosmological inference with pylevin\", \"published\": \"2026-12-09\", \"authors\": [\"Robert Reischke\"], \"abstract\": \"We present an update to pylevin that evaluates integrals over products of up to three Bessel functions using Levin's collocation method. Because the method is linear in the integrand, each in",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01GoiFtD65JtEbUCHhx5fYdR",
+     "content": "[{\"id\": \"50834222\", \"title\": \"Show HN: Engram \\u2013 Agent-maintained Markdown knowledge graph in Git\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://github.com/kasimlohar/engram\"}, {\"id\": \"50834099\", \"title\": \"Dragos identifies Turntag, likely AI-assisted malware, in water utility attacks\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://unbiasedheadlines.com/article/dragos-identifies-turntag-simple-and-likely-ai-assisted-malware-used-on-300\"}, {\"id\": \"50834079\", \"title\": \"Why Nvidia's Business Interests Align with Open-Source AI (Eric S. Raymond)\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://twitter.com/esrtweet/status/2130063069682290955\"}, {\"id\": \"50834028\", \"title\": \"Reclaiming our freedom in the AI era\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://www.oreilly.com/radar/reclaiming-our-freedom-in-the-ai-era/\"}, {\"id\": \"50833959\", \"title\": \"Bringing the Gemini agent to businesses everywhere\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/\"}, {\"id\": \"50833907\", \"title\": \"Show HN: Ultra-wideband pt. 1 \\u2013 how it works\", \"points\": 7, \"comments\": 3, \"created\": \"2026-12-10\", \"url\": \"https://awill.co/uwb-pt1\"}, {\"id\": \"50833816\", \"title\": \"Rediscovering the quick reference for a new audience: agents\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://idratherbewriting.com/blog/quick-reference-agent-intelligence\"}, {\"id\": \"50833755\", \"title\": \"Ex-NASA contractor pleads guilty to selling a lunar rover wheel on Facebook\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://www.smithsonianmag.com/smart-news/former-nasa-contractor-pleads-guilty-to-stealing-a-40000-wheel-from-the-agencys-lunar-rover-and-trying-to-sell-it-on-facebook-180990002/\"}, {\"id\": \"50833731\", \"title\": \"Excel adds rich Data Types inside a cell\", \"points\": 3, \"comments\": 1, \"created\": \"2026-12-10\", \"url\": \"https://techcommunity.microsoft.com/blog/microsoft365insiderblog/build-your-own-data-types-right-in-the-excel-grid/4578064\"}, {\"id\": \"50833669\", \"title\": \"Show HN: Isaac SIM game for learning robot policy\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://isaacquadron.dev\"}, {\"id\": \"50833658\", \"title\": \"Tiny Desk Radio\", \"points\": 2, \"comments\": 2, \"created\": \"2026-12-10\", \"url\": \"https://rfr.org.uk/\"}, {\"id\": \"50833637\", \"title\": \"Freedom of Thought\", \"points\": 1, \"comments\": 4, \"created\": \"2026-12-10\", \"url\": null}, {\"id\": \"50833597\", \"title\": \"Viral AI Agents Are Obsessed with Explaining How Bad They Are at Making Money\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://www.404media.co/viral-ai-agents-obsessed-with-explaining-how-bad-they-are-at-making-money/\"}, {\"id\": \"50833556\", \"title\": \"An open protocol for every company and every personal agent\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-10\", \"url\": \"https://personalagentprotocol.org\"}, {\"id\": \"50833527\", \"title\": \"Read Tangle: Opinions from the left, right, and center\", \"points\": 1, \"comments\": 1, \"created\": \"2026-12-10\", \"url\": \"https://www.readtangle.com/\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**1. Newest arXiv RAG papers** (all submitted 2026-12-09)\n- **DP-RAG** (Renugadevi N et al.): Document supply-chain poisoning attacks against RAG knowledge bases.\n- **SpreadRAG** (Sahngmin Yoo, Sehyun Kwon): Treats how spread out evidence is across embedding space as a difficulty measure for multi-hop retrieval.\n- **GRIPS** (Yingqiang Gao et al.): Evidence-grounded RAG that helps drafts sustainability criteria for public procurement.\n- **ALEX** (Shiyuan Liu et al.): Adaptive legal RAG using complexity-aware routing and evidence optimization.\n\nI could only find four on-topic papers. The arXiv search tool ignored my keywords, so I filtered the recent cs.IR and cs.CL feeds by hand.\n\n**2. Hacker News, past week:** Nothing substantial. The search returned only one RAG story: \"Search, Vectors, and Retrieval-Augmented Generation\" (stochastic.blog, Dec 7, 1 point, 0 comments). The best older hits were \"Production RAG: what I learned from processing 5M+ documents\" (551 pts, 114 comments, Oct 2025) and \"RAG Is Simpler Than You Think\" (516 pts, 218 comments, Aug 2026), but those fall outside the week.\n\n**3. Most-starred RAG repo:** **infiniflow/ragflow**, about 95.4k stars (Apache-2.0, updated today). It's an agent-native RAG engine, positioned as context infrastructure. https://github.com/infiniflow/ragflow\n\n**4. Wikipedia summary:** RAG is a technique that lets LLMs pull in information from external data sources, such as a company's internal documents or authoritative sources, before answering. The retrieved material supplements what the model learned in training, so it can use private, domain-specific, or recent information. The technique was first proposed in 2020 and is now widely used. https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

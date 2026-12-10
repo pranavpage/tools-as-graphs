@@ -1,0 +1,307 @@
+{
+ "request": "hey, quick pre-trip check for Mexico City, going 2026-12-14 through 2026-12-18. can you pull the daily weather forecast for those dates? also need to know if there are any public holidays in Mexico during that stretch that could mess with meetings or closures. and convert 400 USD to MXN at today's rate. last thing, what's the air quality forecast for Mexico City? thanks!",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "hey, quick pre-trip check for Mexico City, going 2026-12-14 through 2026-12-18. can you pull the daily weather forecast for those dates? also need to know if there are any public holidays in Mexico during that stretch that could mess with meetings or closures. and convert 400 USD to MXN at today's rate. last thing, what's the air quality forecast for Mexico City? thanks!"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQStwUKEAgUGAI4AUIIdGhpbmtpbmcSDGtnuGAfkvLzksazpRoMuAd71zVYttyu8wLiIjA315JbHwHvd91B8qexzHrSY7QNC/FUQPERBfZDJnvS9Di0gSflJtrc/dO2PZ5hsEUq1AQdaL5QJ6bsOPzYg0k5OXZEvH4dei2KqKzV95rirZ2tnWRAbMEAOLWCsa5TGfnR7MlpSHh1mXbmrt0imW11j6vZIrCQaIivgXnOmXlSw3pvgD5hJVRvqp8Ku7fsVN2zWVIh4j9PAVCGt+PQf6OAkRdb4Yz4f6lrDG2lyaTND/Fpf7GpbvzZPgdVfSXeKh6FLOl6N9W6gWf2TKySxCLaGt60nfe4RNrIk9V60dUsjUT4k5kvAx2hY3odIkwA9PrljjgwpBEPb3O3Gm1bUfhMZ+zqYierSo8lFmyEGTpB15xTlL1jQCcsQeTgowmMsww43YFZ5BtkmgFuPG82B7+3Qn4ArqmZj7pSNf9vngH27Zp1G0WmLDbdQDH4Hb9lvQ++G3Qf5MW8q0zSu/oHCPV9yVtJ2qll/vns5f3mM4YrUa7HCyrPDv7lepC3HrqJz1jDhhAh8sAdL8R54/tfPEz/9dKYEKZM47Wp/d6UuSkh2ScdeAYdPoIyBz4UrJNfwH8AQo2DQ81ezpCpU0BQCvDGLz2b3RRHu1I5aojOHWAFQF/VDwDPd6CBk+Urnk/aqg2VIRuWuZsIqmBeRm3MsExM3/zwHJmFBAEPqH7b/zM1oj4uMrDiVdIUL43pTFUecI//cF1MldqoC5oInpRgwaSUlOuCRZVgJ40NpPNwpkZfDCXIzc5OjkSjU9ll6AnUa5Z+yJgvTKqLxm+81PBJ9CJUHCjpcGdCc8NsFx7XEUTCpDvR4EomqORM0y7AFD4pSBTJaIAQ4wfCJz4LMVoNssNdWseD0CyUERgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01HwLXX2f51nrV8xb9HRRPZo",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "weather forecast daily"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01M2YTwKfUpMrqamDFAp6hfA",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "public holidays by country"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01RTXePtYS3udAogdwQQ8fFn",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "currency exchange rate convert"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_018Df4xkH1TPMMXrCvtTptD2",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "air quality forecast"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "weather_forecast",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_historical",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_current",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "ads_update_campaign_budget",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_air_quality",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01HwLXX2f51nrV8xb9HRRPZo",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "holidays_next",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "holidays_public",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "holidays_countries",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "procurement_search_suppliers",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "helpdesk_add_comment",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01M2YTwKfUpMrqamDFAp6hfA",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "fx_convert",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_latest",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_historical",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_timeseries",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "recruiting_submit_interview_feedback",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01RTXePtYS3udAogdwQQ8fFn",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "weather_air_quality",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_forecast",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_018Df4xkH1TPMMXrCvtTptD2",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "signature": "CAQSowcKEAgUGAI4AUIIdGhpbmtpbmcSDBxoVzqRgKnHqFY7DhoMqAEJxBpU9p6GHKVdIjA9bXsQpZ2eQZdHwYvssQ5YKmOLidlzNcvp5sV4ZI18kaFfXtnIm6Ogntc9B1Z8840qwAYawCP2bfdiv9rriQSrR/jyF5x9VcqcfHgo4thImsHYNsh2MC7kGe2PiwrBNtIwfjfQi9rJ1rvnG5ZEK8W7J+IgecVmFaIMkLqf5fsMYPnLMHTDQKC1yGA1RtJM9vMIF/dg0JcMolayEpQCiWPTY19kDfJuNK4MgQ9oDwGAEIKOEyA+wMZXGu3XySJ4SpG3H6cbxEwtAsiCI3TfRd9bsQikfN3iFmFXrKRoOMU5pF7QSlA/yDUGG5pDWcp0Sg4UWfd8sVP3NEbxm3hi3Gc7Pgu5fu2a4qpDmqIKm0iT5sjtvBqEpzE+VOi2uT/eBnn3ioHb3WqjlQmW+BLENn0aFOqyh44KDnpFd9d/MFRgu+Kr6ahcKWQ1g7NDphO40ubgonhbDXJQdL35GkYcaKARg86qAvq+lDewFzujdtXPE9875ChbCK5w8P2T2ll80aBiOHI5QHoaQWTLT96kKRr4taaQGGHNo1u27iNHbqj9LuOdl0NM5B3i+EpEcTQEihLST/x9HUlJrCKbNq6+7gN4fBObxOMdaAlI1ZojEiKj2Hnx5FKU36uaKtLTpjsNlVoGrGn6YLcL4DVCmGwcaJWptAAJpuIjzRFygeX0neenfaBqr2iMesyCFEQIosF8F8Y7/wOkIS51A9H2njWXfczmGJL8Y9C5qSjVqMwLPU8Wx0YIkQuGzTGuY1DdgZO1atnMRChD13IXJfM6urXMrpeNjqeglHjlkwuAPKgF7HJVEstHRXmiGqAD+vA+syUYM9RyUHp4nQoa7x2QODv2JeaBqEhHRUWaaaQITeAFiF1WFrEKzokhw16cxbcuO0LUCSKRb2gAQhuELoYynFQSow/eTxO0R1lPYXoAPvT97hpGN40ZtWhwgn4OEZRd9dbvz6DP/4C1EdSSPQIvHrSFe6wlmzH3GJN45kg8ZFO8v4lbeclguSD63OLXLoWve3160QmKjclNI7LrXOFGTah1qnNWAImHhgUpU+BPCPTsq4A1D1QhFWeViFGZr34mrertGXl/l3G7PEQmz8SdRm32dFs3bsJlHftB0fS49EovO5cpOkFlcpFYDFE7LXpIMDNDkapf+3aVBiJTfp2jNF3hgKKdOKr1GAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01H9qJGHRsBKqCvsau3wQxWB",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "latitude": 19.4326,
+      "longitude": -99.1332,
+      "days": 9
+     },
+     "name": "weather_forecast",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01E2z7e7Ei416eRQWeYLsuPy",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "country_code": "MX",
+      "year": 2026
+     },
+     "name": "holidays_public",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01TTabafpeDukniRihiBg6ZR",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "amount": 400,
+      "from_currency": "USD",
+      "to_currency": "MXN"
+     },
+     "name": "fx_convert",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01GJe8WxAofwwErvW7Y5HrTp",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "latitude": 19.4326,
+      "longitude": -99.1332,
+      "days": 9
+     },
+     "name": "weather_air_quality",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01H9qJGHRsBKqCvsau3wQxWB",
+     "content": "[{\"date\": \"2026-12-10\", \"max_c\": 22.9, \"min_c\": 10.0, \"precip_mm\": 0.0, \"wind_kmh\": 16.2}, {\"date\": \"2026-12-11\", \"max_c\": 20.7, \"min_c\": 8.6, \"precip_mm\": 0.0, \"wind_kmh\": 9.9}, {\"date\": \"2026-12-12\", \"max_c\": 22.6, \"min_c\": 9.2, \"precip_mm\": 0.4, \"wind_kmh\": 7.6}, {\"date\": \"2026-12-13\", \"max_c\": 23.9, \"min_c\": 9.3, \"precip_mm\": 0.0, \"wind_kmh\": 6.6}, {\"date\": \"2026-12-14\", \"max_c\": 22.6, \"min_c\": 9.5, \"precip_mm\": 0.0, \"wind_kmh\": 4.4}, {\"date\": \"2026-12-15\", \"max_c\": 22.0, \"min_c\": 9.0, \"precip_mm\": 0.0, \"wind_kmh\": 8.5}, {\"date\": \"2026-12-16\", \"max_c\": 22.8, \"min_c\": 9.5, \"precip_mm\": 0.0, \"wind_kmh\": 11.0}, {\"date\": \"2026-12-17\", \"max_c\": 23.6, \"min_c\": 10.2, \"precip_mm\": 0.0, \"wind_kmh\": 10.1}, {\"date\": \"2026-12-18\", \"max_c\": 20.7, \"min_c\": 11.1, \"precip_mm\": 3.2, \"wind_kmh\": 9.3}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01E2z7e7Ei416eRQWeYLsuPy",
+     "content": "[{\"date\": \"2026-01-01\", \"name\": \"New Year's Day\", \"local_name\": \"A\\u00f1o Nuevo\", \"global\": true}, {\"date\": \"2026-02-02\", \"name\": \"Constitution Day\", \"local_name\": \"D\\u00eda de la Constituci\\u00f3n\", \"global\": true}, {\"date\": \"2026-03-16\", \"name\": \"Benito Ju\\u00e1rez's birthday\", \"local_name\": \"Natalicio de Benito Ju\\u00e1rez\", \"global\": true}, {\"date\": \"2026-04-02\", \"name\": \"Maundy Thursday\", \"local_name\": \"Jueves Santo\", \"global\": true}, {\"date\": \"2026-04-03\", \"name\": \"Good Friday\", \"local_name\": \"Viernes Santo\", \"global\": true}, {\"date\": \"2026-05-01\", \"name\": \"Labour Day\", \"local_name\": \"D\\u00eda del Trabajo\", \"global\": true}, {\"date\": \"2026-09-16\", \"name\": \"Independence Day\", \"local_name\": \"D\\u00eda de la Independencia\", \"global\": true}, {\"date\": \"2026-11-16\", \"name\": \"Revolution Day\", \"local_name\": \"D\\u00eda de la Revoluci\\u00f3n\", \"global\": true}, {\"date\": \"2026-12-25\", \"name\": \"Christmas Day\", \"local_name\": \"Navidad\", \"global\": true}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01TTabafpeDukniRihiBg6ZR",
+     "content": "{\"date\": \"2026-12-09\", \"rate\": 19.796, \"amount\": 400, \"converted\": 7918.4}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01GJe8WxAofwwErvW7Y5HrTp",
+     "content": "[{\"date\": \"2026-12-10\", \"max_aqi\": 70, \"max_pm2_5\": 42.8}, {\"date\": \"2026-12-11\", \"max_aqi\": 94, \"max_pm2_5\": 49.1}, {\"date\": \"2026-12-12\", \"max_aqi\": 75, \"max_pm2_5\": 47.6}, {\"date\": \"2026-12-13\", \"max_aqi\": 65, \"max_pm2_5\": 33.6}, {\"date\": \"2026-12-14\", \"max_aqi\": 61, \"max_pm2_5\": 26.8}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS/QYKEAgUGAI4AUIIdGhpbmtpbmcSDNQhO9AvOgKmuRO/phoMjepXfa2KeKBcgPxVIjAV9tfTYv06qcIt6tAvlKLxEnr7JIDxa/BBSq31S0f5J+drmsWGOsUS2QN64TlXfWoqmgZhem5/Xn7fVEJj5zVYmvwtWNiEtT9aGPxQYd94w0aKDWbpOrM78yi+SE908akhNno+53LG/43uAmdWNTsxfyBzxYPhSfM2zYuUm/ESpbCD8sdEMBmMQ9j6UNvSSAe3bTRBkj86fdYOSbNCL54B989rW7AN8OTgLACqZZtD9Nxsf7APt2kBXk2meNm/h78fXY/KF/kJeFLad1mXd8zSpo4BnQX5p/nJJjRXzVlLh1/KxdAy5rasVAsls1qgc9qcrfY9jvEKBkON6vSrA42ZW5acck7EkSwgfLPyiHSZP3OW7GLwvL+WzWi6hmvYjg+ULtrg6aMXReukzavBYpDOxzBSrarlvOPY7eBenMqj6IAi0aQmGcefjx0AD4s0KA9pfM0/v8UPvJRjzme2vSZRdaVLa2RuDAv+RIUoo04LpSRefN7jhDudeKbXkjtj8H9KITTgDCtzvhf3wu9EIVfDcso50HDz7kU163wcXYFbQY5/YW31KyLTQek3oPumzl0z33z4vZUMmngaYGbQxbvmm2n77GeuitrP1kk4o9D0lFW9d6FKMvdUAnxv5gXqZTfN+r8tjKMuMlg+vM779upre90oXA7dmwIbwS5pQ/3Wd3ruYmeck/V4o4rvowil5wSYYR/7fsOvIJV229Iu7MmgcW3q32zROFa6hAjpUpW2RoIvySQ6RDD+kzb1elnHhaCKDmGXfXi0yO0XU/nUJwZg7ntvXDM+pILDDpeTFtptQmih6OqBaqHnx6kF++Ucq8cT0o2FTnwbrpv1V3m1B13DuCaTyen91ccDKR37K3VWRj6cVK0QSKMC+S/uV+4XjytKwBnkCoq/TTJbH4d0+kDkuX1orwSCSSssPUkCpyacsBn0eHTjvQxcIje+Nxhs++5G6jjwdeUGCe3J67W5vHj5q3XSTIVye/rXU1PDOP/9mIHqYPrut0rqhO8j3qkIsKnAGzCLo883SXE1UNq2Wfic3GaY43Alk36FOAI3mp9e+kvU0cH67rStIduntUmN8n6LYB5AHUFGV1+wuTNYjyrfwGCfbvOIAv4XuJltohgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01LY6b8etFHBvT2QT6JuMpKs",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "latitude": 19.4326,
+      "longitude": -99.1332,
+      "days": 16
+     },
+     "name": "weather_air_quality",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01LY6b8etFHBvT2QT6JuMpKs",
+     "content": "[{\"date\": \"2026-12-10\", \"max_aqi\": 70, \"max_pm2_5\": 42.8}, {\"date\": \"2026-12-11\", \"max_aqi\": 94, \"max_pm2_5\": 49.1}, {\"date\": \"2026-12-12\", \"max_aqi\": 75, \"max_pm2_5\": 47.6}, {\"date\": \"2026-12-13\", \"max_aqi\": 65, \"max_pm2_5\": 33.6}, {\"date\": \"2026-12-14\", \"max_aqi\": 61, \"max_pm2_5\": 26.8}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS7gcKEAgUGAI4AUIIdGhpbmtpbmcSDCwC5gMqKO8gY5jDLhoMk0Zl08+5agYoKqWzIjANdkSJhZOk0jrL737VLQi6d1j4aOsKwtaxWYAqeWyro8yJxbbownlVnZk5GIjWK5Yqiwf0tv5mLxPbl7qqLOqmUgvWDvlseF+6Ck/p9pV8lmlcCD28/eMb2z1/fOlbCcLbS8/aXWjNSwBA+M072/eltjwogax4Y8Y1cwHNwa9NIlovNoZvVWFcNK94qQtZahivM8IGdVf8jJxJCYyNd5NAjpRzXREU6fIRwk2hbXCS1PlkBvS+8LnxNJXSJlgz7bw6nZsEYjnK2l8Ax42Lqi5ot65d7aKgTR4zLBf2WMwFtlXglSQIOyWT4HPOOtURRGuxw3qq3I+oxmZUz5Ox7s5ST9pzdqcLL+p/a6eqkSX6/nq/98iQp9d1D9cJcoZT8YHh/GbTiWT9ZtMXplhmq9BV3cm+bYZ+PnmzAK/pnI4HFlJ/I2mvJl70ynS6SoxEmRuQMhe+5rf67GVWQ4/yvOKqafMRq1TjUqsTfwWT3qA5p+Y81CxvYoYijMCQacdmZR1pgPkgUrRC4CXTMgDRez6Jf+mpd0uK8N7xuWciCYDpgV1IWuab5r6e4mNAlgmT1lLxzwVRBC52xZrlHvJYuNLjdHZCxxE33gH9gg5QWofnHQBC1mE/vye99+gPMnSgRPQZkKye5fRJcaJM4nF5AAD+/qb8Z4JamCjk+idROx87aMZQH5ezC6G+yhO3jGrniyy2k9MvuqN2TM/+/6p4ytMk3Qce8Shd0TV/bewiZZ0q6LWPIkdr/sGtQHmebuz7BZZVuthbcNwVhHn7hLpwfjNlGFvnJC6WP22ke75azliEm/lvcqtTDHaCfV+5LZZXntuh5NPAOPwIHjOHoY3gFFoWEiLXAngpUiOME1lrSkOeSNjw5/QSguKWE83JVQK0n7XzVZmH9pXeiqTPllNqRNnCaQ/W/ej9aKOXcnBgQAE3DRmLZdzprzehsOPrUf0IKtFoAmygHI0nZvbc9QHvX13I6wlp4clT1N18Mrl+LDrD0IHJDEwZ0y/HKLURvMIIKl6F6G7XGTI4U2tVQ9yT9IZSRiO6X+0SsyGQ3kJ83p1+FNbTsez6BlBoYMIHXmt3GUZ75r8M9rzVs5FL68ft6OrbRwmx5BskhhkFmAsRDXeEE29fiyR+UHeIUdDASlnxI3hASxgks8G+NaT+0kCmNQ5odW+bFcB9kRc8IrxB9uMkmUABhJWuFw9D1xuBJgIvjGGDtRalTxH6LyWF/sYy3mJiN5kJ68cHjsDq0Ut8zKJWP4O0FSwtn1ZTp8ShEfBLGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Here's your Mexico City pre-trip check for Dec 14\u201318, 2026.\n\n**Weather forecast (Mexico City)**\n| Date | High / Low | Precip | Wind |\n|---|---|---|---|\n| Mon Dec 14 | 22.6 / 9.5 \u00b0C | 0 mm | 4 km/h |\n| Tue Dec 15 | 22.0 / 9.0 \u00b0C | 0 mm | 9 km/h |\n| Wed Dec 16 | 22.8 / 9.5 \u00b0C | 0 mm | 11 km/h |\n| Thu Dec 17 | 23.6 / 10.2 \u00b0C | 0 mm | 10 km/h |\n| Fri Dec 18 | 20.7 / 11.1 \u00b0C | 3.2 mm | 9 km/h |\n\nMostly dry and mild. Mornings and evenings are cool, so bring a layer. Dec 18 may have a bit of rain.\n\n**Public holidays (Mexico, federal list)**\nNo national public holidays fall between Dec 14 and Dec 18. The next one is Christmas Day on Dec 25, so your trip should not be affected by closures. Note that this list covers national holidays only. Local observances or office-specific closures may still apply, so check with your hosts.\n\n**Currency**\n400 USD \u2248 **7,918.40 MXN** at a rate of 19.796 (ECB rate, dated Dec 9, 2026, the latest available). Bank and card rates will differ slightly.\n\n**Air quality**\nThe forecast only covers Dec 10\u201314, and it is not available for Dec 15\u201318 yet. Values are moderate to unhealthy for sensitive groups at times:\n- Dec 10: AQI 70 (PM2.5 42.8)\n- Dec 11: AQI 94 (PM2.5 49.1), the worst day in the window\n- Dec 12: AQI 75 (PM2.5 47.6)\n- Dec 13: AQI 65 (PM2.5 33.6)\n- Dec 14: AQI 61 (PM2.5 26.8)\n\nAir quality should be better by your arrival on Dec 14. If you have asthma or other respiratory issues, check the forecast again closer to your trip, since the Dec 15\u201318 values are still unknown.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}
