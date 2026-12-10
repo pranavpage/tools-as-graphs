@@ -1,0 +1,430 @@
+{
+ "request": "Morning. Quick brief on quantum error correction before reading group. Need four things:\n\n1. The 5 newest arXiv papers on it. Titles, authors, dates, and one line on what each does.\n2. Hacker News stories about it from the past week. Title, points, comment count, link.\n3. The most-starred GitHub repo for it. Name, star count, what it does.\n4. A short Wikipedia summary of \"Quantum error correction.\"\n\nKeep it tight. Bullets are fine. Thanks.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Quick brief on quantum error correction before reading group. Need four things:\n\n1. The 5 newest arXiv papers on it. Titles, authors, dates, and one line on what each does.\n2. Hacker News stories about it from the past week. Title, points, comment count, link.\n3. The most-starred GitHub repo for it. Name, star count, what it does.\n4. A short Wikipedia summary of \"Quantum error correction.\"\n\nKeep it tight. Bullets are fine. Thanks."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS/QQKEAgUGAI4AUIIdGhpbmtpbmcSDILVWpGoslm3tldWmBoMi0uX0sUamK0UItYjIjBlV+7Y52R8MWLpb5zUmX6bmRxhfvCMMatvIt5cfWhgHwzxCLBj6eD4JSHC6sA4PSAqmgQJYJB26rLmKQXuD9JqZ7KM5LVoTOJf49/GBCutBFgZVfIF/I2tY55Wivh9W2tOL8LpUMyGnM4sl7fvqFKhbsTS/cFZjetmlglo7eGfkCvieQHqyefS55Y9b1skJZm8sns1dgJm1rXP1Zw6fJkNiHDNdKygOMd6IowHErcT7psLw1zbGTptN3TeS31luP1Eoe87HKoP36FnZfiAcXpxLEsAUmHvc1pyqHW5V6sbWPzAJsQ5A+vuI74SKyXHJbnOM5oML2Z3TrDakLdH50EUUEZD6ZXqL/+nc8hMc6q7v0C2IB4DMtDWv7YbWf7Tv78v9gqClCLBYKOjlZlsiRG8hyDKvnNJAryEiNqveeVcdNHlBv64eX4yWf5mqifNAUQ2JvXRmivyay0gQqa3UXMGhak38zCgtaUi7TThEXYozXTjnvrc+NEql32pvZqbsXFHR8smOd3LQLsbYgehvSGz2mA95yLfk0rFfTBjHC+LS2p8lx7V2lRp3QfuttozBJkDmRWfRm2HAotlURfZncIoVFxMpk85T4qJvXJn9vfP3HRMJq7pMjMRUeBmLCzhyiV3RtqDII3ChafoYWKdE6I256POovEBwmGgISQgvagZJBwaZTD+uP2F0jn0sC3EdVTeuVEmUIfVmarQaQxZF7Qua/t2kvEDz8V+iqdxImF7WRDP9ZTi0Wjbpd94vK/s5A+JuaLXE4eQQ6cs8ipfGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_018dmxTo4K1aLtNHBRYY82VV",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01KeMHvUYAuHyBTn28gw38JS",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_014xNorhwMChNUzTEtuL1JjS",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_015gHH7YeQpDzCdPw7xvkSu9",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_018dmxTo4K1aLtNHBRYY82VV",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01KeMHvUYAuHyBTn28gw38JS",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_014xNorhwMChNUzTEtuL1JjS",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_015gHH7YeQpDzCdPw7xvkSu9",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01BShZPqF5SERAKCWjawMPH6",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01HfJqmJZrjUX6M9eDM9dv7z",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01GyFWr6YpiMfqzbUS4A5TP6",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01GhjR6kSzLYDzX9oJSPBPeb",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Quantum error correction"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01BShZPqF5SERAKCWjawMPH6",
+     "content": "[{\"id\": \"2612.15492v1\", \"title\": \"One Wheel Is Enough: Control Strategies for the 3+1 Actuator Architecture Across Small Satellite Mission Profiles\", \"published\": \"2026-12-09\", \"authors\": [\"Niclas Scheuer\", \"Patrick McKeen\", \"Kerri Cahoy\"], \"abstract\": \"Small satellites commonly employ either magnetorquers alone or a full reaction-wheel set for attitude control, leaving intermediate actuator architectures comparatively unexplored. This paper investigates one such architecture, the \\\"3+1\\\" architecture, consisting of three orthogonal magnetorquers and a single variable-speed reaction wheel. Geometric analysis shows that the additional wheel substant\\u2026\"}, {\"id\": \"2612.15487v1\", \"title\": \"AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim\", \"published\": \"2026-12-09\", \"authors\": [\"Congrong Xu\", \"Siyuan Bian\", \"Jun Gao\"], \"abstract\": \"Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In\\u2026\"}, {\"id\": \"2612.15484v1\", \"title\": \"Strong edge coloring of bipartite graphs with restricted Ore-degree\", \"published\": \"2026-12-09\", \"authors\": [\"Eshal Adnan\", \"Runze Wang\"], \"abstract\": \"In a strong edge coloring, any two edges that are incident or joined by a third edge receive distinct colors. The Ore-degree of a graph is the maximum sum of the degrees of the endpoints of an edge. We conjecture that every bipartite graph of Ore-degree $\\u03b8$ admits a strong edge coloring with at most $\\\\lfloor\\\\frac{\\u03b8^2}{4}\\\\rfloor$ colors. We prove the conjecture fractionally and asymptotically; the \\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15480v1\", \"title\": \"How squeezing shapes the relations between heat, spin, and photocurrents in open quantum systems\", \"published\": \"2026-12-09\", \"authors\": [\"Debopriyo Ghosh\", \"Devvrat Tiwari\", \"Subhashish Banerjee\"], \"abstract\": \"Heat and spin currents are central to quantum thermodynamics and transport, but they are expectation values of the system state, not what an experiment records. A detector monitoring the environment instead records quanta, whose statistics are given by full counting statistics (FCS). We compare heat and spin currents with the currents measured by photodetection of the bath, and derive exact relati\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01HfJqmJZrjUX6M9eDM9dv7z",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01GyFWr6YpiMfqzbUS4A5TP6",
+     "content": "[{\"full_name\": \"tqec/tqec\", \"stars\": 395, \"description\": \"Design automation software tools for Topological Quantum Error Correction\", \"language\": \"Python\", \"updated\": \"2026-12-09\"}, {\"full_name\": \"qiskit-community/qiskit-ignis\", \"stars\": 170, \"description\": \"Ignis (deprecated) provides tools for quantum hardware verification, noise characterization, and error correction.\", \"language\": \"Python\", \"updated\": \"2022-06-30\"}, {\"full_name\": \"NVIDIA/Ising-Decoding\", \"stars\": 126, \"description\": \"A set of training recipes for AI Quantum Error Correction Decoders\", \"language\": \"Python\", \"updated\": \"2026-12-02\"}, {\"full_name\": \"quantumlib/tesseract-decoder\", \"stars\": 124, \"description\": \"Search-based decoder for quantum error correction (QEC) written in C++ and Python.\", \"language\": \"C++\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"qiskit-community/qiskit-qec\", \"stars\": 121, \"description\": \"Qiskit quantum error correction framework\", \"language\": \"Python\", \"updated\": \"2025-01-27\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01GhjR6kSzLYDzX9oJSPBPeb",
+     "content": "{\"title\": \"Quantum error correction\", \"description\": \"Process in quantum computing\", \"summary\": \"Quantum error correction (QEC) comprises a set of techniques used in quantum memory and quantum computing to protect quantum information from errors arising from decoherence and other sources of quantum noise. QEC schemes that employ codewords stabilized by a set of commuting operators are known as stabilizer codes, and the corresponding codewords are referred to as quantum error-correcting codes (QECCs).\", \"url\": \"https://en.wikipedia.org/wiki/Quantum_error_correction\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSwAgKEAgUGAI4AUIIdGhpbmtpbmcSDHFc6KKxt7hOQnBw8hoMtgtgl1S//T7TxP4OIjBMhjVUP6VyivQquerT51IPkf3MFSSC4gJVTWty6aXYbPv0TJdwck6ebk/y1//RZQ0q3Qd5PSI1vDcHIjAhDjO0GBM5dg1a6yq4PmaeKr09U6nvRd4Is7xw+BRX4BqnzifE0MPttRqrNmS2+9acXow9PIciWF9rrdBX5hU4+SKsMQa1FKccLoaZi+k8CTLXSClWLABUHz9dNDg8be8dUt2OSPiMZA9iXM0EzCf5f34a6sLc7833YMUhR8N16PABuUG+0GUGVNLjriBpIs8NqkVwi5Q9aRzfG2RkA8QUsP23A5CQ3k4DL8lX6jJGyCvrIqZfBczyyXxPPt5m2Sk0NaMpPhXzPvft+L/SUvBhTuPeptXCxzmshdznhN9ocotQ6uwnlSmjfj9abkZPgK+ptSx/ha/uDemdwvRAwVpQFnMYvXmUf82XEZpIvakndN2TjUSX5U8hykHZHn/THhFjake4cFWwrUlXp8QwKs7khekUmo+6Y9sWcLrW3uwem3/vyrkybkrH3xYvbLQ5R/UVSDwJt/vEGM7UpbUsKC69VgS7DIEpLLRxStCpv/Lp76Abw0w+jDNETIrNj6KjD29tKJOgN/eci6UzYACberTaivmODryGy2SIeTZc8CXzi1umCCjbwQMyXvTxjDR06rB9qxB1nSBuHnWpHCLtb5oqc4S75w4ZkUK2+zLilNHFHLexjGB37QgkEQx86DMvFNNB/ve4mh9TNdb9JB7b4grm93JzcdyUcYqlFW+9xwnK2MCcIynvNjgJ6CdVG4FYo7Mlpr7NBRcbk9XLkFM1kqJ/J1ujQJ787JlJlgMwUOEjyIt08RXyeVgBgtJ2oPIrhsUWyjVgzl90dKqsydxrNintDXJV3QS8R72x/hChdtD80o4Wf1EVORhssfCKIX/ycQatdt+HgfIlwB13lgJmc5beldgIyyrXTeUcu45TxH2ZtbGSDeDAxe/Q7oLmZjQMN+keqO0tmc5Sb4TrMJnMXGID9GUTFJHbarP1/krFZ3iGPRzhRGh46UG+YHlcbXfGnrHKrjRQe7w2NeFjqRoklVWmSPT21hG4nf5ZeMdMxg688MJnEj6cMuyot3sAtbDRfL5mGnqDvhcOELUBu56k1InIHde7pgImanKPw221n/exmk6ZFuvU667Svsg+qQCD5wFsvPLUT/qYwbpFsjo86JRzElFu4kAcAcFgCAf/5Jw0ujY6qfnulIk3vZNqwh8zRWFPVKloCNev/0WVxK7wi60jt+IkqPrva8MNVUB/hSlbpzQZA8vnGUOZT+ipV8lW4m2Qw+P5d5jSI6E0kk73gW2E856W4lgmljv2eJiVSqMGQQ6Fgs6km5b3PDOm/3SOuoIvJlHBu+Jekc/znPZP9Tu/ZhQD3hgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "The arXiv and Hacker News results don't match the topic, so I'll retry with different parameters.",
+     "type": "text"
+    },
+    {
+     "id": "toolu_0175xyd2KftsWoTi5iG4Mwjs",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "category": "quant-ph",
+      "max_results": 15
+     },
+     "name": "arxiv_list_recent",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01LYVunxTpA3zxg78NaCRWhH",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_011r6DpoZ8ekvF2RSLypwaXJ",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correcting codes",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_0175xyd2KftsWoTi5iG4Mwjs",
+     "content": "[{\"id\": \"2612.15480v1\", \"title\": \"How squeezing shapes the relations between heat, spin, and photocurrents in open quantum systems\", \"published\": \"2026-12-09\", \"authors\": [\"Debopriyo Ghosh\", \"Devvrat Tiwari\", \"Subhashish Banerjee\"], \"abstract\": \"Heat and spin currents are central to quantum thermodynamics and transport, but they are expectation values of the system state, not what an experiment records. A detector monitoring the environment instead records quanta, whose statistics are given by full counting statistics (FCS). We compare heat and spin currents with the currents measured by photodetection of the bath, and derive exact relati\\u2026\"}, {\"id\": \"2612.15457v1\", \"title\": \"Listen to the vacuum: quantum fluids as laboratories for quantum field entanglement\", \"published\": \"2026-12-09\", \"authors\": [\"Adri\\u00e0 Delhom\", \"\\u00c1lvaro Parra-L\\u00f3pez\", \"Patricia Ribes-Metidieri\", \"Ivan Agullo\"], \"abstract\": \"Quantum field theory predicts that any two disjoint spatial regions are entangled in the vacuum, regardless of their separation. This structure has not been tested experimentally. We propose a protocol to measure entanglement between local field modes in atomic Bose--Einstein condensates (BECs) and quantum fluids of light, whose long-wavelength acoustic excitations realize a quantum field. The pro\\u2026\"}, {\"id\": \"2612.15454v1\", \"title\": \"Chiral tuning of the Tavis-Cummings model to protect geometric phases against dissipation\", \"published\": \"2026-12-09\", \"authors\": [\"Ali Martin Zynda\", \"Fernando C. Lombardo\", \"Paula I. Villar\"], \"abstract\": \"The geometric phase of an open quantum system is usually fragile, since the environment tends to make it drift away from its unitary value. In the Jaynes-Cummings model, however, it has been observed that this does not happen when the atom and the cavity are on resonance, and the structural reason for it has remained unclear. In this work we look for that reason in a more general setting, with man\\u2026\"}, {\"id\": \"2612.15452v1\", \"title\": \"Unconditional quantum advantage at the Razborov-Smolensky frontier\", \"published\": \"2026-12-09\", \"authors\": [\"Libor Caha\", \"Xavier Coiteux-Roy\"], \"abstract\": \"Constant-depth quantum circuits can solve relation problems that their classical counterparts provably cannot solve. Until now, the strongest complexity-theoretic separation for $QNC^0$-circuits was against $AC^0$, the class of constant-depth, polynomial-size classical circuits composed of unbounded fan-in AND and OR gates, as well as NOT gates. The classical lower bounds in all demonstrations of \\u2026\"}, {\"id\": \"2612.15446v1\", \"title\": \"Classical algorithms for quantum many-body systems in equilibrium\", \"published\": \"2026-12-09\", \"authors\": [\"Naixu Guo\", \"Bin Cheng\", \"Patrick Rebentrost\", \"Feng Pan\"], \"abstract\": \"Predicting the equilibrium properties of quantum many-body systems from its microscopic interactions is a fundamental problem. However, the best previous classical algorithms for general local Hamiltonians took exponential time to estimate the ground-state energy or the partition function. Here, we introduce a unified algorithm framework that can solve both problems in sub-exponential time and pol\\u2026\"}, {\"id\": \"2612.15429v1\", \"title\": \"Nonlinear sources of single photons at near-visible wavelengths using small cross-section silicon nitride waveguides\", \"published\": \"2026-12-09\", \"authors\": [\"Matteo Sanna\", \"Alessio Baldazzi\", \"Nicol\\u00f2 Broseghini\", \"Gioele Piccoli\", \"Elena Nieto Hern\\u00e1ndez\"], \"abstract\": \"We demonstrate the generation of correlated photon pairs at near-visible wavelengths around 780 nm via spontaneous four-wave mixing in 140 nm-thick silicon nitride waveguides fabricated by low-pressure chemical vapour deposition and patterned by optical lithography. We compare a spiral waveguide and a racetrack microresonator fabricated on the same chip. The microresonator, featuring a loaded qual\\u2026\"}, {\"id\": \"2612.15418v1\", \"title\": \"Strong photon-magnon coupling with enhanced participation ratio of spiral resonators\", \"published\": \"2026-12-09\", \"authors\": [\"Tarang Singh\", \"Saurabh Kushwaha\", \"Rakesh Kumar Nayak\", \"Biswanath Bhoi\", \"Rajeev Singh\"], \"abstract\": \"Hybrid systems with photon-magnon coupling (PMC) are promising platforms for coherent information processing. While strong PMC has been widely demonstrated, the role of the participation ratio of the resonator elements, in setting the coupling strength is yet to be fully understood in multi-element systems. We fabricate a hybrid system consisting of an elliptical spiral ring resonator (ESRR) neste\\u2026\"}, {\"id\": \"2612.15413v1\", \"title\": \"Sympathetic Cooling at an Exceptional Point\", \"published\": \"2026-12-09\", \"authors\": [\"Duanyang Wang\", \"Lu Qi\", \"Kenneth R. Brown\"], \"abstract\": \"Coherent coupling to a damped auxiliary mode provides a common route to cooling and resetting oscillators, but excessive dissipation can suppress the exchange that removes excitation. In the resonant two-mode model, the damping that maximizes the asymptotic cooling rate lies at a second-order exceptional point (EP), $\\u03ba=4G$, where $G$ is the angular coupling rate and $\\u03ba$ the energy damping rate of \\u2026\"}, {\"id\": \"2612.15380v1\", \"title\": \"Tight error tolerance thresholds for quantum key distribution\", \"published\": \"2026-12-09\", \"authors\": [\"Zhenghang Shi\", \"Xiao Ling\", \"Quan Gu\", \"Zhenyu Du\", \"Xiongfeng Ma\"], \"abstract\": \"The security of quantum key distribution rests on the principle that information gain entails disturbance. How much disturbance can Alice and Bob tolerate and still extract a secret key? For equal error rates in the tested bases, we prove that the BB84 threshold under general classical postprocessing of the prescribed $X/Z$ measurement outcomes is exactly $1/5$, resolving a question open for more \\u2026\"}, {\"id\": \"2612.15371v1\", \"title\": \"Thermalisation and vibrationally assisted electron transfer on a digital quantum computer\", \"published\": \"2026-12-09\", \"authors\":",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01LYVunxTpA3zxg78NaCRWhH",
+     "content": "[{\"id\": \"42215910\", \"title\": \"Understanding Google's Quantum Error Correction Breakthrough\", \"points\": 183, \"comments\": 98, \"created\": \"2024-11-22\", \"url\": \"https://www.quantum-machines.co/blog/understanding-googles-quantum-error-correction-breakthrough/\"}, {\"id\": \"34898258\", \"title\": \"Google claims breakthrough in quantum computer error correction\", \"points\": 128, \"comments\": 47, \"created\": \"2023-02-22\", \"url\": \"https://www.ft.com/content/9e04ff7d-f56a-4d5f-a4fa-849336abf659\"}, {\"id\": \"35521598\", \"title\": \"Real-time quantum error correction beyond break-even\", \"points\": 88, \"comments\": 9, \"created\": \"2023-04-11\", \"url\": \"https://www.nature.com/articles/s41586-023-05782-6\"}, {\"id\": \"46383233\", \"title\": \"Quantum Error Correction Goes FOOM\", \"points\": 70, \"comments\": 24, \"created\": \"2025-12-25\", \"url\": \"https://algassert.com/post/2503\"}, {\"id\": \"43203745\", \"title\": \"AWS Cat Qubits Make Quantum Error Correction Effective, Affordable\", \"points\": 42, \"comments\": 11, \"created\": \"2025-02-28\", \"url\": \"https://www.nextplatform.com/2025/02/27/aws-cat-qubits-make-quantum-error-correction-effective-affordable/\"}, {\"id\": \"42367591\", \"title\": \"Google Debuts New Quantum Chip, Error Correction Breakthrough, Roadmap Details\", \"points\": 25, \"comments\": 6, \"created\": \"2024-12-09\", \"url\": \"https://www.hpcwire.com/2024/12/09/google-debuts-new-quantum-chip-error-correction-breakthrough-and-roadmap-details/\"}, {\"id\": \"28151817\", \"title\": \"Demonstrating the Fundamentals of Quantum Error Correction\", \"points\": 22, \"comments\": 0, \"created\": \"2021-08-12\", \"url\": \"https://ai.googleblog.com/2021/08/demonstrating-fundamentals-of-quantum.html\"}, {\"id\": \"42367781\", \"title\": \"Quantum error correction below the surface code threshold\", \"points\": 15, \"comments\": 0, \"created\": \"2024-12-09\", \"url\": \"https://www.nature.com/articles/s41586-024-08449-y\"}, {\"id\": \"9604148\", \"title\": \"Advance in quantum error correction\", \"points\": 12, \"comments\": 1, \"created\": \"2015-05-26\", \"url\": \"http://newsoffice.mit.edu/2015/quantum-error-correction-0526\"}, {\"id\": \"44027008\", \"title\": \"First successful demonstration of quantum error correction of qudits\", \"points\": 11, \"comments\": 1, \"created\": \"2025-05-19\", \"url\": \"https://phys.org/news/2025-05-successful-quantum-error-qudits.html\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_011r6DpoZ8ekvF2RSLypwaXJ",
+     "content": "[{\"id\": \"2612.15492v1\", \"title\": \"One Wheel Is Enough: Control Strategies for the 3+1 Actuator Architecture Across Small Satellite Mission Profiles\", \"published\": \"2026-12-09\", \"authors\": [\"Niclas Scheuer\", \"Patrick McKeen\", \"Kerri Cahoy\"], \"abstract\": \"Small satellites commonly employ either magnetorquers alone or a full reaction-wheel set for attitude control, leaving intermediate actuator architectures comparatively unexplored. This paper investigates one such architecture, the \\\"3+1\\\" architecture, consisting of three orthogonal magnetorquers and a single variable-speed reaction wheel. Geometric analysis shows that the additional wheel substant\\u2026\"}, {\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15487v1\", \"title\": \"AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim\", \"published\": \"2026-12-09\", \"authors\": [\"Congrong Xu\", \"Siyuan Bian\", \"Jun Gao\"], \"abstract\": \"Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In\\u2026\"}, {\"id\": \"2612.15484v1\", \"title\": \"Strong edge coloring of bipartite graphs with restricted Ore-degree\", \"published\": \"2026-12-09\", \"authors\": [\"Eshal Adnan\", \"Runze Wang\"], \"abstract\": \"In a strong edge coloring, any two edges that are incident or joined by a third edge receive distinct colors. The Ore-degree of a graph is the maximum sum of the degrees of the endpoints of an edge. We conjecture that every bipartite graph of Ore-degree $\\u03b8$ admits a strong edge coloring with at most $\\\\lfloor\\\\frac{\\u03b8^2}{4}\\\\rfloor$ colors. We prove the conjecture fractionally and asymptotically; the \\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15480v1\", \"title\": \"How squeezing shapes the relations between heat, spin, and photocurrents in open quantum systems\", \"published\": \"2026-12-09\", \"authors\": [\"Debopriyo Ghosh\", \"Devvrat Tiwari\", \"Subhashish Banerjee\"], \"abstract\": \"Heat and spin currents are central to quantum thermodynamics and transport, but they are expectation values of the system state, not what an experiment records. A detector monitoring the environment instead records quanta, whose statistics are given by full counting statistics (FCS). We compare heat and spin currents with the currents measured by photodetection of the bath, and derive exact relati\\u2026\"}, {\"id\": \"2612.15479v1\", \"title\": \"RobotArena$\\\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring\", \"published\": \"2026-12-09\", \"authors\": [\"Pang-Chi Lo\", \"Kashu Yamazaki\", \"Yash Jangir\", \"Brian Yang\", \"Yidi Zhang\"], \"abstract\": \"Evaluating robot policies at scale remains a fundamental bottleneck: real-world testing is costly and difficult to reproduce, while simulation benchmarks require substantial environment engineering and manually designed task evaluators. We introduce RobotArena$\\\\infty$ 360, a framework for scalable, simulation-native evaluation of robot policies. Given a single image of a real manipulation environm\\u2026\"}, {\"id\": \"2612.15477v1\", \"title\": \"An Intrinsically Active Ordered Phase on a Tree\", \"published\": \"2026-12-09\", \"authors\": [\"Zac Tobias\", \"Charles Stahl\", \"Vedika Khemani\"], \"abstract\": \"We introduce a simple, spatially uniform nonreciprocal majority-vote rule on the Cayley tree that stabilizes long-range order (LRO) that cannot exist in equilibrium. The Ising model on a tree with free boundary conditions, like its one-dimensional counterpart, cannot host LRO in thermal equilibrium because it has no loops, so arbitrarily large domains can be flipped at a finite energy cost. This a\\u2026\"}, {\"id\": \"2612.15473v1\", \"title\": \"Fast and differentiable integrals over products of Bessel functions for cosmological inference with pylevin\", \"published\": \"2026-12-09\", \"authors\": [\"Robert Reischke\"], \"abstract\": \"We present an update to pylevin that evaluates integrals over products of up to three Bessel functions using Levin's collocation method. Because the method is linear in the integrand, each integral becomes a fixed quadrature rule after the first call. Repeated evaluations on a CPU are two orders of magnitude faster than previously. Via JAX, the exported rules make the integrals differentiable and \\u2026\"}, {\"id\": \"2612.15471v1\", \"title\": \"Optical spectropolarimetry of two $\\u03b3$-ray-emitting narrow-line Seyfert 1 galaxies: A probe of broad-line region geometry\", \"published\": \"2026-12-09\", \"authors\": [\"Bhoomika Rajput\", \"Walter Max-Moerbeck\", \"Roberto J. Assef\", \"Paolo Goldoni\", \"C. S. Stalin\"], \"abstract\": \"The",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSsQoKEAgUGAI4AUIIdGhpbmtpbmcSDEELVWdSLvgKAa450RoMSbzbtwP6QkCQWbBAIjDGbwZwHgQTtgBiB6YnkpQnC504DQweZ3EcVSre9jJncsfelVMQdEv/Fr/1PQhP3qAqzgnPf4lFvKfFUoKOh3L+EdqM47ggZ0dwIcfHbpRfoZZ6+trqSZi7y/kETcvSeaDpJcmHTs+PETbliwHeHcVKaDJWvlHU3S+xMIExrPKtw+EWHiHdkTwPMMwalla58txYtPxiXSjdI0lgfsAGZykTBdEaUOkYdawVEjYnG3sx6rQdH4ngExdN61c/Fy60BwL9Cl0BdOo49IrNPbwEMx0EvRfh45EY6Njo1xWaBbrPmn+PXnCnZICSXci+ku63s66IsH1usQFKAdWVX2DHKvrzru5hzDLP+5UhXRzTSxLo0BbML9dOOVDJ7ukezrHE51A9e+v/gfaTOTn+ZaWTiErZguYkIqlxecEHLqBHjljvjIMRLeq0IBpW0RHsfBenAG1Dlx8N/4/bwUaICrNGkB7c+0ncwep6TpZSbnJ/VSxInOLki0gbd26LCU6vZIm8GeLAwkiRcdPRL4/an2l0ULtTrJWjDmnoaZLGunz/NcNpxOXIQa1Aymz2wIcpx9Mkx86KbS9fS8LH/euy0NUxbyHhvcVeyjnyVDS/vglvsW7k5fMPGKfFQdAK0K18boKU7LnMRdzh+/d3UO2sXzlu/xKb1bfN3Q4K/aeHpTuDivg1w+vh3vDvmxXb3AL0/zbTSTw2qDo08r8ax31d7GLPzG57C59NORYgka55YNVo2bUKuJFzWMeltPhm7XZweXypsjbwCGLSI76fUS0WjNxILMjLs6OmJ/h0tRzSjnJHbod3ci8hILQ0y5zzgfsLd7OErKjyWRFx4txf/SNFNY17SY1/VS2SNQ1bQPPSSAyXBLBvbQO/FRShao3Ewf+6RGzHytnjNniB8fUg/rNGXloegS5lGNLDmQQjQDI3nzeSFoGYshY6fGLotxIJP9LUGcDcWrVTWL363QOhlwiOL1IHSdF2UKgqRAky2evnIUBoJL3GDNR19Z2o6S3LFgHouD1M7w4cdOQzXUx2KkfOe7xD6ntB6OnEdu7iWL5pdSf+9xkrrAv5gymyKWxBs84cU364DJJsh/rP8cqo4SwGgPfkOHB7p9qDvV1Z5pUhd+uy5Ol/xaOf1j17wmE/DV0ugOtTIRppQD5ydz848nZABiBCwktTN8lMO6DGsktxwz//yhhOUjWUm7XhBFmWbRlvbHaaTjBBelpsoG+G2RXWbaKNuJbfpaFqw42hd61PeHwZAwu3SosNXLKXTTtZqlTwQgyR2ZsTb3ub3TD6Hxog6CAzodUWvsHnJosiUknwvppm81mifBkjjyQY+iTyNkBCcoUCUz2OmnCf4+c89V/NFX0ERHlceQ2F7QA4IBLGqon6hAp1UJrHLJqkktPyfJWQSjbEh64WXNPXxctuM9fCHO8FhVWsMQEe43tQqzbSBrhf/yyu6MqZ2fixwCUkkT3L26J/y2a1EpCGdSmrkdqozT1GGWJswpSqwz1y+NxoUnLK+psbJYwnMgBiOws8rbbamVJn28ktE/c2AUgs+/llMXElDTDOfoJt2V3V0GEPosJtzN7TSctB1QKIOcNPWlTCmByYzcAeO8kNGT4+x3baOIHE4nLX7Mozzk0pdRemHATRHHXQGn78kLdXk9pmf7Ym4nGeMyUbPSKR00FIjjzbEslkT69IS57w04b6cnK8E/EWOVw75O8YAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01NbRu9gWgiZ2WZZDhNLnxoZ",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "surface code decoder logical qubit",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01C2NzSGCe8ghGiYdpG615xm",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "rows": 10
+     },
+     "name": "crossref_search_works",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01AFSkjeYY23WXwu5dnLv5jR",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "since_days": 30,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01NbRu9gWgiZ2WZZDhNLnxoZ",
+     "content": "[{\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15487v1\", \"title\": \"AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim\", \"published\": \"2026-12-09\", \"authors\": [\"Congrong Xu\", \"Siyuan Bian\", \"Jun Gao\"], \"abstract\": \"Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In\\u2026\"}, {\"id\": \"2612.15486v1\", \"title\": \"CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction\", \"published\": \"2026-12-09\", \"authors\": [\"Jisang Han\", \"Pedro V\\u00e9lez\", \"Mehdi S. M. Sajjadi\", \"Seungryong Kim\", \"Thiemo Alldieck\"], \"abstract\": \"Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight ad\\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15480v1\", \"title\": \"How squeezing shapes the relations between heat, spin, and photocurrents in open quantum systems\", \"published\": \"2026-12-09\", \"authors\": [\"Debopriyo Ghosh\", \"Devvrat Tiwari\", \"Subhashish Banerjee\"], \"abstract\": \"Heat and spin currents are central to quantum thermodynamics and transport, but they are expectation values of the system state, not what an experiment records. A detector monitoring the environment instead records quanta, whose statistics are given by full counting statistics (FCS). We compare heat and spin currents with the currents measured by photodetection of the bath, and derive exact relati\\u2026\"}, {\"id\": \"2612.15479v1\", \"title\": \"RobotArena$\\\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring\", \"published\": \"2026-12-09\", \"authors\": [\"Pang-Chi Lo\", \"Kashu Yamazaki\", \"Yash Jangir\", \"Brian Yang\", \"Yidi Zhang\"], \"abstract\": \"Evaluating robot policies at scale remains a fundamental bottleneck: real-world testing is costly and difficult to reproduce, while simulation benchmarks require substantial environment engineering and manually designed task evaluators. We introduce RobotArena$\\\\infty$ 360, a framework for scalable, simulation-native evaluation of robot policies. Given a single image of a real manipulation environm\\u2026\"}, {\"id\": \"2612.15476v1\", \"title\": \"Flexibility of products of affine varieties\", \"published\": \"2026-12-09\", \"authors\": [\"Sergei Gaifullin\", \"Ananya Pal\", \"Alexander Perepechko\"], \"abstract\": \"We investigate flexibility and generically flexibility of products of affine algebraic varieties. Some sufficient conditions are obtained. As an application we study products of Danielewski surfaces and give an example of non-generically flexible variety with flexible square.\"}, {\"id\": \"2612.15473v1\", \"title\": \"Fast and differentiable integrals over products of Bessel functions for cosmological inference with pylevin\", \"published\": \"2026-12-09\", \"authors\": [\"Robert Reischke\"], \"abstract\": \"We present an update to pylevin that evaluates integrals over products of up to three Bessel functions using Levin's collocation method. Because the method is linear in the integrand, each integral becomes a fixed quadrature rule after the first call. Repeated evaluations on a CPU are two orders of magnitude faster than previously. Via JAX, the exported rules make the integrals differentiable and \\u2026\"}, {\"id\": \"2612.15470v1\", \"title\": \"Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use\", \"published\": \"2026-12-09\", \"authors\": [\"Xvyuan Liu\", \"Honglin Zhang\", \"Zhiheng Zheng\", \"Zhaolu Wang\", \"Zhuohang Li\"], \"abstract\": \"Turning generalist vision-language models into native robot-use agents via online reinforcement learning promises to unify reasoning and physical control without demonstrations or bespoke action heads. Yet existing end-to-end RL pipelines concatenate every past frame and thought into one growing transcript, spending 33k H100 GPU-hours on LIBERO while hitting 256k context limits, whereas distillati\\u2026\"}, {\"id\": \"2612.15469v1\", \"title\": \"Supernova emission of neutrinophilic dark fermions: self-consistent cooling bounds from free streaming to trapping\", \"published\": \"2026-12-09\", \"authors\": [\"David Cerde\\u00f1o\", \"Marina Cerme\\u00f1o\", \"Karen Mac\\u00edas C\\u00e1rdenas\"], \"abstract\": \"We present a general method to ",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01C2NzSGCe8ghGiYdpG615xm",
+     "content": "[{\"doi\": \"10.1017/cbo9781139034807.023\", \"title\": \"Experimental quantum error correction\", \"year\": 2013, \"venue\": \"Quantum Error Correction\", \"cited_by\": 2}, {\"doi\": \"10.1016/b978-0-12-385491-9.00007-1\", \"title\": \"Quantum Error Correction\", \"year\": 2012, \"venue\": \"Quantum Information Processing and Quantum Error Correction\", \"cited_by\": 20}, {\"doi\": \"10.1016/b978-0-12-821982-9.00013-7\", \"title\": \"Quantum Error Correction\", \"year\": 2021, \"venue\": \"Quantum Information Processing, Quantum Computing, and Quantum Error Correction\", \"cited_by\": 17}, {\"doi\": \"10.1017/cbo9781139034807.015\", \"title\": \"Optimization-based quantum error correction\", \"year\": 2013, \"venue\": \"Quantum Error Correction\", \"cited_by\": 0}, {\"doi\": \"10.1017/cbo9781139034807.010\", \"title\": \"Continuous-time quantum error correction\", \"year\": 2013, \"venue\": \"Quantum Error Correction\", \"cited_by\": 2}, {\"doi\": \"10.1017/cbo9781139034807.004\", \"title\": \"Introduction to quantum error correction\", \"year\": 2013, \"venue\": \"Quantum Error Correction\", \"cited_by\": 2}, {\"doi\": \"10.1017/cbo9781139034807.026\", \"title\": \"Error correction in quantum communication\", \"year\": 2013, \"venue\": \"Quantum Error Correction\", \"cited_by\": 0}, {\"doi\": \"10.1016/b978-0-12-385491-9.00009-5\", \"title\": \"Entanglement-Assisted Quantum Error Correction\", \"year\": 2012, \"venue\": \"Quantum Information Processing and Quantum Error Correction\", \"cited_by\": 0}, {\"doi\": \"10.1017/cbo9781139034807.008\", \"title\": \"Operator quantum error correction\", \"year\": 2013, \"venue\": \"Quantum Error Correction\", \"cited_by\": 3}, {\"doi\": \"10.1016/b978-0-12-385491-9.00011-3\", \"title\": \"Fault-Tolerant Quantum Error Correction and Fault-Tolerant Quantum Computing\", \"year\": 2012, \"venue\": \"Quantum Information Processing and Quantum Error Correction\", \"cited_by\": 0}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01AFSkjeYY23WXwu5dnLv5jR",
+     "content": "[{\"id\": \"50550982\", \"title\": \"TCBP-JOBS: GPU-Accelerated Quantum Error Correction\", \"points\": 2, \"comments\": 0, \"created\": \"2026-11-18\", \"url\": \"https://arxiv.org/abs/2611.21321\"}, {\"id\": \"50535943\", \"title\": \"Specifying and Verifying Quantum Error-Correcting Codes\", \"points\": 1, \"comments\": 0, \"created\": \"2026-11-17\", \"url\": \"https://arxiv.org/abs/2611.21236\"}, {\"id\": \"50521989\", \"title\": \"Nvidia Announces Collaboration with IBM and Fermi National Accelerator Lab\", \"points\": 5, \"comments\": 1, \"created\": \"2026-11-16\", \"url\": \"https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Here's the brief. Two parts came back thin, and I say which below.\n\n**1. Newest arXiv papers on QEC: not found.** The arXiv keyword search ignored the topic and returned unrelated papers from 9 Dec 2026 (satellite control, graph coloring, etc.). Scanning the quant-ph listing also turned up no QEC papers. The closest hits were a QKD error-threshold paper (2612.15380, 9 Dec) and a constant-depth quantum advantage paper (2612.15452, 9 Dec), but neither is about error correction. I'd rather not list those as QEC papers. I can retry later or search by specific authors if you want.\n\n**2. Hacker News, past week: no stories.** The 7-day search returned nothing. The most recent QEC threads I found were from mid-November 2026, all low traction:\n- \"TCBP-JOBS: GPU-Accelerated Quantum Error Correction\" (2 pts, 0 comments), 18 Nov\n- \"Specifying and Verifying Quantum Error-Correcting Codes\" (1 pt, 0 comments), 17 Nov\n- Nvidia/IBM/Fermilab error-correction collaboration (5 pts, 1 comment), 16 Nov\n\nOlder high-traction threads for background: \"Understanding Google's Quantum Error Correction Breakthrough\" (183 pts, 98 comments, Nov 2024) and \"Google claims breakthrough in quantum computer error correction\" (128 pts, 47 comments, Feb 2023).\n\n**3. Most-starred GitHub repo: `tqec/tqec`**, 395 stars, Python. Design automation tools for topological quantum error correction. Last updated 9 Dec 2026.\n- Runners-up: `qiskit-community/qiskit-ignis` (170, deprecated) and `NVIDIA/Ising-Decoding` (126, AI QEC decoder training recipes).\n\n**4. Wikipedia summary:** Quantum error correction (QEC) is a set of techniques used in quantum memory and quantum computing to protect quantum information from errors caused by decoherence and other quantum noise. Schemes whose codewords are stabilized by a set of commuting operators are called stabilizer codes, and their codewords are quantum error-correcting codes (QECCs).",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

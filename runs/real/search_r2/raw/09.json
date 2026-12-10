@@ -1,0 +1,457 @@
+{
+ "request": "Morning. Quick brief on diffusion models before the reading group, please.\n\nFour things:\n\n1. The 5 newest arXiv papers on diffusion models. Titles, authors, and dates if you have them.\n2. Hacker News stories about diffusion models from the past week. Titles and links.\n3. The most-starred GitHub repository for diffusion models. Name, URL, star count.\n4. A short Wikipedia summary of \"Diffusion model.\"\n\nKeep it tight. I'm reading on the way in.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Quick brief on diffusion models before the reading group, please.\n\nFour things:\n\n1. The 5 newest arXiv papers on diffusion models. Titles, authors, and dates if you have them.\n2. Hacker News stories about diffusion models from the past week. Titles and links.\n3. The most-starred GitHub repository for diffusion models. Name, URL, star count.\n4. A short Wikipedia summary of \"Diffusion model.\"\n\nKeep it tight. I'm reading on the way in."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSqQUKEAgUGAI4AUIIdGhpbmtpbmcSDCwCRTfE1n9Ro8w/uhoMsgSfZif7++DTtKqnIjAf1LGAP24MjUiyN7tHrwt9tN+NAltHaa+ewe6SOCVOrvm39eDHp286P+gH3WqdYLQqxgS5kJrpB8zkrnwvxaoPzJldoaHJZ8uXiuqXrUgaN39/wQ+mrdNuxnzLdFnci6n6WPEBfdtz4a3oRgdila0DNjyU8FgcHCxb0IN7yI/3fjH7a7dlp0viBWNDJ/ir15zwZy3k8b1zX8jaG+8MJkJTvkomflkgmzEBOZLODpSrfpuTmk2iA7VdFGOAj1OqcsH/mnDRsAAEChjLgyVZtTOTKBiajNrShwKR5lOvGArpDbt0r2Mm+fpqz7iM2eY+O5t0480K9n4dch2jxrQgPuhp6aYOdpj2SqMp9IME/tszvfqzjKffll8V/9XPCa2WFhqCSRmKKFRwzc2rIxU+SgfmtybrnjK8Xf2ooshRsZ/j75XFUH/yNLJzA9KqxTB6Ynsv6JOlBupAJQbSsG01izn5qKW9EGltqZ8AMI55z7PouZ2grv3orQcFlcza/xga1whiEt95rptwJyYD02cGAfAF1AxoyYarkoko2vEcp4DynjD52OHb+yKrpUvYrWbf3E9IZptk5s1WPuwL2RSBpF2S2WaQR7VKOlKcQD5j13jn0chiuHk/V4pbU7ykqriUziddFDEX+CCLKf4oD8Iml4LaSiR8DCDrJDllWF0XUQ1FCATcM/AoyMdn+RQ8Ro+g3Vp1X3yevdegT6asDmdpOhyYIAyqlISno3QegWUuR0SQ61sgCbk4M1hEXCsiBF88Ug/tM0gdnYX8Zc+FVgC9gTJ2aqy7TM/i/nYYfecmoj/ijCLBls/uU9XGy2EWZ048sTEqkSRIKbpFZGkYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01DQVA3BkoyjkpedNrvsAy4u",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01U7yKNEeGYDYssKgjXeTVC3",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_019sfMFUxEk5mG4dn42QNN6x",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01Wp1cuwqGt4KfrQ21vV8K4z",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01DQVA3BkoyjkpedNrvsAy4u",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01U7yKNEeGYDYssKgjXeTVC3",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_019sfMFUxEk5mG4dn42QNN6x",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01Wp1cuwqGt4KfrQ21vV8K4z",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01HoWKUkXgtVaLGS16zjhPtC",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion models",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_0119YtWVBZ6T4rUkyN4GdSiQ",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion models",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01RSRrsvKDr2XyNENAdcE5xp",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion models",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_019gFy18geQ8kQmTrLL7uiqF",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Diffusion model"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01HoWKUkXgtVaLGS16zjhPtC",
+     "content": "[{\"id\": \"2612.15491v1\", \"title\": \"Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers\", \"published\": \"2026-12-09\", \"authors\": [\"Yunjae Won\", \"Hyeonbin Hwang\", \"Minjoon Seo\", \"Seong Joon Oh\"], \"abstract\": \"Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propo\\u2026\"}, {\"id\": \"2612.15490v1\", \"title\": \"StreamJIT: Duplex inference for Timely Proactive Video Interaction\", \"published\": \"2026-12-09\", \"authors\": [\"Xuyi Yang\", \"Xiaohan Wang\", \"Wenhao Zhang\", \"Chenlong Wang\", \"Ziyu Xu\"], \"abstract\": \"Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-i\\u2026\"}, {\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15486v1\", \"title\": \"CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction\", \"published\": \"2026-12-09\", \"authors\": [\"Jisang Han\", \"Pedro V\\u00e9lez\", \"Mehdi S. M. Sajjadi\", \"Seungryong Kim\", \"Thiemo Alldieck\"], \"abstract\": \"Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight ad\\u2026\"}, {\"id\": \"2612.15485v1\", \"title\": \"DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion\", \"published\": \"2026-12-09\", \"authors\": [\"Yeji Choi\", \"Paul Hyunbin Cho\", \"Claire Kim\", \"Jaewon Min\", \"Jin Hyeon Kim\"], \"abstract\": \"Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors with\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_0119YtWVBZ6T4rUkyN4GdSiQ",
+     "content": "[{\"id\": \"50817417\", \"title\": \"The Bass Diffusion Model: Formula, Intuition, and Implementation in Python\", \"points\": 2, \"comments\": 1, \"created\": \"2026-12-09\", \"url\": \"https://www.pymc-marketing.io/en/stable/notebooks/bass/bass_example.html\"}, {\"id\": \"50782852\", \"title\": \"Alibaba Cloud unveils HappyWan, a 45-second native audio-video diffusion model\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-06\", \"url\": \"https://kling3.io/happywan-ai-video-generator\"}, {\"id\": \"50746026\", \"title\": \"Show HN: Sprite32 \\u2013 Open-source diffusion model for 32\\u00d732 sprites, from scratch\", \"points\": 4, \"comments\": 3, \"created\": \"2026-12-03\", \"url\": \"https://sprite32.com\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01RSRrsvKDr2XyNENAdcE5xp",
+     "content": "[{\"full_name\": \"Comfy-Org/ComfyUI\", \"stars\": 150698, \"description\": \"The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"unslothai/unsloth\", \"stars\": 82977, \"description\": \"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"CompVis/stable-diffusion\", \"stars\": 73620, \"description\": \"A latent text-to-image diffusion model\", \"language\": \"Jupyter Notebook\", \"updated\": \"2024-06-18\"}, {\"full_name\": \"sgl-project/sglang\", \"stars\": 39639, \"description\": \"SGLang is a high-performance serving framework for large language models and multimodal models.\", \"language\": \"Python\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"huggingface/diffusers\", \"stars\": 35081, \"description\": \"\\ud83e\\udd17 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch.\", \"language\": \"Python\", \"updated\": \"2026-12-09\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_019gFy18geQ8kQmTrLL7uiqF",
+     "content": "{\"title\": \"Diffusion model\", \"description\": \"Technique for the generative modeling of a continuous probability distribution\", \"summary\": \"In machine learning, diffusion models, also known as diffusion-based generative models or score-based generative models, are a class of latent variable generative models. A diffusion model consists of two major components: the forward diffusion process, and the reverse sampling process. The goal of diffusion models is to learn a diffusion process for a given dataset, such that the process can generate new elements that are distributed similarly as the original dataset. A diffusion model models data as generated by a diffusion process, whereby a new datum performs a random walk with drift through the space of all possible data. A trained diffusion model can be sampled in many ways, with different efficiency and quality.\", \"url\": \"https://en.wikipedia.org/wiki/Diffusion_model\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01DL2VmJcLQmQnS1zzAezfUq",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "\"diffusion model\" generative",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01G2Xwjg7kcgmv6MWCZv9gjx",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion",
+      "since_days": 7,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01DL2VmJcLQmQnS1zzAezfUq",
+     "content": "[{\"id\": \"2612.15492v1\", \"title\": \"One Wheel Is Enough: Control Strategies for the 3+1 Actuator Architecture Across Small Satellite Mission Profiles\", \"published\": \"2026-12-09\", \"authors\": [\"Niclas Scheuer\", \"Patrick McKeen\", \"Kerri Cahoy\"], \"abstract\": \"Small satellites commonly employ either magnetorquers alone or a full reaction-wheel set for attitude control, leaving intermediate actuator architectures comparatively unexplored. This paper investigates one such architecture, the \\\"3+1\\\" architecture, consisting of three orthogonal magnetorquers and a single variable-speed reaction wheel. Geometric analysis shows that the additional wheel substant\\u2026\"}, {\"id\": \"2612.15490v1\", \"title\": \"StreamJIT: Duplex inference for Timely Proactive Video Interaction\", \"published\": \"2026-12-09\", \"authors\": [\"Xuyi Yang\", \"Xiaohan Wang\", \"Wenhao Zhang\", \"Chenlong Wang\", \"Ziyu Xu\"], \"abstract\": \"Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-i\\u2026\"}, {\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15481v1\", \"title\": \"An Excess of Gaia Giant Planets in Systems of Small Inner Planets\", \"published\": \"2026-12-09\", \"authors\": [\"Caleb Lammers\", \"Juan I. Espinoza-Retamal\", \"Joshua N. Winn\"], \"abstract\": \"Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates aroun\\u2026\"}, {\"id\": \"2612.15479v1\", \"title\": \"RobotArena$\\\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring\", \"published\": \"2026-12-09\", \"authors\": [\"Pang-Chi Lo\", \"Kashu Yamazaki\", \"Yash Jangir\", \"Brian Yang\", \"Yidi Zhang\"], \"abstract\": \"Evaluating robot policies at scale remains a fundamental bottleneck: real-world testing is costly and difficult to reproduce, while simulation benchmarks require substantial environment engineering and manually designed task evaluators. We introduce RobotArena$\\\\infty$ 360, a framework for scalable, simulation-native evaluation of robot policies. Given a single image of a real manipulation environm\\u2026\"}, {\"id\": \"2612.15477v1\", \"title\": \"An Intrinsically Active Ordered Phase on a Tree\", \"published\": \"2026-12-09\", \"authors\": [\"Zac Tobias\", \"Charles Stahl\", \"Vedika Khemani\"], \"abstract\": \"We introduce a simple, spatially uniform nonreciprocal majority-vote rule on the Cayley tree that stabilizes long-range order (LRO) that cannot exist in equilibrium. The Ising model on a tree with free boundary conditions, like its one-dimensional counterpart, cannot host LRO in thermal equilibrium because it has no loops, so arbitrarily large domains can be flipped at a finite energy cost. This a\\u2026\"}, {\"id\": \"2612.15476v1\", \"title\": \"Flexibility of products of affine varieties\", \"published\": \"2026-12-09\", \"authors\": [\"Sergei Gaifullin\", \"Ananya Pal\", \"Alexander Perepechko\"], \"abstract\": \"We investigate flexibility and generically flexibility of products of affine algebraic varieties. Some sufficient conditions are obtained. As an application we study products of Danielewski surfaces and give an example of non-generically flexible variety with flexible square.\"}, {\"id\": \"2612.15469v1\", \"title\": \"Supernova emission of neutrinophilic dark fermions: self-consistent cooling bounds from free streaming to trapping\", \"published\": \"2026-12-09\", \"authors\": [\"David Cerde\\u00f1o\", \"Marina Cerme\\u00f1o\", \"Karen Mac\\u00edas C\\u00e1rdenas\"], \"abstract\": \"We present a general method to compute supernova cooling bounds on particles pair-produced from a thermal background, by solving the stationary Boltzmann equation from free streaming to trapping. We apply it to neutrinophilic dark fermions coupled through a $Z'$ vector mediator. For light mediators, dark fermions escape ballistically at the couplings that set the cooling bounds, so no blackbody ap\\u2026\"}, {\"id\": \"2612.15467v1\", \"title\": \"MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design\", \"published\": \"2026-12-09\", \"authors\": [\"Yongjun He\", \"Boran Han\", \"Annan Yu\", \"Yu Huang\", \"Xiyuan Zhang\"], \"abstract\": \"Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recen",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01G2Xwjg7kcgmv6MWCZv9gjx",
+     "content": "[{\"id\": \"50821104\", \"title\": \"Making Diffusion Go Faster\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": \"https://www.krea.ai/blog/making-diffusion-go-faster\"}, {\"id\": \"50817417\", \"title\": \"The Bass Diffusion Model: Formula, Intuition, and Implementation in Python\", \"points\": 2, \"comments\": 1, \"created\": \"2026-12-09\", \"url\": \"https://www.pymc-marketing.io/en/stable/notebooks/bass/bass_example.html\"}, {\"id\": \"50785425\", \"title\": \"Run MiniMax-H3 with Only 4 GB of VRAM\", \"points\": 2, \"comments\": 2, \"created\": \"2026-12-06\", \"url\": \"https://github.com/leejet/stable-diffusion.cpp/wiki/Run-MiniMax%E2%80%90H3-with-Only-4-GB-of-VRAM\"}, {\"id\": \"50782852\", \"title\": \"Alibaba Cloud unveils HappyWan, a 45-second native audio-video diffusion model\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-06\", \"url\": \"https://kling3.io/happywan-ai-video-generator\"}, {\"id\": \"50746026\", \"title\": \"Show HN: Sprite32 \\u2013 Open-source diffusion model for 32\\u00d732 sprites, from scratch\", \"points\": 4, \"comments\": 3, \"created\": \"2026-12-03\", \"url\": \"https://sprite32.com\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSowgKEAgUGAI4AUIIdGhpbmtpbmcSDOPddWdpy/t3grXyQBoMOzx0GqipV4vrw1IHIjAqQMDOVUozrurVQLIYkIgJmHK3tCUzCBYn4dUd5wr/jDoPoWmRUqf39w/yVmEG1ZcqwAd7AtpvIwmnreFMo5KFHHoWTmpEDjEqqqngu2hGZkqE4JPO14tfTcVfH/7hKhoNqIEfGgfVA2Z0OrjtZdPx1t94vKe/tcA/T08lOoOQ8fldkv/RDwaWE4MAC1nkeunWgCVmKM9jrHPChIn61I7tWlC3GcaiHCQWu1Z34d0YTO8MWnE3vQSoLeVr7Wa15guzpmKI2NrhTG7IQHHc8p3nVNp8Q8f3H7338RkKULK5e4+QKhf3+vwQbDeWeU8YJ6n8Heh7Nx7tV0PclLqiYNyBPLoIM6w9RNGeFN9yRm+1qWUgdt2dAUwrv3eg1sFglTfA8WiabB6+2V1SKTZlDWvI13cWcmq4OWRH/4VXKkKqRfTZOorhcPk5u8xaMUyB2ZMN0qJExfLULo7gq3aitZb0ArqmJlwm0ClbgJKVkmbNcu4OQKz+GQpTMRrrGh4Qvd0HiZXfE2L8tfJfUEvcZKOtO47gwFcAf+jDAm913rnlZ3w6coKMG7209kQk2JX4I4JowZrTh1IJlSCJNlcif9f0lu41kalPctd9ZlO90dd/LIH+66IgT+CHO5bB+xTUe56HxIoZrU6OcYaSRoPG5H+v/xItx3gbA2rrmWTwL407yG8mHOIZ1jWwBBFf/Y7TKEJu2M056NUvqIh1vMtJsYMuyJFIZh6Nh2XaTJ7f0vDlxw+HytaYm0HNU1Id0eOw0vXPXCwlDIi6OSubE53C0YsTyNzKU7g6Ehj0b3e+4U6W9MiaBvQHLgKPttNCeD9HQpOuBFAThip9KYaNAFB846auzVoYbLXVKiy61bJ07TgbAiVoVd9O+EIRvnnnYyGQq/n+Q6wZzJ5f8JasmZEQBPREn87TRrSkkTpmZE399x7USz5r08ElegB9efxymWILY9jwtNoUXd0HfHvjU4Q8uQHTffZHjJcMfZ9krRlV+fP7eBOGjO47FHcdwqVQeUl+K+6TnSionXNp+M5aOtt9DT9T7BmvP0HandG0n7h3DVwHXnuROBN2sD4kuJPHEOOChhHCoTnkzao7lCrz71MCA7A+hfIj0AQqjJe12vLPAKKnjblugo/H0ZHw6WNGqE1/iSR4H7qNVBc7kil08f4+jgP/XsQ76L+nf0K9YO2VFOg9V/GOg1KzN/MQ/1jmTO+BmSEv3YuNF/JK41rZR6zWVwW5uQG5xXivgVjNf4xI4LmmDLmdfe2C2E1b34UVcDzPVxCOKzqinb23yzHnMx/p4fPelYKmrcxlDNR4ljOfLbSMTc64kiVAaUhB9NfMIVR0GN2aKYsYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01Brawr2o3EfKojxRsnTuPcs",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "denoising diffusion probabilistic models score-based",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01Tx4F5Yf7sMiHkZFSsi8e3S",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "category": "cs.CV",
+      "max_results": 15
+     },
+     "name": "arxiv_list_recent",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Brawr2o3EfKojxRsnTuPcs",
+     "content": "[{\"id\": \"2612.15491v1\", \"title\": \"Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers\", \"published\": \"2026-12-09\", \"authors\": [\"Yunjae Won\", \"Hyeonbin Hwang\", \"Minjoon Seo\", \"Seong Joon Oh\"], \"abstract\": \"Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propo\\u2026\"}, {\"id\": \"2612.15490v1\", \"title\": \"StreamJIT: Duplex inference for Timely Proactive Video Interaction\", \"published\": \"2026-12-09\", \"authors\": [\"Xuyi Yang\", \"Xiaohan Wang\", \"Wenhao Zhang\", \"Chenlong Wang\", \"Ziyu Xu\"], \"abstract\": \"Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-i\\u2026\"}, {\"id\": \"2612.15488v1\", \"title\": \"On the science of autonomous research and discovery I\", \"published\": \"2026-12-09\", \"authors\": [\"Tianze Jiang\", \"Dayal Singh Kalra\", \"Dhruva Karkada\", \"Ethan Lake\", \"Noam Levi\"], \"abstract\": \"We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoreti\\u2026\"}, {\"id\": \"2612.15486v1\", \"title\": \"CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction\", \"published\": \"2026-12-09\", \"authors\": [\"Jisang Han\", \"Pedro V\\u00e9lez\", \"Mehdi S. M. Sajjadi\", \"Seungryong Kim\", \"Thiemo Alldieck\"], \"abstract\": \"Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight ad\\u2026\"}, {\"id\": \"2612.15485v1\", \"title\": \"DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion\", \"published\": \"2026-12-09\", \"authors\": [\"Yeji Choi\", \"Paul Hyunbin Cho\", \"Claire Kim\", \"Jaewon Min\", \"Jin Hyeon Kim\"], \"abstract\": \"Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors with\\u2026\"}, {\"id\": \"2612.15482v1\", \"title\": \"Learning to Reason over Long-Horizon Personal Visual Data\", \"published\": \"2026-12-09\", \"authors\": [\"Thao Nguyen\", \"Viet Nguyen\", \"Krishna Kumar Singh\", \"Eli Shechtman\", \"Alexei A. Efros\"], \"abstract\": \"Personal AI agents are gaining popularity, aiming to understand users' context and then act on their behalf, primarily through text-based interactions with users. Yet much of users' data and insights is multimodal, accumulated over years across their smart devices (e.g., photos, screenshots, videos, and slides). As a result, many user requests may involve reasoning over long-horizon multimodal per\\u2026\"}, {\"id\": \"2612.15481v1\", \"title\": \"An Excess of Gaia Giant Planets in Systems of Small Inner Planets\", \"published\": \"2026-12-09\", \"authors\": [\"Caleb Lammers\", \"Juan I. Espinoza-Retamal\", \"Joshua N. Winn\"], \"abstract\": \"Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates aroun\\u2026\"}, {\"id\": \"2612.15480v1\", \"title\": \"How squeezing shapes the relations between heat, spin, and photocurrents in open quantum systems\", \"published\": \"2026-12-09\", \"authors\": [\"Debopriyo Ghosh\", \"Devvrat Tiwari\", \"Subhashish Banerjee\"], \"abstract\": \"Heat and spin currents are central to quantum thermodynamics and transport, but they are expectation values of the system state, not what an experiment records. A detector monitoring the environment instead records quanta, whose statistics are given by full counting statistics (FCS). We compare heat and spin currents with the currents measured by photodetection of the bath, and derive exact relati\\u2026\"}, {\"id\": \"2612.15479v1\", \"title\": \"RobotArena$\\\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring\", \"published\": \"2026-12-09\", \"authors\": [\"Pang-Chi Lo\", \"Kashu Yamazaki\", \"Yash Jangir\", \"Brian Yang\", \"Yidi Zhang\"], \"abstract\": \"Evaluating robot policies at scale remains a fundamental bottleneck: real-world testing is costly and difficult to reproduce, while simulation benchmarks require substantial environment engineering and manually designed task evaluators. We introduce RobotArena$\\\\infty$ 360, a framework for scalable, simulation-native evaluation of robot policies. Given a single image of a real manipulation environm\\u2026\"}, {\"id\": \"2612.15477v1\", \"title\": \"An Intrinsically Active Ordered Phase on a Tree\", \"published\": \"2026-12-09\"",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Tx4F5Yf7sMiHkZFSsi8e3S",
+     "content": "[{\"id\": \"2612.15490v1\", \"title\": \"StreamJIT: Duplex inference for Timely Proactive Video Interaction\", \"published\": \"2026-12-09\", \"authors\": [\"Xuyi Yang\", \"Xiaohan Wang\", \"Wenhao Zhang\", \"Chenlong Wang\", \"Ziyu Xu\"], \"abstract\": \"Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-i\\u2026\"}, {\"id\": \"2612.15489v1\", \"title\": \"Learning to Write Contextualized Visual Memories for Personal AI Agents\", \"published\": \"2026-12-09\", \"authors\": [\"Thao Nguyen\", \"Viet Nguyen\", \"Krishna Kumar Singh\", \"Eli Shechtman\", \"Alexei A. Efros\"], \"abstract\": \"Standard image captioning describes images in isolation, overlooking the personal context and connections across images that make them meaningful. We introduce pix2mem-agent, a memory-writing agent that learns to transform isolated image captions into contextualized visual memories. Our agent autonomously explores users' long-term photo histories, connects related observations across images and ti\\u2026\"}, {\"id\": \"2612.15487v1\", \"title\": \"AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim\", \"published\": \"2026-12-09\", \"authors\": [\"Congrong Xu\", \"Siyuan Bian\", \"Jun Gao\"], \"abstract\": \"Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In\\u2026\"}, {\"id\": \"2612.15486v1\", \"title\": \"CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction\", \"published\": \"2026-12-09\", \"authors\": [\"Jisang Han\", \"Pedro V\\u00e9lez\", \"Mehdi S. M. Sajjadi\", \"Seungryong Kim\", \"Thiemo Alldieck\"], \"abstract\": \"Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight ad\\u2026\"}, {\"id\": \"2612.15485v1\", \"title\": \"DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion\", \"published\": \"2026-12-09\", \"authors\": [\"Yeji Choi\", \"Paul Hyunbin Cho\", \"Claire Kim\", \"Jaewon Min\", \"Jin Hyeon Kim\"], \"abstract\": \"Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors with\\u2026\"}, {\"id\": \"2612.15482v1\", \"title\": \"Learning to Reason over Long-Horizon Personal Visual Data\", \"published\": \"2026-12-09\", \"authors\": [\"Thao Nguyen\", \"Viet Nguyen\", \"Krishna Kumar Singh\", \"Eli Shechtman\", \"Alexei A. Efros\"], \"abstract\": \"Personal AI agents are gaining popularity, aiming to understand users' context and then act on their behalf, primarily through text-based interactions with users. Yet much of users' data and insights is multimodal, accumulated over years across their smart devices (e.g., photos, screenshots, videos, and slides). As a result, many user requests may involve reasoning over long-horizon multimodal per\\u2026\"}, {\"id\": \"2612.15465v1\", \"title\": \"CellUDA: Unsupervised Domain Adaptation for Cell Classification in Histopathology\", \"published\": \"2026-12-09\", \"authors\": [\"Haipeng Zhao\", \"Shahira Abousamra\", \"Meilong Xu\", \"Aniruddha Ganguly\", \"Michael L. Miller\"], \"abstract\": \"Deep learning has enabled large-scale cell segmentation and classification in hematoxylin and eosin (H&E) images. However, these models, particularly their cell classification performance, often degrade under domain shift. While supervised fine-tuning can mitigate this issue, it requires costly pathologist annotations. To address this limitation, we propose a lightweight unsupervised domain adapta\\u2026\"}, {\"id\": \"2612.15464v1\", \"title\": \"Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast\", \"published\": \"2026-12-09\", \"authors\": [\"Luchao Qi\", \"Ishan Rajendrakumar Dave\", \"Jui-Hsien Wang\", \"Jiaye Wu\", \"Jun Myeong Choi\"], \"abstract\": \"Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a metho\\u2026\"}, {\"id\": \"2612.15460v1\", \"title\": \"Performance Analysis of Deep Transfer Learning Model in Brain Tumor Classifications\", \"published\": \"2026-12-09\", \"authors\": [\"Anannya Paul\", \"Hajera Begum\", \"Shafkat Kibria\"], \"abstract\": \"Brain tumors cause many serious diseases nowadays. While implementation with convolutional neural networks and deep learning frameworks is a feasible approach for accurately managing the classification of brain tumors from magnetic resonance imaging, it requires careful preprocessing steps and specialized architectural designs. The proposed work is based on tumor classification using deep learning\\u2026\"}, {\"id\": \"2612.15437v1\", \"title\": \"Sketch First, Details Later: Reliability-Guided Self-Supervis",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS8QgKEAgUGAI4AUIIdGhpbmtpbmcSDIaSpTRbX2BAMOZXwhoM8ucp2NAIEWu/48nIIjAioYNr+SpqJX1Q5tS0iS/HtXBPsPOQ5sQrG+0K6IIFrH1PnCeJxsYDIaPwv607QzEqjgj8cz1OmklHvNGQCxb/84qaEk+vdUgIv3fohNylaRL2OZ3jTQ4jAKNGvbfDtzGVY2KsS1gxyFCxeKrME5XXb50LK1CfWM/Wx5g/u/PFeh7tAji+S6fi7e9LcKCGDcnEp9uAuIrq2c/snq8q721p6piQn8EvEBzyR/hW506NKxBI8o4f2rok5Ye6lPz1jcKH8ZKmz2kjwSvRI6Vw7FPoj8ekoPokhR3tmfut6GBLveI29Ns2XM/iLiK7KVo7o8Rqn7bAK8va503jkQYeJHfkz5iXMZ/gOe1vIGS26B1JLn9CWokbd0re0SiZ8Nzf/OsV70XR+m8DlqnaugxFv2aSswofFd8cUL+gaXwRpWHglGylAf2s/BmVLzIKOcqw6WRdgwEjwaze//zeCFRzgv7NMZHpwEcjXtOe9swmBSnvMukYDigcQ9GdQtiShZZlM9fZNOWfYWlvypQrPvD8vTEK90XYa/b2QR1T9+CgMkTmJU2YW1uutyf0rui0/2D8w/e/SUSU7Jvx+OjUQ7yoOKqoXwkVg4/UT2vxazwfc6iL4mqh7q8j1kYlFVlNFkfXhMK5U7Rdt50kQR2hOybbUEJdRiHJyxEyOxxE/AfAc5qKqajDzNzWgLej4zcV6iaOAsMGryiCgvcJLNEuJ7RPZVRx+z+O5ph5BEESOfze94qd6DU83t+5waBR2PEe9t/js+UM6unI+XaIvMcj4CqRcotHfHpJecqMT9Nyq38Y8RDpwA3tg5gIBjzh0veL6Wfhr4Ek+T81qjJ0/bF++XelILxnJt7IrWqcyRfgyjV9AESbZvudjarAd7513F82DbHzSLlnm5R4j9L9T0RLWKOKdvJLb9t5XB8wId029HXbjtuFVqjRQb/tmw2nv62/PlAImRHigaJl+JFqR6SJg+xuRAEoMHiVhVU/OrdcLqIZevb/zObE+ES/qzyTuHkLU1m6MKeLTpVfNOMqA2s9+qOGwbiT4qS+BwZfuOiOGVsx1XIhQrdB2EO3dG3Xx5FyZ6qkbFnbWn4J9oHDtanM34cPGfv68A2tstVUkQEy+JpRwlbdNlai5LVzzCrdiKvrwxIkRpcBox/cVjh6jBD8a+InX+JtFOWc/m4cC/XsWXOuQAYqOwcC5iQf2usxAr4VDsNs4jgoQfOhPeXl8ooJ4Y77loTglO012vi9YKs2rSrOOJ1JChfONeanyOGMV36zTU2XU1Ry35mzm/bNTQBEEtqCcjme+czzqQsIwR2XyfehsHdH2b1VQU4nAYDjvEF/2fDxkpXvnvtADdCF9TozLhr8Z0/+E8lCHSN+bFiE4izkfG2vdoRoqA/i6ImizjYxCsqi3sL0qetogeBOJyLJ3GQ9ov40JbDaBzgRLWwPlgOZtgZu5AgYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01RpE29zophH5ouGkJtncQzM",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion",
+      "max_results": 10,
+      "sort_by": "relevance"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01RpE29zophH5ouGkJtncQzM",
+     "content": "[{\"id\": \"1109.2262v1\", \"title\": \"Diffusion in LanCoIn3n+2 phases studied by perturbed angular correlation\", \"published\": \"2011-09-10\", \"authors\": [\"Randal Newhouse\", \"Gary S. Collins\"], \"abstract\": \"Jump frequencies of 111In/Cd tracer atoms were measured for a series of layered phases LanCoIn3n+2 using the technique of perturbed angular correlation of gamma rays (PAC). The frequencies were determined by analysis of nuclear quadrupole relaxation produced by fluctuating electric field gradients. Samples were synthesized having nominal values n= 1, 2, 3, 5 and \\\\infty, with n=\\\\infty corresponding\\u2026\"}, {\"id\": \"1109.2261v1\", \"title\": \"Diffusion in binary and pseudo-binary L12 indides, stannides, gallides and aluminides of rare-earth elements as studied using perturbed angular correlation of 111In/Cd\", \"published\": \"2011-09-10\", \"authors\": [\"Randal Newhouse\", \"Justine Minish\", \"Gary S. Collins\"], \"abstract\": \"Diffusional jumps can produce fluctuating electric field gradients at nuclei of jumping atoms. Using perturbed angular correlation of gamma rays (PAC), jumps of probe atoms cause nuclear quadrupole relaxation that can be fitted to obtain the mean jump frequency. An overview is given of the application of this approach to highly ordered intermetallic compounds having the L12 (Cu3Au) crystal structu\\u2026\"}, {\"id\": \"1701.00257v2\", \"title\": \"Analyzing PFG anisotropic anomalous diffusions by instantaneous signal attenuation method\", \"published\": \"2017-01-01\", \"authors\": [\"Guoxing Lin\"], \"abstract\": \"Anomalous diffusion has been investigated in many systems. Pulsed field gradient (PFG) anomalous diffusion is much more complicated than PFG normal diffusion. There have been many theoretical and experimental studies for PFG isotropic anomalous diffusion, but there are very few theoretical treatments reported for anisotropic anomalous diffusion. Currently, there is not a general PFG signal attenua\\u2026\"}, {\"id\": \"2409.00588v3\", \"title\": \"Diffusion Policy Policy Optimization\", \"published\": \"2024-09-01\", \"authors\": [\"Allen Z. Ren\", \"Justin Lidard\", \"Lars L. Ankile\", \"Anthony Simeonov\", \"Pulkit Agrawal\"], \"abstract\": \"We introduce Diffusion Policy Policy Optimization, DPPO, an algorithmic framework including best practices for fine-tuning diffusion-based policies (e.g. Diffusion Policy) in continuous control and robot learning tasks using the policy gradient (PG) method from reinforcement learning (RL). PG methods are ubiquitous in training RL policies with other policy parameterizations; nevertheless, they had\\u2026\"}, {\"id\": \"2311.15435v1\", \"title\": \"Functional Diffusion\", \"published\": \"2023-11-26\", \"authors\": [\"Biao Zhang\", \"Peter Wonka\"], \"abstract\": \"We propose a new class of generative diffusion models, called functional diffusion. In contrast to previous work, functional diffusion works on samples that are represented by functions with a continuous domain. Functional diffusion can be seen as an extension of classical diffusion models to an infinite-dimensional domain. Functional diffusion is very versatile as images, videos, audio, 3D shapes\\u2026\"}, {\"id\": \"2303.09295v1\", \"title\": \"DIRE for Diffusion-Generated Image Detection\", \"published\": \"2023-03-16\", \"authors\": [\"Zhendong Wang\", \"Jianmin Bao\", \"Wengang Zhou\", \"Weilun Wang\", \"Hezhen Hu\"], \"abstract\": \"Diffusion models have shown remarkable success in visual synthesis, but have also raised concerns about potential abuse for malicious purposes. In this paper, we seek to build a detector for telling apart real images from diffusion-generated images. We find that existing detectors struggle to detect images generated by diffusion models, even if we include generated images from a specific diffusion\\u2026\"}, {\"id\": \"2402.03701v2\", \"title\": \"Unified Discrete Diffusion for Categorical Data\", \"published\": \"2024-02-06\", \"authors\": [\"Lingxiao Zhao\", \"Xueying Ding\", \"Lijun Yu\", \"Leman Akoglu\"], \"abstract\": \"Discrete diffusion models have seen a surge of attention with applications on naturally discrete data such as language and graphs. Although discrete-time discrete diffusion has been established for a while, only recently Campbell et al. (2022) introduced the first framework for continuous-time discrete diffusion. However, their training and sampling processes differ significantly from the discrete\\u2026\"}, {\"id\": \"2402.03687v3\", \"title\": \"Pard: Permutation-Invariant Autoregressive Diffusion for Graph Generation\", \"published\": \"2024-02-06\", \"authors\": [\"Lingxiao Zhao\", \"Xueying Ding\", \"Leman Akoglu\"], \"abstract\": \"Graph generation has been dominated by autoregressive models due to their simplicity and effectiveness, despite their sensitivity to ordering. Yet diffusion models have garnered increasing attention, as they offer comparable performance while being permutation-invariant. Current graph diffusion models generate graphs in a one-shot fashion, but they require extra features and thousands of denoising\\u2026\"}, {\"id\": \"1905.04004v2\", \"title\": \"Well-posedness of a cross-diffusion population model with nonlocal diffusion\", \"published\": \"2019-05-10\", \"authors\": [\"Gonzalo Galiano\", \"Juli\\u00e1n Velasco\"], \"abstract\": \"We prove the existence and uniqueness of solution of a nonlocal cross-diffusion competitive population model for two species. The model may be considered as a version, or even an approximation, of the paradigmatic Shigesada-Kawasaki-Teramoto cross-diffusion model, in which the usual diffusion differential operator is replaced by an integral diffusion operator. The proof of existence of solutions i\\u2026\"}, {\"id\": \"2312.04410v1\", \"title\": \"Smooth Diffusion: Crafting Smooth Latent Spaces in Diffusion Models\", \"published\": \"2023-12-07\", \"authors\": [\"Jiayi Guo\", \"Xingqian Xu\", \"Yifan Pu\", \"Zanlin Ni\", \"Chaofei Wang\"], \"abstract\": \"Recently, diffusion models have made remarkable progress in text-to-image (T2I) generation, synthesizing images with high fidelity and diverse contents. Despite this advancement, latent space smoothness w",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS/QkKEAgUGAI4AUIIdGhpbmtpbmcSDLdmc3Weoat0kRSWKhoMj1f/Dbls9m9CUraIIjCmpKnuasHb9OB5DUUlw9j4iBNAkUFZJXk7UoJ88qgG/Gl+q8IADWqfQO9/VfJcyFsqmgmw0eehQNW4HND66K+XS1XBITcbwCT5qeCuIpyKer21w6g0uICdVOd8kuW8VPbl8Gv8uC+4IKJPXcAQXpaUwXjuwGgueujeBms+saM//OThI29U+fcixjBxf7xzg/1RUev2j9qBu9PUi70sE+fBCpveIgVSIORRLtK1V4td2ZMkNpDVgxKJKoJrYtoWdjI/DAjz8FAKdxavtswT5+u81CvdNLNY14JJMs4Uq5Ka8hwg82TeJHBJ+tkBUrQAfCqQ/YpLJw6U5S/z3lXYSGMzIAXERyx7WFHzfLUaeOUf5lPEsDSP5JUhgeq3Cnl7bwZpc5FKVHzfV9KhYZpA0407huSnAo475DnILMUoMsw3Ko45ddID1kzFMKpLp8A6Wxwkl65Otx4TJaUHMHvdIpG8Zx1Y52LARgd72RRvA0ZxRXTHhdjvEfxrFBdy1xkWZottfIOyZ4YP///5B55Wmk1+IdUEckApMuEogFA11GtW+OLMDvPPR+CzmeID8cE+N5NMfxwsbTKJTXqEW4WLiT6KhBHWRpSmAcRSYFUd6ow4M4qaNzMAfIkvK4GSpd7yoHbuYDmd6ryUJuYEvLJkiMEakEWzbC/mvmQqZtaOxzaQGCz+UK2ePAlBklYajFpr41RZ7t6fAjT/gVld8xNxcS+17qvE8oySRbR/nOcs7UD7MC4UAk/oKslovr/MFzhMdyjQjQEDglcby/FgVj5HIhgkNxbXYTSRqP3NPP9RUFkeb6IcQFieDtWFpstoUCG21RWCb/sOThVrCfadRm5xfZu/5rutXX/CcJOm4zfGdxKqRHS+bOiQee6h0w1MYv2v9uHLT0wtfjtKR4ckweyQGTTZ56kkGS5+5RhNy/+gdxgpq4rt6Pjhm6m7yB/MKq8lFWWcnISAyj/BGASMJ+dGfcicqLBo+coT1lFDcaf0SDIW3nYDsbGrM02/vwhwhGLwawtAaY4sbbBFZPb0DfPSAEie/KJ2BYfatA2fA+In7xE9GC13BfMnqBZEnny+rjuafmwZyTEUqGetzH3maGDS1844RKmnN0n2QWCnpNpWm2DmyqulirmBsq3sPemrwXjTCXxRhK5sebZOV4Wa79fD85bXA3BPhMAGx/2ihwY+eMllHnehS0MXcTf+aCCYsalQvF0ySmf90CQXWyvw+knVXvhVzM3MKYQ+pJUKJ+97rdefSdDH57yVALqho8XgvHozW5gQ0NE0Aql8Z5+MJyMArQPiZ4nL0V8LDuRI36/n7NwXidtUeCh+x22vERmC4cFJicW8DmnJ+g5xJc2Ua/kRYvL71NmqHAU77xU8Pw53sEikTuBNDILzRFtMCs/pC9igxzoRS/tza9drywqJph2I9mdO3JsP86bNAxW/qssTgBXlQz6Axi+cRuwz4O4txx4F7oUKPkYx7Hlx43otXUcWMKP+ju4vfpufFbMJi5MUxhn/6Qfk2Ml//M2UZpWDm76xdoVBcJLwOa2kVF0HRCRl2EiT5p3yTv66X6TNF4ElAydEn9//Nu9ouABB5s/UK1AB6ftHXgKowdoHv6ZyRNzn3TL5FrXzt2VEWlqPkbOFfhgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01ULs235r1JiydXiUxddPWpe",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "diffusion models 2026",
+      "max_results": 10,
+      "sort_by": "relevance"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01ULs235r1JiydXiUxddPWpe",
+     "content": "[{\"id\": \"2611.04620v1\", \"title\": \"Refined CMA-ES for CEC 2026 Bound-Constrained Single-Objective Optimization\", \"published\": \"2026-11-03\", \"authors\": [\"Adam Stelmaszczyk\", \"Rafa\\u0142 Biedrzycki\", \"Jaros\\u0142aw Arabas\"], \"abstract\": \"We present a simplified and parameter-adjusted variant of CMA-ES designed for the CEC 2026 Bound-Constrained Single-Objective Optimization competition. Unlike typical algorithmic developments that increase complexity by adding mechanisms, Refined CMA-ES systematically removes components that do not improve performance, such as the flat-land escape, while retaining standard features that provide me\\u2026\"}, {\"id\": \"2609.39385v1\", \"title\": \"TTLab at Daleel 2026: STAR-Ar, Sequence Tagging for Argument Recognition in Arabic\", \"published\": \"2026-09-30\", \"authors\": [\"Bhuvanesh Verma\", \"Ali Abusaleh\", \"Alexander Mehler\"], \"abstract\": \"Argument Mining (AM) is a critical NLP task that remains significantly under-resourced in Arabic. This paper presents $\\\\testtt{STAR-Ar}$, a BERT-BiLSTM-CRF architecture for argument discourse detection and classification, as our system for Daleel 2026, the inaugural Arabic argument mining shared task. The task requires the identification and classification of argumentative discourse units (ADUs) i\\u2026\"}, {\"id\": \"2608.27467v1\", \"title\": \"UIC-AIHealth4All at ArchEHR-QA 2026: Answer-First Evidence Grounding for Clinical Question Answering\", \"published\": \"2026-07-21\", \"authors\": [\"Mohammad Arvan\", \"Hossein Haeri\", \"Natalie Parde\", \"Rebecca T. Feinstein\"], \"abstract\": \"We describe the UIC-AIHealth4All system for ArchEHR-QA 2026, a shared task on grounded question answering from electronic health records. We participated in Subtasks 2 (evidence identification), 3 (answer generation), and 4 (answer-evidence alignment). For Subtasks 2 and 3, we propose an answer-first pipeline in which the model generates candidate answers citing specific note sentences before clas\\u2026\"}, {\"id\": \"2607.01063v1\", \"title\": \"AutoRestTest at the SBFT 2026 Tool Competition\", \"published\": \"2026-07-01\", \"authors\": [\"Tyler Stennett\", \"Myeongsoo Kim\", \"Saurabh Sinha\", \"Alessandro Orso\"], \"abstract\": \"Large input spaces and complex inter-operation dependencies make black-box REST API testing challenging. AutoRestTest combines a Semantic Property Dependency Graph, multi-agent reinforcement learning, and large language models to intelligently explore large API input spaces. In the SBFT 2026 REST League, AutoRestTest ranked first in all three evaluation categories -- fault detection, overall effic\\u2026\"}, {\"id\": \"2607.20430v1\", \"title\": \"LLM-INSTRUCT at UZH Shared Task 2026: Constraint-Aware Retrieval and Selective Debate for Paragraph-Level Argument Mining\", \"published\": \"2026-05-10\", \"authors\": [\"Phuong Huu Vu Tran\", \"Long Minh Vo\", \"Son Nguyen Minh Le\", \"Hoang Van\"], \"abstract\": \"We present LLM-INSTRUCT, the winning system for the UZH Shared Task at ArgMining 2026 on paragraph-level argument mining in UN and UNESCO resolutions. The task requires paragraph-type classification, prediction of a subset of 141 official tags, and directed relation prediction under a strict JSON schema setting using only open-weight models up to 8B parameters. We frame the task as constrained str\\u2026\"}, {\"id\": \"2609.29633v1\", \"title\": \"TTLab at AlexandriaX-2026: A Fine-Tuned Surface Tagger for Arabic Machine-Translation Error-Span Detection and Classification\", \"published\": \"2026-09-24\", \"authors\": [\"Ali Abusaleh\", \"Bhuvanesh Verma\", \"Alexander Mehler\"], \"abstract\": \"We present TTLab's submission to the AlexandriaX-2026 Subtask~3 on Arabic MT error span detection and classification. Our system frames the task as token-level classification over surface forms, preserving character offsets to ensure exact alignment with the evaluation metric. To handle severe label imbalance, we employ a focal loss with class weighting and dialect-specific decoding thresholds. Am\\u2026\"}, {\"id\": \"2610.32202v1\", \"title\": \"ICASSP 2026 Radar Acoustic Speech Enhancement (RASE) Challenge\", \"published\": \"2026-10-23\", \"authors\": [\"Zhi-Wei Tan\", \"V. G. Reju\", \"Ritesh C. Tewari\", \"Ruotong Ding\", \"Patrick A. Naylor\"], \"abstract\": \"This paper presents the ICASSP 2026 Radar Acoustic Speech Enhancement (RASE) Grand Challenge, the first community challenge dedicated to benchmarking speech enhancement from millimeter-wave (mmWave) radar vibrometry. The challenge targets realistic through-glass sensing scenarios where microphones are ineffective or impractical. We introduce a curated dataset of paired radar and clean speech recor\\u2026\"}, {\"id\": \"2607.03399v1\", \"title\": \"Second MOASEI Competition at AAMAS'2026: A Technical Report\", \"published\": \"2026-07-03\", \"authors\": [\"Ceferino Patino\", \"Tyler J. Billings\", \"Alireza Saleh Abadi\", \"Daniel Redder\", \"Adam Eck\"], \"abstract\": \"We describe the 2026 Methods for Open Agent Systems Evaluation Initiative (MOASEI) Competition, a benchmark event for evaluating multi-agent decision-making under open-system conditions. Building on the inaugural 2025 competition, the 2026 edition retained wildfire fighting, cybersecurity, and ride-sharing domains while adding a bonus wildfire track with frame openness, in which agent equipment st\\u2026\"}, {\"id\": \"2611.09455v1\", \"title\": \"Overview of the ImageCLEFmedical 2026 GANs task: Exploring fingerprint detection, privacy leakage, and synthetic medical image generation\", \"published\": \"2026-11-06\", \"authors\": [\"Alexandra-Georgiana Andrei\", \"Mihai Gabriel Constantin\", \"Mihai Dogariu\", \"Dzmitry Karpenka\", \"Yuri Prokopchuk\"], \"abstract\": \"The 2026 ImageCLEFmedical GANs Task Exploring Fingerprint Detection, Privacy Leakage, and Synthetic Medical Image Generation continues to investigate privacy and security concerns around using patient data to generate synthetic medical images, now in its fourth edition. This edition introduces three complementary subtasks: the first extends prior editions by asking participants to detect which rea\\u2026\"}, {\"id\": \"",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS1AwKEAgUGAI4AUIIdGhpbmtpbmcSDD4gb8iXWvDk9aTBgRoMrt5doXc+NEZYCtdVIjA6ElOleLYNWFooWYZ9HOEVtY1wt3vmqJ8yw3hZ9660fOyY3Eo05JyL3lc6C5gVcosq8Qup3VVxjoHuhh7EBXiBcyNKzmLDVbM8cRA/8aEJL2ijbnwjJe5Lv/ie/zu+V2xF1xzG3z5ITZrN+ZlbSolk5p21/c4VoElILtVt3vLG921VzS4uFGi+q08UmoMZrqVKMbgWvWR+XFZYxlxQO884GEwzNB/BlNOm1K82jz1QNEoxlGG1gmAHdhdK76cLGZpSUmPzrJjRAax6rNoVxBFWgc7ZFhbp0RlfzGk6H1TfI0ugDPVKt5FC/EM23L647c4fKB12SkmojN0FTq9ylAyxklBH7EIKMFg+2p/eM5IOgDlfCQIH/f4QnVStevm+BI8MjldRKTsdKPYXpBcGZuAFlab4P08Et8Ly8Ax6l2WfsJWjhu8vFvd4WGZzNRFniwgh6pIwuOG0GrcSOL6LMohNswbdHsriBQLdr1F/M+bvIDtNB7T5TchdqUqm7suoca9EZki4CcFzEJ2EnJklIbu1CmDX5DnT//rHGo3p5AuaM3C9jbLwVrp3rreVsDNq6e7rT+9n+QhQNz+PZ+1eJLJtndh5WNlXckeyfE7V3WOLM6jX53N1NDJaIiM8Ir3yOCQ3f9S/7+2jTVJVK918y5xqM3ujFqg91oXuvUtm0fXigyCgedw/ctJuwTqtO2hbzTuBSkMiQFKYilGUwq144VythAuDsCnTOSkdz4k1mjjBHlC+2nQjCfh1KjtoLCpqDacWuQZVVpCSOizzR5ujJYFSzbNyRaqamSzxBVS8yw9kRG+4FfC39pIhk4J+mbWFjlCcZR4eCzHv7hOqo929dKOXcgHwjML031jsk8U/4MhWLawxs7Vx0u/VJC1UU8PP3tIbmCfL/vk2dqKznHPhxbg+MrVCiE+SaXv/CfUbL+6Vlwa6Kz2LYfTmwi6EYBA816HTsKsMddhUmFmh3kCp2pjq0DROxtSFvZuPddTHD7KFzQg63jRg+f2xkCbVh+f+5L1dWWuLZIOpeJmd8mITX0WefSjNADZo/J6Y7UNocaC04Z6ACxsKuzk9SByCx+czSwPJJEXDOCugG25FD3koXAheXtUS96hdT2HbmWCRCwGgF9v2YAhEIE2zOd9dtI85J2/cTEC3mdcBWDDXXx378XmrFtpM1I8qzL6BCaiiPYlhC7Mmoerj1fP1Jwt8fCRq6/PIqb3QkibnEyVZaZXZmbiFWxkV2A8+c21lDrqYSX+3DdVagu+/ALXgLk1Yb8/lxtU+6E94CalnmzAgwwTO7cJmD/u2pZa+WwczB0sG4YjAnBf+wYjZgBtS9OTZ8jjR8E8S7PmDuNUWjiLCXiapw9RORvwUTeDNsqL/Qg0kI2EXVs9uRb6/8TNm3qW/HPY5UA/AKtFhEQcvd5FHAmPokSqyfWwt9OLMPtfnYO6jGD5tajKRY7GIXtA6wC0ACNzEIukKSuSecX0LE+asgSMbJi9FiCXwbfgHxMhdP7FxiYBp3VALUOvtOlavqu9Ze9AnoojD2f+eAwo5tHGAoRCqTX08hao2l2bzNaqCiOYpAgqRD1peNNE7ueX1B90+8Gq5S/QEDQEKmyXVxYTlFrIlmUP1dnN1/qAada8VLNuqn1gqvGzNdrb503K+TcM/p0+MvWjH7bpZvff513mAsepstAqBSUw5TGonZCxLVrFfwCGG65jP8HQFqxN3aFSLfX5+CT2b1R8p6B9hEzo+ThEm0RTngEKzf05WiUOcW64Yqcq2ryJVp1bS4zpYw4fPkv+QE7/A4/ht14+MUom4ACDdHD9NloI6v9D2mazi5YL6ZLZs4pkJdVYxGfgb8rz82iUA7t/StnAlkK5+q0Mmh0VvzszmlaSg9oMGgPzW5GXiT0UE9OX0r5ga5d6CGoLlIH2s0s7jmv27CDLNKZTmoTNY1dalNMxrTzeEXsE/AzLncAQhzBq3Dqs4XxuL9Lb/iU3wcc2EHfQRcA7VpQDvkXk/W03YjadWpIawo/nDRqJ+6NF6njTJ9/UkBAeUDRLXIZkPZQtuuBMUpmlvojkmF+V/m2NP//gv2YjutVG6yV6Lr6CKfyAYKwgYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Here's your brief. Part 1 is incomplete because the arXiv tool wouldn't return recent diffusion papers.\n\n**1. Five newest arXiv papers on diffusion models: not found.** The date-sorted search returned unrelated papers (robotics, astrophysics, and so on). The relevance-sorted search returned diffusion papers, but they're older, from 2023\u20132024:\n- 2409.00588, \"Diffusion Policy Policy Optimization\" (Sep 2024), Ren et al.\n- 2402.03701, \"Unified Discrete Diffusion for Categorical Data\" (Feb 2024), Zhao et al.\n- 2402.03687, \"Pard: Permutation-Invariant Autoregressive Diffusion for Graph Generation\" (Feb 2024), Zhao et al.\n- 2312.04410, \"Smooth Diffusion\" (Dec 2023), Guo et al.\n- 2311.15435, \"Functional Diffusion\" (Nov 2023), Zhang & Wonka\n\nThese are not the newest. I can retry with author searches for recent diffusion researchers if you want.\n\n**2. Hacker News, past week (Dec 3\u201310):**\n- Making Diffusion Go Faster (Krea blog, Dec 9): https://www.krea.ai/blog/making-diffusion-go-faster\n- Alibaba Cloud unveils HappyWan, a 45-second native audio-video diffusion model (Dec 6): https://kling3.io/happywan-ai-video-generator\n- Run MiniMax-H3 with Only 4 GB of VRAM (stable-diffusion.cpp wiki, Dec 6): https://github.com/leejet/stable-diffusion.cpp/wiki/Run-MiniMax%E2%80%90H3-with-Only-4-GB-of-VRAM\n- Show HN: Sprite32, open-source diffusion model for 32\u00d732 sprites (Dec 3): https://sprite32.com\n\nI left out \"The Bass Diffusion Model\" (Dec 9). It's about innovation-adoption forecasting, not generative diffusion models.\n\n**3. Most-starred GitHub repo:** ComfyUI, 150,698 stars, https://github.com/Comfy-Org/ComfyUI. It's a node-based GUI and backend for running diffusion models, not a model itself. The main library is huggingface/diffusers, 35,081 stars, https://github.com/huggingface/diffusers.\n\n**4. Wikipedia, \"Diffusion model\":** In machine learning, diffusion models (also called score-based or diffusion-based generative models) are latent variable generative models. They have two parts: a forward diffusion process that gradually adds noise to data, and a reverse sampling process that learns to generate new data resembling the training set. Generation can be viewed as a random walk with drift through the space of possible data, and trained models can be sampled in many ways that trade off efficiency against quality.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

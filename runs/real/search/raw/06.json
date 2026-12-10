@@ -1,0 +1,422 @@
+{
+ "request": "Morning. Quick brief on vector databases before reading group.\n\nNeed four things:\n1. The 5 newest arXiv papers on vector databases. Titles, authors, dates, one-line takeaway each.\n2. Hacker News stories about vector databases from the past week. Titles, points, links.\n3. The most-starred GitHub repo for vector databases. Name, star count, what it does.\n4. A short Wikipedia summary of \"Vector database.\"\n\nKeep it tight. I'm reading this on my phone.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Quick brief on vector databases before reading group.\n\nNeed four things:\n1. The 5 newest arXiv papers on vector databases. Titles, authors, dates, one-line takeaway each.\n2. Hacker News stories about vector databases from the past week. Titles, points, links.\n3. The most-starred GitHub repo for vector databases. Name, star count, what it does.\n4. A short Wikipedia summary of \"Vector database.\"\n\nKeep it tight. I'm reading this on my phone."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS/QQKEAgUGAI4AUIIdGhpbmtpbmcSDI/x07kh54lTGBBVTBoMjKXbtBGw3Wnq8l6dIjDDTRO6edP5NbEjgTV+sMv4lAkBpm1g1Xg8CKmFN7sBHGdGpFEENr0civInno/MKWYqmgQczI7Ob0JrmHRk63pGDkGcjxUouEnqPim91wGFGir7Ls5iopGACwIBotSp9zIYLzOzstUZCaKywgJZ+Wd3HB1ClYOei3HK5Xs1NvXpdruR+P2oAINrJmtIw4FsnWjazME3cLQ3pdp7P/elsoAe8PDAyYI2pwKb1EoDS0oSq/yWtLnp9zAcp845IKP1UYlUxiDrlL4XFo3m3+X54Uuxn0IcPNMeqMq2YW388Kbjh6BdwyMa/sff7i43JW7InsZ21dvxI0/XKpcRGkZruUR1dfW1b6nJcFh3TT3C+TmgrYFv/+C3lTBqz1N/8Jx9KZz9BIQfqmmuEE+V0SJjCLC1hX7OT3g3NVNBKdUb0RlHc6EGvDtwgVAJHFPYFoLSu6sI2uClPCCqWXSW07QSuuiLFWUQIoif9ofnow47r/4Vlwrs3TIS1ct7pN8+/XqlM94gc4MfrbiSFD0HcgTXH2fLmYOboGqAlSwcP9Qc6JgI2lFoZpkNijgnlnkSfNJJCeuborqiinTjia/UPxmrDCPeQqew8D4pGDHRH4N0/YcERQCe3dFooDoen75pNqY4B14qm2j2EaTAaB2RSOJDzdCIKc9US9c5GKAkz3ntfFwJIPCGAtJNcBkJcxJniuq1QNUEYJ4F2nTvatrmLhuzFJeyDsr14Yd8FWNb4rNC+8ki7ObUZoe8pXV/GzeI/BY5RR5vSUK5qiP9wQXRvkDQGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01ErCHHNvSzZoV1GrjkZgqar",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01FSpLyiN3vspk3RhJk74enq",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01QUHi5jnduy6buMYEBL1xbC",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_013Yd6yQiqnKuDVhz8PZrf8k",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01ErCHHNvSzZoV1GrjkZgqar",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01FSpLyiN3vspk3RhJk74enq",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01QUHi5jnduy6buMYEBL1xbC",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_013Yd6yQiqnKuDVhz8PZrf8k",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01YNB9k4SN3p9agkhMTGTF2C",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vector database",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01VWtf2D59ujHCKvFQn1DstB",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vector database",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01BSiw6iZKBLTnGzKfSFfUgu",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vector database",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_013JKu4cPXt7tzRTMxYPAWJL",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Vector database"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01YNB9k4SN3p9agkhMTGTF2C",
+     "content": "[{\"id\": \"2612.15492v1\", \"title\": \"One Wheel Is Enough: Control Strategies for the 3+1 Actuator Architecture Across Small Satellite Mission Profiles\", \"published\": \"2026-12-09\", \"authors\": [\"Niclas Scheuer\", \"Patrick McKeen\", \"Kerri Cahoy\"], \"abstract\": \"Small satellites commonly employ either magnetorquers alone or a full reaction-wheel set for attitude control, leaving intermediate actuator architectures comparatively unexplored. This paper investigates one such architecture, the \\\"3+1\\\" architecture, consisting of three orthogonal magnetorquers and a single variable-speed reaction wheel. Geometric analysis shows that the additional wheel substant\\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15473v1\", \"title\": \"Fast and differentiable integrals over products of Bessel functions for cosmological inference with pylevin\", \"published\": \"2026-12-09\", \"authors\": [\"Robert Reischke\"], \"abstract\": \"We present an update to pylevin that evaluates integrals over products of up to three Bessel functions using Levin's collocation method. Because the method is linear in the integrand, each integral becomes a fixed quadrature rule after the first call. Repeated evaluations on a CPU are two orders of magnitude faster than previously. Via JAX, the exported rules make the integrals differentiable and \\u2026\"}, {\"id\": \"2612.15469v1\", \"title\": \"Supernova emission of neutrinophilic dark fermions: self-consistent cooling bounds from free streaming to trapping\", \"published\": \"2026-12-09\", \"authors\": [\"David Cerde\\u00f1o\", \"Marina Cerme\\u00f1o\", \"Karen Mac\\u00edas C\\u00e1rdenas\"], \"abstract\": \"We present a general method to compute supernova cooling bounds on particles pair-produced from a thermal background, by solving the stationary Boltzmann equation from free streaming to trapping. We apply it to neutrinophilic dark fermions coupled through a $Z'$ vector mediator. For light mediators, dark fermions escape ballistically at the couplings that set the cooling bounds, so no blackbody ap\\u2026\"}, {\"id\": \"2612.15449v1\", \"title\": \"Time-Domain Similarity Search on a Reconfigurable CAM with Latch-Based Top-1 and Fixed-Radius Selection\", \"published\": \"2026-12-09\", \"authors\": [\"Md Mizanur Rahaman Nayan\", \"Azad J Naeemi\"], \"abstract\": \"Similarity search includes pairwise distance computation followed by top candidate selection, is critical in any classification tasks spanning classical machine learning to advanced large language model. In this work, we present an energy efficient, fast and scalable time-domain similarity search engine with three contributions. First, a reconfigurable chunk interconnect supports variable vector d\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01VWtf2D59ujHCKvFQn1DstB",
+     "content": "[{\"id\": \"50822887\", \"title\": \"Show HN: I Benchmarked Grep vs. Serena vs. Semble for Claude Code\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": \"https://github.com/vkuprin/grep-vs-serena-vs-semble\"}, {\"id\": \"50810173\", \"title\": \"Show HN: For anime lovers \\u2013 an anime semantic discovery and recommendation API\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-08\", \"url\": \"https://aarecords.tech/\"}, {\"id\": \"50795289\", \"title\": \"SaaS is not dead. This is what we did for a to-b order\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-07\", \"url\": null}, {\"id\": \"50791995\", \"title\": \"LLMs can natively read and write vector databases\", \"points\": 1, \"comments\": 1, \"created\": \"2026-12-07\", \"url\": \"https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8\"}, {\"id\": \"50789252\", \"title\": \"LLMs can natively read and write vector databases\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-07\", \"url\": \"https://twitter.com/jxmnop/status/2129696948122943677\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01BSiw6iZKBLTnGzKfSFfUgu",
+     "content": "[{\"full_name\": \"redis/redis\", \"stars\": 77992, \"description\": \"For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data structure server, and document and vector query engine.\", \"language\": \"C\", \"updated\": \"2026-12-09\"}, {\"full_name\": \"pathwaycom/serviette\", \"stars\": 58613, \"description\": \"A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. Built on Pathway.\", \"language\": \"Python\", \"updated\": \"2026-11-10\"}, {\"full_name\": \"milvus-io/milvus\", \"stars\": 46845, \"description\": \"Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search\", \"language\": \"Go\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"pingcap/tidb\", \"stars\": 40814, \"description\": \"TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructur\\u2026\", \"language\": \"Go\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"The-Vibe-Company/quivr\", \"stars\": 39682, \"description\": \"An open-source engine that turns continuous content streams into search and monitoring. Durable ingestion, hybrid search, alerts, and plugins for formats, models and business rules.\", \"language\": \"Go\", \"updated\": \"2026-12-10\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_013JKu4cPXt7tzRTMxYPAWJL",
+     "content": "{\"title\": \"Vector database\", \"description\": \"Type of database that uses vectors to represent other data\", \"summary\": \"A vector database, vector store or vector search engine is a database that stores and retrieves embeddings of data in vector space. Vector databases typically implement approximate nearest neighbor algorithms so users can search for records semantically similar to a given input, unlike traditional databases which primarily look up records by exact match. Use-cases for vector databases include similarity search, semantic search, multi-modal search, recommendations engines, object detection, and retrieval-augmented generation (RAG).\", \"url\": \"https://en.wikipedia.org/wiki/Vector_database\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSyAsKEAgUGAI4AUIIdGhpbmtpbmcSDOj3r824lN+mE8RiTRoMmgEbAMa/BfAtphcgIjB4LtY6gvU4pMtRZHyZD47cvo5X0nmofdBhDkfuzFOsBkU4q8iMlD+z0FoFIPCJJzkq5Qr0hgWFajThF+RbrI3ap/qMNa2zKGAFqS5+P3+GMBmU/tJN7tm8Ib6lcDoxrn+p8nkVkxq7lLAlwMd/7Y2hOHk+qizGnYao1ss7PPgGsIpoGroARMItDCGdIQEI0L+MDnnLAUWwIq63flOk1cZmiy4ZaoM+Oe9wLyU8EofNtCfT8x++d8DuyGYopH8ZTALZ5SLYlZSVuLsgliHua9GU1G7yPtU4f4Lo0OPpL9g3N8F9Yg1KxeToO7I5ZL6zWdjZC9uOj7yKIck0b9P7Xqnpfho1A56l5Ea7iGrbpksXNC5if4ayOW5zTh6r4CaRhWbOu38NlxadnHzjZ0paApaR269TaPaLUvzATtykdcHGuC3/q3czQVuqq4hKFWqcSuYrHAfieHbRdC1VD7WEw/kCkooMpmxiZalF06DORdLSg0Fb0H3r+zPG+iA60JMOp5jHZmBnKsrGEKZN4btdRxat6qknYRlHAkOzI7uKSOpE9/Z7cS9gcqk93izznjmYCpGTlQbDqjeeIB4mn6s7klqBIDC8vfghwKb03CUBCU3eWHa6rzteqpDyZSij6UyDfV6ovbNWBjT954+r0dVZspT6FyVM3miiJ04kdwenkC7Np8wIuBXfGnydnJ/TQkcXqRSjgXuv/lC57Pk75BTIVujG18zXRmFqBf8oLrmPSSEGmSjvsIMFEWoSzUM2S1wJQ133SL39cfmEyEfDUnfVKm+AlNbv2iE/5HdVFZtunVY1txrFuiyrP/xLBTIL/yvIr3EUKdtJ58cYefxFjBO4e6NvccJSLiIWrz8zj2yrAz8DW9OncnJ3uSkSbjksV/oZ/ffFyCSEV0Ah1aN87MU+fnTshHv+ZF4vsw0Sh92mFzplfBT/dbVkwJd9ImbIPRiiiPZD5gwGjm0plIQfKfWjAX2nHMeespksR2JhAetVrp1JYD978nprJ2lq7lG/THPbJdhK1Od655UnjrpZcgOa1fpSVYHBkjQpBkwreSB/nLDDvJWtxxxhpkQpcTVmv7hBrvu9iu3Pv5giNbcAQ1OBzVH55qoM/JZbiAaOIDMaDBxYV/3K31btDIWizsDqSRYgLvGkIfrnsAX6Cd2Yh5olJUWyjpS+ELIQ33Nu8KpE8/eYeF8zsncHId141o9txGvgU8ldEIzVO1zPAA4uJ1bI6CqNc6mwGITSbhB1Wb5Wc118im+HKh3cNhHJrDgj1uwc80a6kgsFsGBSq0jvLZ0f5pq2ig1mzv0USrgYXQMijzBHoZsTYv9JS2ByCD+hf78GhLhQNOKPXq6mtoOoWPDl+2TiVmWRTtJ3GZzMbCowncrs5eUYkSJyZ6cVcwB7XVHhKUUKYqVUcDiYPQpeSb6Wz1J5GUa2Wh8swbb3/bB+Wgy/gWhoJA6/L7Oa11ryeIBaH2ulmvQy/63zCYBa4pFwUSynJi8eP5RRB5lPst3DudguMUpOkVrFYx+iEkHhG/oHd2/uRvzhDolS7Ed25ZB+anp2AvjmrPy57o/BX9iGnzVZBUwr/q+nxtcnQ82jvAFIeP1FOgTSp7Bs9IKKjwhHzwJJjeCLPgQR5ZHWQbdtMyV5po3uIDFOkJ5fq0CA9+o62g1QCFJdnRFCkLNt6u4i4/Q3dLpyUZm8VUun386JnoZhpRcnN47oj9Ul0ROwfM6XYWUSsiZfpeUwNITJlwmzhQ5fbhf+Jaw03Z8Gph3hi1PfOTjHPRoro2qUouFYC0BWBFomL3U3KQUrEqmZWrfXlrI7e/OsxWHvkB5WMj8ztm975TbLKPeRYcoPP01NcSO6Xz3t9vafHEk+zXcP+WBaDn6DOFsUUbnMf1IRZDDYLY/e8/oWqBKxq6j1GAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01HE1i3qyiZ8aow6BxLFfJYG",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "approximate nearest neighbor search vector database indexing",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01EmbPuGRpbz83GuDaD5N36d",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vector database",
+      "since_days": 7,
+      "limit": 15,
+      "tags": "story"
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01HE1i3qyiZ8aow6BxLFfJYG",
+     "content": "[{\"id\": \"2612.15492v1\", \"title\": \"One Wheel Is Enough: Control Strategies for the 3+1 Actuator Architecture Across Small Satellite Mission Profiles\", \"published\": \"2026-12-09\", \"authors\": [\"Niclas Scheuer\", \"Patrick McKeen\", \"Kerri Cahoy\"], \"abstract\": \"Small satellites commonly employ either magnetorquers alone or a full reaction-wheel set for attitude control, leaving intermediate actuator architectures comparatively unexplored. This paper investigates one such architecture, the \\\"3+1\\\" architecture, consisting of three orthogonal magnetorquers and a single variable-speed reaction wheel. Geometric analysis shows that the additional wheel substant\\u2026\"}, {\"id\": \"2612.15484v1\", \"title\": \"Strong edge coloring of bipartite graphs with restricted Ore-degree\", \"published\": \"2026-12-09\", \"authors\": [\"Eshal Adnan\", \"Runze Wang\"], \"abstract\": \"In a strong edge coloring, any two edges that are incident or joined by a third edge receive distinct colors. The Ore-degree of a graph is the maximum sum of the degrees of the endpoints of an edge. We conjecture that every bipartite graph of Ore-degree $\\u03b8$ admits a strong edge coloring with at most $\\\\lfloor\\\\frac{\\u03b8^2}{4}\\\\rfloor$ colors. We prove the conjecture fractionally and asymptotically; the \\u2026\"}, {\"id\": \"2612.15483v1\", \"title\": \"Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC\", \"published\": \"2026-12-09\", \"authors\": [\"Marshall Ball\", \"Vladimir Podolskii\", \"Morgan Prior\"], \"abstract\": \"We prove that every function $f:\\\\{0,1\\\\}^n\\\\to\\\\{0,1\\\\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\\\\log n)}$. Such protocols are also known as decomposable randomized encodings (DRE) or information-theoretic garbling schemes (Ishai and Kushilevitz, 2002; Applebaum, 2017). The previous general b\\u2026\"}, {\"id\": \"2612.15482v1\", \"title\": \"Learning to Reason over Long-Horizon Personal Visual Data\", \"published\": \"2026-12-09\", \"authors\": [\"Thao Nguyen\", \"Viet Nguyen\", \"Krishna Kumar Singh\", \"Eli Shechtman\", \"Alexei A. Efros\"], \"abstract\": \"Personal AI agents are gaining popularity, aiming to understand users' context and then act on their behalf, primarily through text-based interactions with users. Yet much of users' data and insights is multimodal, accumulated over years across their smart devices (e.g., photos, screenshots, videos, and slides). As a result, many user requests may involve reasoning over long-horizon multimodal per\\u2026\"}, {\"id\": \"2612.15481v1\", \"title\": \"An Excess of Gaia Giant Planets in Systems of Small Inner Planets\", \"published\": \"2026-12-09\", \"authors\": [\"Caleb Lammers\", \"Juan I. Espinoza-Retamal\", \"Joshua N. Winn\"], \"abstract\": \"Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates aroun\\u2026\"}, {\"id\": \"2612.15478v1\", \"title\": \"Dark Matter Direct-Detection Experiments as Gravitational-Wave Telescopes at X-Ray Frequencies\", \"published\": \"2026-12-09\", \"authors\": [\"Pablo Figueroa\", \"Camilo Garc\\u00eda-Cely\", \"Giacomo Landini\"], \"abstract\": \"We propose a new strategy for probing high-frequency gravitational waves (GWs) through their conversion into electromagnetic radiation in the microscopic electric fields of atoms, opening the possibility of using dark matter direct-detection experiments as GW telescopes. We derive the conversion cross section in atomic targets and show that the conversion in crystals is coherent when the Bragg con\\u2026\"}, {\"id\": \"2612.15473v1\", \"title\": \"Fast and differentiable integrals over products of Bessel functions for cosmological inference with pylevin\", \"published\": \"2026-12-09\", \"authors\": [\"Robert Reischke\"], \"abstract\": \"We present an update to pylevin that evaluates integrals over products of up to three Bessel functions using Levin's collocation method. Because the method is linear in the integrand, each integral becomes a fixed quadrature rule after the first call. Repeated evaluations on a CPU are two orders of magnitude faster than previously. Via JAX, the exported rules make the integrals differentiable and \\u2026\"}, {\"id\": \"2612.15472v1\", \"title\": \"A deterministic $2$-approximation via linear programming for directed feedback vertex sets in tournaments\", \"published\": \"2026-12-09\", \"authors\": [\"Ebrahim Ghorbani\", \"Matthias Mnich\"], \"abstract\": \"We give a deterministic $2$-approximation algorithm for the node-weighted Directed Feedback Vertex Set problem in tournaments, with run time $O(n^{701})$ (suppressing factors polynomial in the encoding length of the weights). Our approach combines linear programming and dynamic programming. We derive new valid inequalities for variables indexed by nodes and pairs of nodes, using the analysis of th\\u2026\"}, {\"id\": \"2612.15471v1\", \"title\": \"Optical spectropolarimetry of two $\\u03b3$-ray-emitting narrow-line Seyfert 1 galaxies: A probe of broad-line region geometry\", \"published\": \"2026-12-09\", \"authors\": [\"Bhoomika Rajput\", \"Walter Max-Moerbeck\", \"Roberto J. Assef\", \"Paolo Goldoni\", \"C. S. Stalin\"], \"abstract\": \"The discovery of $\\u03b3$-ray-emitting narrow-line Seyfert 1 ($\\u03b3$-NLSy1) galaxies by Fermi challenged the conventional picture of relativistic jet formation in AGN. A key unresolved issue is whether their comparatively low virial black hole masses are intrinsic or affected by broad-line region (BLR) geometry and orientation. In this work, we present optical spectropolarimetric observations of two $\\u03b3$-N\\u2026\"}, {\"id\": \"2612.15469v1\", \"title\": \"Supernova emission of neutrinophilic dark fermions: self-consistent cooling bounds from free streaming to trapping\", \"published\": \"",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01EmbPuGRpbz83GuDaD5N36d",
+     "content": "[{\"id\": \"50822887\", \"title\": \"Show HN: I Benchmarked Grep vs. Serena vs. Semble for Claude Code\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": \"https://github.com/vkuprin/grep-vs-serena-vs-semble\"}, {\"id\": \"50810173\", \"title\": \"Show HN: For anime lovers \\u2013 an anime semantic discovery and recommendation API\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-08\", \"url\": \"https://aarecords.tech/\"}, {\"id\": \"50795289\", \"title\": \"SaaS is not dead. This is what we did for a to-b order\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-07\", \"url\": null}, {\"id\": \"50791995\", \"title\": \"LLMs can natively read and write vector databases\", \"points\": 1, \"comments\": 1, \"created\": \"2026-12-07\", \"url\": \"https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8\"}, {\"id\": \"50789252\", \"title\": \"LLMs can natively read and write vector databases\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-07\", \"url\": \"https://twitter.com/jxmnop/status/2129696948122943677\"}, {\"id\": \"50751206\", \"title\": \"Show HN: OSS Lakeserve, subsecond SQL on the Iceberg tables you have\", \"points\": 4, \"comments\": 0, \"created\": \"2026-12-03\", \"url\": \"https://github.com/contrastdata/lakeserve\"}, {\"id\": \"50747164\", \"title\": \"Show HN: I made a vector database that runs on an ESP32\", \"points\": 1, \"comments\": 1, \"created\": \"2026-12-03\", \"url\": \"https://github.com/beginner-jhj/livero\"}]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQShQgKEAgUGAI4AUIIdGhpbmtpbmcSDCnrhJh2sB3l5qXVjRoM6vIcf3vNbXcH0tZoIjC/Ba5zH/Gb/N6Qc4uFqH7/syS8sMIP88sssaN7XmWZRqNxoxgrmIJu7xYAESufkeMqogdCV4ISBiEXwpHsNsmQFVB46UOBIYX8Qvr8BQiANbwfXGLZwIMDmbEOhxyyLRIhxldXdIc7fDEswnwATIisb3WkPpHxfNECKvkgbks4PSN/ZYrOqhUZ3FcSucQORZmsxxU3GKy7J2YsB0zbxFEuCT/fMzK01rodqtH8J3OnOwl+nzCi5fFFjv5bEDM+4jmcfb+Xxcu4irr9psZUXm4FMo+yqM0CYT+abBWlN0Q3kQLKjpNpPXYR33/yQFBoEVNsLTQ/uO5TVcQaDZCmS+uuHJUdFn4M1VUEPd+Kos+vLtB6yf6MxIPryDfH/AAhTe6EqiGqgloyY7aHkASo3Y97SBLikuZljgoF/mB5zdS4uOJlevSSoz6aZPl08IJhZKFr5ghqvr7IAu59nKgwinp55rpl5oreRjC0VYREYuLnFtuTl50wH7ycKGt+E5Adl0zfu0SireWTv5rXzPWItFc7/4dK+nk1dZ5QaxceMhyj8feYRQWzhn2kwvHxp1UFxYq+uQPTZbUZDNNyspm1W4HpI2Ko+paVh99EKvfTguF2Gmak8XJHheEMIyY9Q/fr9uRf69AopKvf5uvJTGgcx1wHVtjwErZ57Ji0oBCPHnTXrgnVVv7qQ67cELq68MlMBX+HCKnIYdudZPyN20ZTm4hNdFpwBTSCphB2c8VvfAZAq/FfmMW+vMby7C6w5+1pzh9EsQxA3thiMWnTn3ek3ONLAC7vyYARQhpen3sLlZIwoLHLrrzgK4bY3WIPcqN57pCzwZdly8WoJ8BmNMVR8EJ7daruvchNR9fWYcT0MrDboz3BkA4vVDJigaOFpYqOS3THd7QWmAM506jsnajEwWJZtSDWHKD+pFO/2ryyp5ZxVomtmKbiE3BIFxnFzZkDWrHs9uKF/5+zcpW2dXNXslUXDQzglo7kBhMwsiT9Ol/zDjxNb0goQCn9RMLIxDc7p7/pBtYRWDvtsb5/wqur+jvD3OGIIOQ0C+jcuoGfVXvpSnB4SYzz67/McmUsociV4fMca+9y8JW60KY32l0S40k/+SRtm36a6z52EGXdk6E6Sue/mzMK8icfIcn3yCgSJZ/r9fzE13oGk0IQhmDT4xL6FXTqtwRPUPk8X6U13ipPjVS/HrOFbNCGb/haBMQp3QW8yFSJaxZYNPfzHS5YhABfSce97Zeojx/oBPfBicPa4WgEpdxmSsd0jaDbJplvkUTE7YDf19mMPWstAFCdy5LoAmHa18IYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01HaQiQyxFkVdPgj8crG4kme",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "category": "cs.DB",
+      "max_results": 15
+     },
+     "name": "arxiv_list_recent",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01KPthGM9MZs4SFqJCa5pMzD",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "category": "cs.IR",
+      "max_results": 15
+     },
+     "name": "arxiv_list_recent",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01HaQiQyxFkVdPgj8crG4kme",
+     "content": "[{\"id\": \"2612.15333v1\", \"title\": \"Multiplicity Amnesia and Paralysis in LLM Data Agents\", \"published\": \"2026-12-09\", \"authors\": [\"Peter S. Eldridge\", \"Mateusz Faltyn\", \"Minh Nguyen\"], \"abstract\": \"LLM agents with SQL access to data warehouses test many subgroup hypotheses and report the most striking. We study two failure modes: unassisted agents lost count of their tests and reported noise (multiplicity amnesia), while some prompted to be rigorous over-corrected and reported almost nothing (multiplicity paralysis). We compare a statistician prompt, stratified statistics, and SignalGuard, a\\u2026\"}, {\"id\": \"2612.14916v1\", \"title\": \"GEM: Revisiting GPU-Accelerated Edge-Centric Subgraph Matching on Large Graphs\", \"published\": \"2026-12-09\", \"authors\": [\"Chengxiu Zheng\", \"Yu Gu\", \"Zhigang Wang\", \"Jianpeng Wei\", \"Ge Yu\"], \"abstract\": \"Subgraph matching is a fundamental graph analytic operation with numerous applications. GPUs offer massive parallelism to accelerate this NP-hard problem. Recent efforts adopt DFS-based implementations to mitigate memory bottlenecks, but at the cost of underutilizing GPU resources. Our investigation reveals that real-world query graphs typically contain only a few vertices and edges, mbaking memor\\u2026\"}, {\"id\": \"2612.14076v1\", \"title\": \"Evaluating Vector Search at Fixed Retrieval Quality: A Cross-Architecture CPU Benchmark of ANN Libraries\", \"published\": \"2026-12-08\", \"authors\": [\"Marko Sladojevic\", \"Marko Arsenovi\\u0107\"], \"abstract\": \"Approximate nearest-neighbour indexes are usually compared at a recall target, although applications see the retrieval quality of the final ranking; on code search, recall misjudged that quality in both directions (exploratory). We therefore hold each system to its fastest configuration that keeps 99% of exact-search MRR@10 or nDCG@10 on development queries by a bootstrap lower bound, frozen befor\\u2026\"}, {\"id\": \"2612.13860v1\", \"title\": \"Balancing Performance and Memory: Investigating Compression Trade-offs for Stream Aggregates\", \"published\": \"2026-12-08\", \"authors\": [\"Yi Liu\", \"Jingyu Liu\", \"Vincenzo Gulisano\"], \"abstract\": \"Stream Aggregates are crucial in distributed data analysis applications that summarize sensor data into valuable insights. Stream Processing Engines can deploy stream Aggregates across the edge-to-cloud spectrum. The heterogeneous hardware of said spectrum, though, introduces a need for optimizing performance and memory consumption trade-offs. For stream Aggregates, state-of-the-art approaches can\\u2026\"}, {\"id\": \"2612.13274v1\", \"title\": \"Agentic Parsing: Reading CSV Files the Way Humans Do\", \"published\": \"2026-12-08\", \"authors\": [\"Luisa Neubauer\", \"Robin Sternberg\", \"Jan Kossmann\", \"Mihail Stoian\", \"Andreas Zimmerer\"], \"abstract\": \"CSV parsing typically works as follows: infer a dialect, identify a header, and decode records. However, real-world CSV files routinely violate the structural assumptions underlying this abstraction. Metadata blocks, hierarchical headers, schema drift, footnotes, and combinations of these errors break the CSV structure and lead to semantically incorrect tables. We therefore re-envision CSV parsing\\u2026\"}, {\"id\": \"2612.12994v1\", \"title\": \"PDG: A Power-Decoupled Graph Index for High-Dimensional Reverse k-Nearest Neighbor Search\", \"published\": \"2026-12-08\", \"authors\": [\"Siyuan Liang\", \"Rong-Hua Li\", \"Qiangqiang Dai\", \"Hongchao Qin\", \"Guoren Wang\"], \"abstract\": \"Reverse $k$-nearest neighbor (R$k$NN) search retrieves all database objects for which a query $q$ lies among their $k$ nearest neighbors. Existing high-dimensional hybrid indexes rely on indirect original-space navigation and materialized reverse-neighbor lists, incurring substantial persistent memory and maintenance costs. In this paper, we investigate metric-topology decoupling for varying-$k$ R\\u2026\"}, {\"id\": \"2612.12964v1\", \"title\": \"Vertex Participation Privacy: Edge-Decoupled Node Protection\", \"published\": \"2026-12-08\", \"authors\": [\"Nicholas D'Silva\", \"Surya Nepal\", \"Salil S. Kanhere\"], \"abstract\": \"Graph-structured data provide a powerful representation of entities and their relationships, but collecting, analysing, and releasing them raises significant privacy concerns. Differential Privacy (DP) is a framework for addressing these concerns and is typically instantiated on graphs as Edge-DP, which protects edges, or Node-DP, which protects vertices and all incident edges. While utility prese\\u2026\"}, {\"id\": \"2612.12789v1\", \"title\": \"XnYGZip: GPU-Native Spatial Coding for Error-Bounded Point Cloud Compression\", \"published\": \"2026-12-08\", \"authors\": [\"Youyuan Liu\", \"Ruoyu Li\", \"Longtao Zhang\", \"Bo Jiang\", \"Taolue Yang\"], \"abstract\": \"GPU-accelerated scientific simulations produce massive particle datasets in device memory, making data movement and storage major output bottlenecks. CPU compression requires transferring raw coordinates to the host, while GPU-native compression often uses small, independent chunks that fragment spatial redundancy. We present XnYGZip, a GPU-native, error-bounded compressor that co-designs spatial \\u2026\"}, {\"id\": \"2612.12705v1\", \"title\": \"Combining Sequence Alignments and Protein Embeddings Before Clustering: a Species-Aware Graph Reweighting\", \"published\": \"2026-12-08\", \"authors\": [\"Defne Ozguven\", \"Mathilde Carpentier\", \"St{\\u00e9}phane Gan\\u00e7arski\", \"Lucie Bittner\", \"Hubert Naacke\"], \"abstract\": \"Identifying protein functions is essential for discovering new drug targets, understanding disease mechanisms, and explaining the biogeochemical roles of organisms in their environments. Since experimental characterisation cannot keep pace with sequencing, functions are mostly inferred by grouping similar proteins and transferring known functions to the unannotated members of each group. Standard \\u2026\"}, {\"id\": \"2612.12564v1\", \"title\": \"LLM Memory After Source Revocation: Claim Persistence and Targeted Invalidation in RAG\", \"published\": \"2026-12-08\", \"authors\": [\"Chuhong Xu\", \"Bo Su\", ",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01KPthGM9MZs4SFqJCa5pMzD",
+     "content": "[{\"id\": \"2612.15364v1\", \"title\": \"DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation\", \"published\": \"2026-12-09\", \"authors\": [\"Renugadevi N\", \"Vignesh Kumar Kembu\", \"Antonino Nocera\", \"Mitul Bhavesh Sheth\", \"Vinod P\"], \"abstract\": \"Large Language Models (LLMs) Retrieval-Augmented Generation (RAG) grounds LLMs in domain-specific knowledge bases, but introduces severe security vulnerabilities along the document supply chain. Existing security studies often evaluate isolated attack techniques, rely on rigid binary metrics, or assume unrealistic privileges such as access to model weights or pipeline code. To address these limita\\u2026\"}, {\"id\": \"2612.15137v1\", \"title\": \"Atlas-Patent: Developing a High-Fidelity Search Agent for Patent Practice\", \"published\": \"2026-12-09\", \"authors\": [\"Inhyuk Cho\", \"Ji Yong Cho\", \"Sungik Choi\", \"Jaeyeon Kihm\", \"Geon-Hyeong Kim\"], \"abstract\": \"We introduce Atlas-Patent, a high-fidelity agentic search system that we developed and deployed to support complex, constraint-driven searches in patent practice. Here, fidelity goes beyond conventional retrieval precision: it refers to faithful adherence to user-specified constraints, judgments grounded in the original source text, and verifiable supporting evidence. In this report, we trace the \\u2026\"}, {\"id\": \"2612.15128v1\", \"title\": \"Learning-Free Attribute Hypergraphs for Relational Retrieval\", \"published\": \"2026-12-09\", \"authors\": [\"Tsuyoshi Yamashita\", \"Andrew Shin\", \"Kunitake Kaneko\"], \"abstract\": \"Graph neural networks (GNNs) are the default for relational retrieval, such as prior-art search and recommendation, but they need labeled training data and retraining whenever the data change. We study a learning-free alternative. Items are vertices of a hypergraph whose hyperedges are shared attribute values or interactions -- terms, classification codes, applicants, past citations, readers, tags\\u2026\"}, {\"id\": \"2612.15097v1\", \"title\": \"WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales\", \"published\": \"2026-12-09\", \"authors\": [\"Junjie Zhou\", \"Ke Mei\", \"Lei Li\", \"Tianyi Wang\", \"Qijie Wei\"], \"abstract\": \"In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales. The family spans model sizes from 0.9B to 35B-A3B with flexible output dimensions and supports text, images, visual documents, standalone audio, and native audio--visual videos alongside arbitrarily interleaved inputs. All va\\u2026\"}, {\"id\": \"2612.14861v1\", \"title\": \"SpreadRAG: Evidence Spread as a Difficulty Axis for Multi-Evidence Retrieval\", \"published\": \"2026-12-09\", \"authors\": [\"Sahngmin Yoo\", \"Sehyun Kwon\"], \"abstract\": \"Multi-hop retrieval-augmented generation requires retrieving complementary passages within a limited top-K budget. A single-vector dense retriever ranks all passages from one query direction, even when the required evidence lies far apart in embedding space. We quantify this dispersion using evidence spread, the minimum angular radius of a spherical cap enclosing the gold-passage embeddings for a \\u2026\"}, {\"id\": \"2612.14821v1\", \"title\": \"LoRA Scope: Semantic Change Probing for LoRA Search and Evaluation\", \"published\": \"2026-12-09\", \"authors\": [\"Yuanhe Guo\", \"Yunkai Ji\", \"Ninghao Lu\", \"Liuyang Bai\", \"Haoming Liu\"], \"abstract\": \"The rapid growth of LoRA adapters for text-to-image diffusion models has made them difficult to understand, evaluate, and search beyond thumbnails and accompanying documentation. We introduce LoRA Scope, a framework that represents each LoRA by what it changes: the CLIP-space difference between matched base and LoRA-adapted generations. It connects three complementary components via diagnostic pro\\u2026\"}, {\"id\": \"2612.14742v1\", \"title\": \"GRIPS: Evidence-grounded RAG for Sustainable Public Procurement\", \"published\": \"2026-12-09\", \"authors\": [\"Yingqiang Gao\", \"Niklas Schmidt\", \"Luca Rolshoven\", \"Veton Matoshi\", \"Jeremy Austin Jan\"], \"abstract\": \"Sustainable public procurement requires evidence-based sustainability criteria, yet drafting them remains manual, time-consuming, and difficult to standardize across groups of goods and services. We present GRIPS (Grounded Retrieval In Procurement Sustainability), an accessible retrieval-augmented generation framework that assists procurement experts in drafting criteria grounded in authoritative \\u2026\"}, {\"id\": \"2612.14596v1\", \"title\": \"Geometric Signatures of Compounding Error in Sequential Recommendation\", \"published\": \"2026-12-09\", \"authors\": [\"Pervez Shaik\"], \"abstract\": \"When sequential recommenders feed their predictions back into the input history, an initial ranking error can affect subsequent recommendations. We study how this error propagation changes the geometry of the model's hidden states. By replacing items in observed user sequences with counterfactual alternatives, we compare continuations that return to the observed sequence with those generated autor\\u2026\"}, {\"id\": \"2612.14567v1\", \"title\": \"FLEKHS: Flexible Knowledge Harvesting with Human-in-the-Loop for Clinical Applications\", \"published\": \"2026-12-09\", \"authors\": [\"Jyotishka Das\", \"Francesca Bugiotti\", \"Paul-Henry Courn{\\u00e8}de\"], \"abstract\": \"We present FLEKHS, which harvests a knowledge base for clinical trial applications inside a MongoDB database without a large language model. Sensitive data never leave the server, and humans keep oversight, as clinical settings require. From collections that are flat, partly nested or fully nested, FLEKHS infers containment and associative relationships through heuristics and semantic similarity, \\u2026\"}, {\"id\": \"2612.14550v1\", \"title\": \"ALEX: Adaptive Legal RAG via Complexity-Aware Routing and Coherence-Driven Evidence Optimization\", \"published\": \"2026-12-09\", \"authors\": [\"Shiyuan Liu\", \"Ao Sun\", \"Beibei Hu\", \"Xiaoyang Wang\", \"Ying Zhang\"], \"abstract\": \"Legal retrieval-a",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01YbwskvsrsizhV41zeMgmsm",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vector search benchmark embeddings index",
+      "max_results": 10,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01YbwskvsrsizhV41zeMgmsm",
+     "content": "[{\"id\": \"2612.15492v1\", \"title\": \"One Wheel Is Enough: Control Strategies for the 3+1 Actuator Architecture Across Small Satellite Mission Profiles\", \"published\": \"2026-12-09\", \"authors\": [\"Niclas Scheuer\", \"Patrick McKeen\", \"Kerri Cahoy\"], \"abstract\": \"Small satellites commonly employ either magnetorquers alone or a full reaction-wheel set for attitude control, leaving intermediate actuator architectures comparatively unexplored. This paper investigates one such architecture, the \\\"3+1\\\" architecture, consisting of three orthogonal magnetorquers and a single variable-speed reaction wheel. Geometric analysis shows that the additional wheel substant\\u2026\"}, {\"id\": \"2612.15487v1\", \"title\": \"AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim\", \"published\": \"2026-12-09\", \"authors\": [\"Congrong Xu\", \"Siyuan Bian\", \"Jun Gao\"], \"abstract\": \"Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In\\u2026\"}, {\"id\": \"2612.15485v1\", \"title\": \"DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion\", \"published\": \"2026-12-09\", \"authors\": [\"Yeji Choi\", \"Paul Hyunbin Cho\", \"Claire Kim\", \"Jaewon Min\", \"Jin Hyeon Kim\"], \"abstract\": \"Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors with\\u2026\"}, {\"id\": \"2612.15482v1\", \"title\": \"Learning to Reason over Long-Horizon Personal Visual Data\", \"published\": \"2026-12-09\", \"authors\": [\"Thao Nguyen\", \"Viet Nguyen\", \"Krishna Kumar Singh\", \"Eli Shechtman\", \"Alexei A. Efros\"], \"abstract\": \"Personal AI agents are gaining popularity, aiming to understand users' context and then act on their behalf, primarily through text-based interactions with users. Yet much of users' data and insights is multimodal, accumulated over years across their smart devices (e.g., photos, screenshots, videos, and slides). As a result, many user requests may involve reasoning over long-horizon multimodal per\\u2026\"}, {\"id\": \"2612.15481v1\", \"title\": \"An Excess of Gaia Giant Planets in Systems of Small Inner Planets\", \"published\": \"2026-12-09\", \"authors\": [\"Caleb Lammers\", \"Juan I. Espinoza-Retamal\", \"Joshua N. Winn\"], \"abstract\": \"Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates aroun\\u2026\"}, {\"id\": \"2612.15479v1\", \"title\": \"RobotArena$\\\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring\", \"published\": \"2026-12-09\", \"authors\": [\"Pang-Chi Lo\", \"Kashu Yamazaki\", \"Yash Jangir\", \"Brian Yang\", \"Yidi Zhang\"], \"abstract\": \"Evaluating robot policies at scale remains a fundamental bottleneck: real-world testing is costly and difficult to reproduce, while simulation benchmarks require substantial environment engineering and manually designed task evaluators. We introduce RobotArena$\\\\infty$ 360, a framework for scalable, simulation-native evaluation of robot policies. Given a single image of a real manipulation environm\\u2026\"}, {\"id\": \"2612.15478v1\", \"title\": \"Dark Matter Direct-Detection Experiments as Gravitational-Wave Telescopes at X-Ray Frequencies\", \"published\": \"2026-12-09\", \"authors\": [\"Pablo Figueroa\", \"Camilo Garc\\u00eda-Cely\", \"Giacomo Landini\"], \"abstract\": \"We propose a new strategy for probing high-frequency gravitational waves (GWs) through their conversion into electromagnetic radiation in the microscopic electric fields of atoms, opening the possibility of using dark matter direct-detection experiments as GW telescopes. We derive the conversion cross section in atomic targets and show that the conversion in crystals is coherent when the Bragg con\\u2026\"}, {\"id\": \"2612.15475v1\", \"title\": \"CLEER-Text: An Empirical Framework for Estimating Closed-Model Inference Energy from Pruned Proxies\", \"published\": \"2026-12-09\", \"authors\": [\"Nidhal Jegham\", \"Chan Young Koh\", \"Boris Gamazaychikov\", \"Sasha Luccioni\"], \"abstract\": \"As the usage of artificial intelligence (AI) models grows, it becomes crucial to quantify and track their ensuing environmental impacts. The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to estimate the energy consumption of closed AI models, expressed as a mean and standard deviation, for both prefill and output tokens. It is based on the following four-stage process: 1) Te\\u2026\"}, {\"id\": \"2612.15473v1\", \"title\": \"Fast and differentiable integrals over products of Bessel functions for cosmological inference with pylevin\", \"published\": \"2026-12-09\", \"authors\": [\"Robert Reischke\"], \"abstract\": \"We present an update to pylevin that evaluates integrals over products of up to three Bessel functions using Levin's collocation method. Because the method is linear in the integrand, each integral becomes a fixed quadrature rule after the first call. Repeated evaluations on a CPU are two orders of magnitude faster than previously. Via JAX, the exported rules make the integrals differentiable and \\u2026\"}, {\"id\": \"2612.15472v1\", \"title\": \"A deterministic $2$-approximation via linear programming for directed feedback vertex sets in tournaments\", \"published\": \"2026-12-09\", ",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSvAsKEAgUGAI4AUIIdGhpbmtpbmcSDKBeXdGwri7ovhmN9xoMkIHizOasIBoyouclIjCsEwEScMdUYP2ifQs1XGUnKMK7IEPf7RAHsDvY6y5DlyKJ5VJv2lPZfm1dhtBfNJgq2QrLsJ3jgb4ap5R6pTnxkPwjs++bMyXVVPyvfyHQEtjHlUtkYsUu/DN010SRmljNfWv2E+IztaXL2+l56F5AOM9r5trMmXvMSa+9vrNvbwbT6U0VEl/lwUa+KXeeV4qCQYTfFWl+IiG7UFAzXb5NdV0jZL9tM1NtyaF5pQtd0A40Mj4BCUBM6WzXd2pASnSSmQx4BnA6P08Sr1Na98mvHHgeX7R77k7VCBopTcWkf96KcmASqiIrkAylhpacdprTjBjB7IFOL7czHh9LXLpnoOlaHsb8iTIpZnPprSz2Vos8Xle+0t5WGn6Wn4C7cLdxYsscyUA9nOrCpRx0r6vdS7zqZb684pko4cZgGwH32QJJ0Hhi/XSIuL0Twna3USU0NrRy7o1CeAAtJTSW9ICLmBOgmw10ZbYbC9VH9BfYSksCvucIZxG00UIU0zC3jESYruL6gLAnrvmk5sLbOiLOrnLaTWVkNuzdr7odrJ8dGELMtTBADBZckht0sgKhpTxxLAOx/KjncSxTMsavzIK+ObuFOIk+GwSFSLKv6zp4rLjxtQASYrNeB9iNPThW1smQ2e+3Dx5eK2wvrCpcy0Rc1rONYSG/EV3YcKTAu5VmmJrc8EyogUP/pPEIEACKWwsamuUeLEb1LkYPbrBnCjwURsJMx4ARz9Edy3D7Mk5sKT1pPvobUwOpREYMecte2sL/pRKrM8gBzJjcMRxjVvFgsBBZtXxE2U4UrCrsBAjbBQr3mHuQZVJnQyalEDkXry59iN6rvnUNk9ePQ1ciIobrpB6DtiOKJ44BovqdW+68MFFh3vOPNgIemgjkueJh6Totdb26egD5t4+QedmHsK78yn7oLQZ/4c6u4hdhTx+Tt9Voq069V5wJSkAS67hxx+fyMwlCJZ/kmS1kFIDj0QTPOlaEol90JPi3QPuSQ44ubpvPN1FZr+XOX6Q/FJhJLGhnEKTUfZOo8kMrCUZWS/oAxN5iJx67a0bLAT5l52G5YUEy3qNy0XZvNpdQwrd46S/iFi5vc/HKW3JOA8yJnmS8qp5gIyUaUdeJLkZRElX15VbcGR92qLPUkHUye44TsM2lpnzZmzxa+aL17eun4TEm7L01a1HyWSHEwt7AR2gaYQ3vQZyv+LpTDyctzxfDj80/U7lUIyn4H2E4sKKX9R85mq8HV9p6MNIv03xD9W76OuIKp5l3M+SqbZ3glQ5tuynQNSVxfOBnHIUUPhsu8WqPcmfeyyxlbTg2/04LuVZKil0jI+mLCdDW3Efa45C3gGeonWYfXZWNXdBebS12jEwUFHm5IeS7hAH6zJo81vOpwKiNkFRhVCOQ8V4YWG1bhfjlFfRMBxxpIlCSaN76DkkAXQiYpfECds5qg8VdGWgZ/az7kxQBVHyMgETg8KX7NP1iTC128as87Rbo8+iyF/+B5lnyeuB0AYYRQwpzIf3fKBMEmY/xQ/v4uB8QkrD5vY3gVaoRWX56wrmJwYDVxhc7IwwDTq1VPJUKxDOYAEqNa+10L9YnJiwDHMp9hA83Gv7zfv0kgtFNMVu6hrP6k2o8+Ykiw1MTXoM+a6+KcU7RYzgYhiIs80KAr6QeznfOVxBhJZcMKErg76gi4NFv4gcblU2FEFnkEyzDaFRiSJZpXGzEoJIwnohQdYw+NUW154wb5WLbcm2s3sC65ZAGnTSns0LvZIoOixq/CRvhTiTXvx8cMh/qHKZARFjCOvm/JiSztEC06m95FX4TgTpOS0R4k/oyPXqTuq/o/Sn+SjeurxCMw8OLEGATA+d3cLceMTBdG5CCiH/S5wXHrTtA6CZpCGXSlj1IaTukO/46GAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**Vector databases brief (Dec 10, 2026)**\n\n**1. Newest arXiv papers (only 3 verified)**\nMy arXiv keyword search was unreliable and mostly returned unrelated papers, so I pulled the newest cs.DB listings instead. These are the only direct hits:\n- **Evaluating Vector Search at Fixed Retrieval Quality: A Cross-Architecture CPU Benchmark of ANN Libraries**, Sladojevic & Arsenovi\u0107, Dec 8. Benchmarks ANN libraries at a fixed 99% retrieval quality rather than a fixed recall target.\n- **PDG: A Power-Decoupled Graph Index for High-Dimensional Reverse k-NN Search**, Liang et al., Dec 8. A graph index for reverse nearest-neighbor search that cuts memory and maintenance cost.\n- **Time-Domain Similarity Search on a Reconfigurable CAM**, Rahaman Nayan & Naeemi, Dec 9. A hardware similarity-search engine that is energy-efficient and scalable.\n\n**2. Hacker News, past week (thin, low points)**\n- **LLMs can natively read and write vector databases**, 3 pts. Discussed via a [tweet](https://twitter.com/jxmnop/status/2129696948122943677) and a [gist](https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8) (Dec 7).\n- **Show HN: I made a vector database that runs on an ESP32**, 1 pt, 1 comment. [GitHub](https://github.com/beginner-jhj/livero) (Dec 3).\n- **Show HN: Anime semantic discovery and recommendation API**, 2 pts. [Link](https://aarecords.tech/) (Dec 8). Only loosely related.\n\n**3. Most-starred GitHub repo**\n- **redis/redis**, 77,992 stars. It's a general-purpose datastore with vector search, so it's not a pure vector database.\n- The most-starred dedicated vector database is **milvus-io/milvus**, 46,845 stars. It's a cloud-native, high-performance ANN vector DB written in Go, updated Dec 10.\n\n**4. Wikipedia: \"Vector database\"**\nA vector database (or vector store / vector search engine) stores and retrieves data embeddings in vector space. It uses approximate nearest neighbor algorithms to find records semantically similar to a query, rather than exact matches. Common uses include semantic and multimodal search, recommendations, object detection, and retrieval-augmented generation (RAG).",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

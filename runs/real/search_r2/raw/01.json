@@ -1,0 +1,309 @@
+{
+ "request": "Hey, quick favor before the weekly upgrade run. I'm doing a release check on two packages: httpx from PyPI and react from npm. For each one, could you tell me the latest version and when it was published? For react specifically, I also need last week's npm download count. And finally, any known vulnerabilities affecting those latest versions, so I know whether anything needs flagging before we bump them. Thanks a ton!",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Hey, quick favor before the weekly upgrade run. I'm doing a release check on two packages: httpx from PyPI and react from npm. For each one, could you tell me the latest version and when it was published? For react specifically, I also need last week's npm download count. And finally, any known vulnerabilities affecting those latest versions, so I know whether anything needs flagging before we bump them. Thanks a ton!"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSpwUKEAgUGAI4AUIIdGhpbmtpbmcSDGz3w9N6y8utPMWSVRoMKQndhZBuj7NZw3+MIjAl6nNf5EXT4kJ3xd7Yj+Xzcu1b1a43Jj5gSsGxEd8bWg1AU65dDqW2YtwaS/IpM5UqxARATZpbQxnfnYMnnLgvTdzrkeC6eCGng33ilvGzeddCXKX3B5kzIGcBxW96MkeDsjiwa00x1sgmAl4iMfLzhsmT5YLV2/BkWSRCoqwR3Ir/ki155O6kemD5TF5+Tt/Ubbcg9ii2bx9WRomC0JrSEdtziAwxukEo5F8nNWafkDVeFeJCllSdERU4XbHN+Sn878cRFqRVw7PeL0AXs9vUqlxjIPw0aKKHcj3uu4wETHqfqr2NcePdqqVAIvCrFsfQhebB+Z8xHw09YFuzs8BudZySY+poeOjtoIEDUSA7a/HOkwC9EkNnRAHc5vOD/waoAqPP5YUsTe+FS6c8Ok1UZqD2ZFvirUGgnogndouUBdm/2EX0UJQUZZZqaWGROKzUervxIh1/X0HCN8QTUkZwTJtVjN/FBamP69Hd3rPYtIRDWWSPOFKvvHmgEfHqvdzb48832sYATZyyNZq27JGS9WvTpV/CJfKouUkXzXnAX/7UaUo/x4nzF/7T9HpTZ2fmLlnI2fJnAv1tQ3CzKfZHX3NQbk57OTb1KLRI/DlNaq6Q1bpFTeG8msKzeW6iYXhnzwk8ndNxeFGhPWq8tJcBeHxlIJkAdoHDVPH/epDIqxebKiT4wlfKeSRjHOiDNWdETF44onIPqmzwX/UAqND2OuCviFcCaOEqf2ZzgqWy8a0lwCCyuCYhDJ3YxnKMhSFfEtGYEJp/cF/5bp6WekAM3FP/Bl1XjOTyNLpP4iCRyIFOyGWg+NuNjd0Ti102HXX4titS1ahrGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01AV4LUobtSkLY3eDorrX2Ma",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "PyPI package latest version release date",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_012DL3L1DELzK8trdm4G2Evy",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "npm package latest version publish time",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_0188ENYk5QuswT7F1H9BN3iT",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "npm downloads last week count",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01KKZByGUpPFd786uLUqvJJJ",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vulnerability database query package version advisories",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "pypi_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_get_release",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_list_versions",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01AV4LUobtSkLY3eDorrX2Ma",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "depsdev_get_package",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_012DL3L1DELzK8trdm4G2Evy",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "npm_downloads",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "quakes_significant_week",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "inventory_adjust_stock",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "analytics_request_data_export",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_0188ENYk5QuswT7F1H9BN3iT",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "depsdev_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "depsdev_get_dependencies",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01KKZByGUpPFd786uLUqvJJJ",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01EQPNaZifxVJeWkXaPnjSiS",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "httpx"
+     },
+     "name": "pypi_get_package",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01UTVxbq2Eqf8XpJcHgNDzhz",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "react"
+     },
+     "name": "npm_get_package",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01UxsGfdj9RN7D4rju4GYjWD",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "react",
+      "period": "last-week"
+     },
+     "name": "npm_downloads",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01EQPNaZifxVJeWkXaPnjSiS",
+     "content": "{\"name\": \"httpx\", \"latest_version\": \"0.29.0\", \"released\": \"2026-11-26\", \"summary\": \"The next generation HTTP client.\", \"requires_python\": \">=3.10\", \"license\": null}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01UTVxbq2Eqf8XpJcHgNDzhz",
+     "content": "{\"name\": \"react\", \"latest_version\": \"19.3.1\", \"published\": \"2026-10-14\", \"description\": \"React is a JavaScript library for building user interfaces.\", \"license\": \"MIT\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01UxsGfdj9RN7D4rju4GYjWD",
+     "content": "{\"downloads\": 289373104, \"start\": \"2026-12-02\", \"end\": \"2026-12-08\", \"package\": \"react\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "id": "toolu_01LHMjBFvFAzWAhgXGatK8Xd",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ecosystem": "PyPI",
+      "name": "httpx",
+      "version": "0.29.0"
+     },
+     "name": "osv_query_vulns",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01RTU2jsWk6uKBpvcBtPSJdH",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ecosystem": "npm",
+      "name": "react",
+      "version": "19.3.1"
+     },
+     "name": "osv_query_vulns",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01LHMjBFvFAzWAhgXGatK8Xd",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01RTU2jsWk6uKBpvcBtPSJdH",
+     "content": "[]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQStgcKEAgUGAI4AUIIdGhpbmtpbmcSDOB28tmWja0K4c6K5RoMhWTsQ41m5IWwt305IjDef/qRZKng5uJvbPsnGoWoGK76cz1AlDso2p6ji/a9m70dv4pc1Sn+Gm4xUGN+aD0q0wZ8o61jsxi/Ey2C9THsZj0X8N7AMU/IQiwnOFJAjVcGlMUpuKGA7HQPceiwWNrtVgNR7Yw3fvrd6ZbleS1T3KZq3xVVLqdw3Sydx+E4X6bALH+Z2MVDsJXhpF+ME7ZOcGP0V0rZnNsS+e3A40bp1jKPQmOEGdsdzkDcM4e5+P+AcXb7y3bqi4+hdbAt9W68DYzhSLJryWB4bhdVe1xCVSsVRlJ8bhqjdeeuzIBEdCcmX+vhVL6zhpivQkCEk4wxAQWgCJ8vFloQfHQBOhCeWUZhPlaSx2ka+lcbnikQBdfansfXKRKLD3m0L8bupdqyl67ZomnNkZgzTg+aigXGMe0RJgRlP3CBJeZ+3l3ZB+PW6h4TRzXZU1wA58hvHctOSPbOv4ltRdVoN42d6RqIW2bqo+eLl8BLbPqIbdg+kLtdCcI8QuGptb4+ismE6HxzMMscuMD8J6rMT6NdRH+OeSqRnfjbB2vYUNO+iTpQ/vFlxn0wD6DshJksFuNjYF5TIh2bUZefgIYBcEEz4AXfPvFK8vMUFstbOlbfQm32wJhdS3pcB/qJzR8WCMBGiK/2yjzBEr3+wE5GNYZh6Q4vICeWFMyDti3teF74DD9GV/mzRG2GqBeW+7nGHeIlVwjE08EeRERSrSqCsh00WTOo1/KYmwoyh2Lg63ESCq9W1biO4BwL3NjyP81dId099qZaZh53imyQeCuy69SRPU/5Z5NtoUNra4c//sZT3amumtyz8ZeUYngJye/MQjoWe8BnKNXvMPev/siTuYcApMVaO+Xz1Vj6fyWlA4+lUruIZZ5ywCG2S/RBJ7Rsbe+n/X1e/UFtCK0hV08MEg+T1buT3mN7e/LXHYhXIS8007uHht3UoncmcHObM7D8mDU5phaiEokLJ5gw7wl5ipeF+yyQyLHBg5XdeSkkDN1Ymk4+VTekviT/OwwVmWFKN0PVPu8zzB9cG1R8VDEwAOX4DA2TSEcdX0I6UtCX8PAAKFz3lC3tITrq7omp842fUjj+oIFNk0dFY3cGPKnOSoU8svB1uw4FiyXJhVZnX0W1ZzRv/uKW8Kxhwa4oa4ry2x8TxDzz/5w9koFt5+1zGeNYM9atWPBwohnth174FSZ0tGwsOOnBAmy9OhgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Both packages look clean for the upgrade. Nothing needs flagging.\n\n**httpx (PyPI)**\n- Latest version: **0.29.0**, released **2026-11-26**\n- Known vulnerabilities (OSV.dev): **none**\n\n**react (npm)**\n- Latest version: **19.3.1**, published **2026-10-14**\n- Downloads for last week (2026-12-02 to 2026-12-08): **289,373,104**\n- Known vulnerabilities (OSV.dev): **none**\n\nThe vulnerability check covers OSV.dev only. I didn't cross-check deps.dev advisories.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

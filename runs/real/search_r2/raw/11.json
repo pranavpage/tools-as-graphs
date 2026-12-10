@@ -1,0 +1,272 @@
+{
+ "request": "Hey, quick pre-trip check before I head to Cape Town. I'm flying in 2026-12-14 and leaving 2026-12-18. Could you pull the daily weather forecast for those days? Also, are there any South African public holidays during that stretch that I should know about? And can you convert 600 USD to ZAR at today's rate? Last thing: what's the air quality forecast for Cape Town over those dates? Thanks!",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Hey, quick pre-trip check before I head to Cape Town. I'm flying in 2026-12-14 and leaving 2026-12-18. Could you pull the daily weather forecast for those days? Also, are there any South African public holidays during that stretch that I should know about? And can you convert 600 USD to ZAR at today's rate? Last thing: what's the air quality forecast for Cape Town over those dates? Thanks!"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSxQUKEAgUGAI4AUIIdGhpbmtpbmcSDPn/fsb9xxVP4CJNTxoM1lMFI80WVdtiNvILIjA8uw0kNHcaDT4NEJw6L//ZaOA8L8hELV9mTU+uCARlZCUpSfTJ3TLNkv1rgNPXZoMq4gTH78E6YaiTHqtzD3msa9zwtJDFuAF+eiLy7MFK3sGD06h2RRTPv9DnayudX5c+Yp2nQ3sJ3OJ0gqnSisVFWfyW0KmZPydlXNjo1R0A8bfJ/jq05StFEJypkZV9Cvpjd1zT0Ql8x6RExu3s+HN/WncX5d/2Zo7pib4jJm5djOGRtRpIHbgePIZ0Wv02i/LVPam6/O1v/eE3AFYVIVY9leFcrlBsAp5WlVd5eT+G5WRFHKDfKxTQhq1hIlBo/PSUIxU23VOgNrIUu+HxR1YaaPRBvsXhGqvfBwKBqwPzXkORwU0+T2ksop64zLWpHVMhA4hA3i48xR26+LGsCTvUqpLYsox5711WOw7m0ZL/c35kmk7tafCb1VzwY2dYECaOVzBXpwtxNFHKBZ5SLLMOvOGU/pPonxXZ2BKPRaFXKbmJacokyqqk8aGqX19fHtNUYzOW5oEQmNdnot9oTuSLrq0v3B7AZshF1gCcxeag5Hb9NfFwOPoGNyXUZhG4aH2Y3oThhhok87Yc4C/xqkX9QQv/V+KTljKSWb7Z1/Jqe4lWjockp5R3z1DZZY5eaprxSeKIY+wWEYlQgQNQDASsodwvNKnwb4VQFtK/ZSByxglwbbxBrMwDiaMp9YCfNOZiSgmkG8ltGTicA3NdCP3HsfuwUdRIoQpbfclS8QiLyOgs8Bsmy7JTnXK5m5G2w+t7CIjhS/v9h5C70Z5u8CRkkq0jpn8bv9sAvgdRTLjOUZAsFddjDaJYo9wWZLFgTbZdnI7RlD5jpY/KTfANTRWluZF5CMShciPWJET0rU5aeDVEnedGGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01TkZfbfEu5z4whWbPTnK2T6",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "daily weather forecast by coordinates"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01Mu7uTB9BTZ2hUptU4tzp29",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "public holidays by country and year"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01DnHhyTL4hNAZk3oQvkaLDE",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "currency exchange rate convert USD to ZAR"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_015AGoRcQqShaSa5gayNQ9cM",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "air quality forecast"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "weather_forecast",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_historical",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_current",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_air_quality",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "ads_update_campaign_budget",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01TkZfbfEu5z4whWbPTnK2T6",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "holidays_public",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "holidays_next",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "holidays_long_weekends",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "holidays_countries",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "procurement_search_suppliers",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01Mu7uTB9BTZ2hUptU4tzp29",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "fx_latest",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_convert",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_historical",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "fx_timeseries",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "expenses_create_report",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01DnHhyTL4hNAZk3oQvkaLDE",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "weather_air_quality",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "weather_forecast",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_015AGoRcQqShaSa5gayNQ9cM",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "signature": "CAQS4gcKEAgUGAI4AUIIdGhpbmtpbmcSDJU+AxH089DwzYFJ0hoM/sC0Y8CWHu+/jUFGIjAIh4E+tHe9ubzAObh2lh5hZkMTF/f+c7eOdX+3PwZHccS5kusQSkBtdD3j/x2YBMkq/wZedhsAZa1+91o0S0nqfpl7ztSpXWsHHLHm9a1m8UiAzw+CMmdzhb+d3bV4ggn968BMGsjSGA09Iu5cmBa+QpjmJLOWqJY65inSVwHqKjjKqZBYz01PUSjRZhrqktX9mzAjamTupPHYRRNhpiLf8F/o66JXvhjgLOdIfGZZw7vbsPsbxTFvEEosquJXI7++X9K88+lYkMIriAC0+IlSDdtA2U4k22zRhLCbDeVLu37yieapd3CsSrb6rwZAaaOD8R9JlupqZZvACBp3HqrjavPnMzhfL4T0nUDTTgslEnM2FVNm4vGG1uv6HiCfUFQViRznQmgF0/i2bw5waQT/v01TlI1reWO5fzJbLKzkRR+p2K+gdm1bxFUnVMvH2g8bsxoDG4gGJUI4tirIkaOqUXtn9fkiZoGTNl5TZ2NlvP/dKcyCtPI4q7xyrum29DBkxbPNLCWKA5UmCyPBz9BKYhw/OtJmfx05VokzrvFtmCON0PtAUMZowWv84yBRt5+/uauDrvsRjy8io9Wv+Wc6YtmcgUQ1//mGiT2tA23JbOSH1AdKveDXK81O8I37jk+LcK3ffuZ0n0QhW0Xu3jDq7AuP0KectvF613sAAV3UE6NuOP70DNYQoHnhVoPRt2geHYmmTzZoQe0N0SpbWM5TVLgZGpSz0ceg1IFAf8v5QgTVBFbt42yh1fgR0Z61LBmdz6+duJqNe2F1MYwepZlN+apINnsk2FMuNsQFwYPGKy+nuduy8DsIrj+MqXgqawsBd4sU/nydsuzKtjQGTV/2jTXW9izDAzWbqhgBXI0xphfYJxd0s+u4KyKdH3cemaFGhv2Vv1WlD6kY2BLX2sNShc2NE+RslhWRcT6Dp5StXWixB4Cs7ThQyqY5L+fsH2olTc6829IswjFlh1ZiusUJRpjGBmrrYUizSETv580PYvIoCjBrEOzui7bZvmMkT1o/Lnq9hAA3Hz5kM1upOAY4mMNujzp70TWqL/88+pC6kd1iPGp/cB1+WcrtGzzMC4wuDwbOwD1nFzjWSWr097S1qq4hBxNUTJOe0ZzwoXl8UeMeFAiovjIV/OKBJfWj1w2ZeayzipWTjgZP2Yvm0nPU5zIDFCsd8loJr1F5kGYpwpWdwkc4bFSQhxe9N3AkZ5YEKZpmNcjcKsk43gywT5NauBHt/n9dZlrolYn8nqGutBn8GAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01JZp9tAN8mEJUmwKL9qzRSr",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "days": 9
+     },
+     "name": "weather_forecast",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01FRgrM8K7XDb72N8V3dKidC",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "days": 9
+     },
+     "name": "weather_air_quality",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01JE6QDcSC5pjN9fVJHpKD5a",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "country_code": "ZA",
+      "year": 2026
+     },
+     "name": "holidays_public",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_0162DCgFJhdfsopB1yoF9LaW",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "amount": 600,
+      "from_currency": "USD",
+      "to_currency": "ZAR"
+     },
+     "name": "fx_convert",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01JZp9tAN8mEJUmwKL9qzRSr",
+     "content": "[{\"date\": \"2026-12-10\", \"max_c\": 36.9, \"min_c\": 17.1, \"precip_mm\": 0.0, \"wind_kmh\": 13.8}, {\"date\": \"2026-12-11\", \"max_c\": 23.8, \"min_c\": 16.6, \"precip_mm\": 0.7, \"wind_kmh\": 25.1}, {\"date\": \"2026-12-12\", \"max_c\": 21.4, \"min_c\": 17.9, \"precip_mm\": 8.0, \"wind_kmh\": 17.7}, {\"date\": \"2026-12-13\", \"max_c\": 22.6, \"min_c\": 15.2, \"precip_mm\": 0.2, \"wind_kmh\": 24.2}, {\"date\": \"2026-12-14\", \"max_c\": 28.1, \"min_c\": 13.6, \"precip_mm\": 0.0, \"wind_kmh\": 13.4}, {\"date\": \"2026-12-15\", \"max_c\": 26.3, \"min_c\": 16.9, \"precip_mm\": 0.0, \"wind_kmh\": 15.3}, {\"date\": \"2026-12-16\", \"max_c\": 30.7, \"min_c\": 17.4, \"precip_mm\": 0.0, \"wind_kmh\": 15.4}, {\"date\": \"2026-12-17\", \"max_c\": 27.7, \"min_c\": 17.9, \"precip_mm\": 0.0, \"wind_kmh\": 13.1}, {\"date\": \"2026-12-18\", \"max_c\": 21.5, \"min_c\": 16.1, \"precip_mm\": 15.3, \"wind_kmh\": 27.1}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01FRgrM8K7XDb72N8V3dKidC",
+     "content": "[{\"date\": \"2026-12-10\", \"max_aqi\": 164, \"max_pm2_5\": 61.5}, {\"date\": \"2026-12-11\", \"max_aqi\": 54, \"max_pm2_5\": 39.5}, {\"date\": \"2026-12-12\", \"max_aqi\": 55, \"max_pm2_5\": 41.0}, {\"date\": \"2026-12-13\", \"max_aqi\": 55, \"max_pm2_5\": 41.1}, {\"date\": \"2026-12-14\", \"max_aqi\": 189, \"max_pm2_5\": 75.9}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01JE6QDcSC5pjN9fVJHpKD5a",
+     "content": "[{\"date\": \"2026-01-01\", \"name\": \"New Year's Day\", \"local_name\": \"New Year's Day\", \"global\": true}, {\"date\": \"2026-03-21\", \"name\": \"Human Rights Day\", \"local_name\": \"Human Rights Day\", \"global\": true}, {\"date\": \"2026-04-03\", \"name\": \"Good Friday\", \"local_name\": \"Good Friday\", \"global\": true}, {\"date\": \"2026-04-06\", \"name\": \"Family Day\", \"local_name\": \"Family Day\", \"global\": true}, {\"date\": \"2026-04-27\", \"name\": \"Freedom Day\", \"local_name\": \"Freedom Day\", \"global\": true}, {\"date\": \"2026-05-01\", \"name\": \"Workers' Day\", \"local_name\": \"Workers' Day\", \"global\": true}, {\"date\": \"2026-06-16\", \"name\": \"Youth Day\", \"local_name\": \"Youth Day\", \"global\": true}, {\"date\": \"2026-08-10\", \"name\": \"National Women's Day\", \"local_name\": \"National Women's Day\", \"global\": true}, {\"date\": \"2026-09-24\", \"name\": \"Heritage Day\", \"local_name\": \"Heritage Day\", \"global\": true}, {\"date\": \"2026-11-04\", \"name\": \"Election Day\", \"local_name\": \"Election Day\", \"global\": true}, {\"date\": \"2026-12-16\", \"name\": \"Day of Reconciliation\", \"local_name\": \"Day of Reconciliation\", \"global\": true}, {\"date\": \"2026-12-25\", \"name\": \"Christmas Day\", \"local_name\": \"Christmas Day\", \"global\": true}, {\"date\": \"2026-12-26\", \"name\": \"Day of Goodwill\", \"local_name\": \"St. Stephen's Day\", \"global\": true}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_0162DCgFJhdfsopB1yoF9LaW",
+     "content": "{\"date\": \"2026-12-09\", \"rate\": 17.3988, \"amount\": 600, \"converted\": 10439.28}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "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",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Here's your pre-trip check for Cape Town, Dec 14\u201318, 2026.\n\n**Weather (daily forecast)**\n\n| Date | High / Low | Rain | Wind |\n|---|---|---|---|\n| Sun 13 Dec (day before) | 22.6 / 15.2 \u00b0C | 0.2 mm | 24 km/h |\n| Mon 14 Dec (arrival) | 28.1 / 13.6 \u00b0C | 0 mm | 13 km/h |\n| Tue 15 Dec | 26.3 / 16.9 \u00b0C | 0 mm | 15 km/h |\n| Wed 16 Dec | 30.7 / 17.4 \u00b0C | 0 mm | 15 km/h |\n| Thu 17 Dec | 27.7 / 17.9 \u00b0C | 0 mm | 13 km/h |\n| Fri 18 Dec (departure) | 21.5 / 16.1 \u00b0C | 15.3 mm | 27 km/h |\n\nExpect mostly dry, warm days. The main risk is rain on your departure day, so allow some slack if your flight is in the afternoon.\n\n**Air quality**\n- Arrival day (14 Dec) is forecast to be poor: max AQI 189, PM2.5 about 76 \u00b5g/m\u00b3. That's the worst day in the window, so plan for less outdoor exercise and consider a mask or indoor plans that day.\n- 11\u201313 Dec is moderate (AQI about 54\u201355).\n- The forecast only returned data through 14 Dec, so I don't have air quality for 15\u201318 Dec. Check again closer to your trip.\n\n**Public holidays**\n- **Wed 16 Dec: Day of Reconciliation.** This is a national public holiday, so some shops, offices and attractions may be closed or on reduced hours.\n- No other South African public holidays fall in your dates. Christmas (25 Dec) and Day of Goodwill (26 Dec) come after you leave.\n\n**Currency**\n- 600 USD \u2248 **10,439 ZAR** at 17.40 ZAR per USD. This is the ECB reference rate from 9 Dec; it's not live and your bank or card will apply its own rate and fees.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

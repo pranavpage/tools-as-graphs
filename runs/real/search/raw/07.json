@@ -1,0 +1,373 @@
+{
+ "request": "Hey, quick favor before the weekly upgrade run. I'm doing my usual dependency sweep and need a few things pulled together for pydantic on PyPI and vite on npm. First, what's the latest version of each, and when was that version published? Exact date would be great if you can find it. Second, I need vite's npm download count for last week, so the total for the past seven days. Third, and this one matters most to me, check whether either of those latest versions has any known vulnerabilities, like CVEs or GitHub advisories, and tell me what they are if so. If something looks clean, just say so plainly. Thanks, you're a lifesaver.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Hey, quick favor before the weekly upgrade run. I'm doing my usual dependency sweep and need a few things pulled together for pydantic on PyPI and vite on npm. First, what's the latest version of each, and when was that version published? Exact date would be great if you can find it. Second, I need vite's npm download count for last week, so the total for the past seven days. Third, and this one matters most to me, check whether either of those latest versions has any known vulnerabilities, like CVEs or GitHub advisories, and tell me what they are if so. If something looks clean, just say so plainly. Thanks, you're a lifesaver."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSrQUKEAgUGAI4AUIIdGhpbmtpbmcSDDaJmq3ToXsmUwcLaxoMqkt5lrvEZzilmDr+IjAeFH2KyjzYNXd5n9LbfcihojJlRS6kpfEIt6Lc8JNXcOem+U7O1c8VMUsxX/8kTaUqygQT/jeJm+ZAxncS98um8spfT/AOoBr2c4w68IE0u8CSEdHvhyK8NlWCr1Us3YKFuoOAjRNDCDxXO2wRVJFR20IgfZiAAnFge2GxZ//TItUCIaXsxGcK/NNqLK6Lm8lF6G0di6AFR/iLaRDKNHrZ/YNSGmAv07eC6GboaQuRKqVb4Mx/EbDbzVcbtYgvq88Z0sCGS69dyYGgsfNB3x455Saejn8gfi9vBLauMJt8q73q/J3/ElJMiUE5ClEk9h5tHpBK79S14JELtsiDYnvfPPQORP3EyT/d254Sz9vo0trAvPKs5car03LKyQPzpZeV37MfyRv/uWabru2xZDrqFvo5H6Kch/vXIyvGE5KQUuLsY5mUzO43+7OTQjaMbeFEhTMfUVdOupJiUuswCWKCNAdqEMRdSeN7MpbVYDbqrNJAt19FdnMAbfuz7rz2U97RrvSG4gw0g5tqSjso3i7eqg5q8L2lnuOVXny0BIvYKzog2NlgAoPoz9ceG9/B8FDBLH9a6wLqvrGNn4o/ULATkZYY0cbtz+ugyVmxRgBWlmMf7jUroddXkzz+DQC1iQvAK7kX2VnEm1J1rRisbnp4/Jji4r/MZ/nJBLN98sbSanfpYGP+ouemu8ULo9viA3S2q1zvRY1T9nc2/zit5ewVUExeJHL87irMoCD5/Vm+HHd4+Vp1G+UZLucLVVRGcUywWFE1csUVVjqRB6+KQlIBPXx+nrfD5zuQ7DAIsXpR+oSUOPlQHKlFPuXlZAX43GBJUVWC3mrtxIAyzEsFGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_013K95jyWTrWadSrqUT8HrCD",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "PyPI package latest version release date",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_0128C37HunjkT4tSZ7sPszyo",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "npm package downloads last week",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01NnEvLAGqCoYdsbKJZUv9wU",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "npm package registry metadata version",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01PL6ZjzKJt3EheHHHnR61WT",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vulnerability advisories CVE lookup package",
+      "limit": 5
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "pypi_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_get_release",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_list_versions",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_013K95jyWTrWadSrqUT8HrCD",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "npm_downloads",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_list_versions",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "depsdev_get_package",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_0128C37HunjkT4tSZ7sPszyo",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "npm_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "depsdev_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_search",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01NnEvLAGqCoYdsbKJZUv9wU",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "osv_get_vuln",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "depsdev_get_version",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "osv_query_vulns",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "npm_get_package",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "pypi_get_package",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01PL6ZjzKJt3EheHHHnR61WT",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_012JDyZqzwnRMVp9ATYLzD7Q",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "pydantic"
+     },
+     "name": "pypi_get_package",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01Xo9pSjamaeZNyT2B2Tq2Vt",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "vite"
+     },
+     "name": "npm_get_package",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01LXuXzcbbyppARsx59WDCC3",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "vite",
+      "period": "last-week"
+     },
+     "name": "npm_downloads",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_012JDyZqzwnRMVp9ATYLzD7Q",
+     "content": "{\"name\": \"pydantic\", \"latest_version\": \"2.14.4\", \"released\": \"2026-11-19\", \"summary\": \"Data validation using Python type hints\", \"requires_python\": \">=3.10\", \"license\": null}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Xo9pSjamaeZNyT2B2Tq2Vt",
+     "content": "{\"name\": \"vite\", \"latest_version\": \"8.4.2\", \"published\": \"2026-12-08\", \"description\": \"Native-ESM powered web dev build tool\", \"license\": \"MIT\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01LXuXzcbbyppARsx59WDCC3",
+     "content": "{\"downloads\": 310710837, \"start\": \"2026-12-02\", \"end\": \"2026-12-08\", \"package\": \"vite\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS4QcKEAgUGAI4AUIIdGhpbmtpbmcSDETO6uAJh0dysfZbAhoMjzB4xpJ9Iv8tfzlPIjDAv++OzKEfVFYdZccxGfLdsLQ9IEcfLlhlAAY538XXatyRK/qD12J9dcp+TEk3SaAq/gavqFJwTyYt2GNIiuep2yEeKZ996tsx0HD4HNaNapaHVIx4KcfSjLwDNipPA3msLwIeOwt9nvMvwqrcgKeXgXycnpGLDclVSdfzfXLApJ2dWuECZ0eCO8I16jEX4CuS/Dr4+EeOp1yzweqgJrND3WCb9Cqz3x4XzScwQhTwE7EzV8OmT+9SGE5L8rFgZirBrkoIJ4Ims63ro6nIUp7vCHT6kHtEhQQxCCfW9rnotiuHPCd972/zOcxyefjvHnxao/vxvMxUxeppK4Ct21ItMYAnqLg+FpIVtSqrwtUogq3GuSXKmL3Q6sxY1PPZ0Y2e7amQakMaCTsNNbA1KJQnHhcGPybHOeVEghOYRVOT3oBnCnjpYReHFM2wVAnB2qkl9SClb2WFh0sevYSS0HVSBa2O0fGPTIzY/rgLlJ1Po6Q2RxrTAJ0rFSyx6yZZ55RqWDh5TLwEaXKx5CHxwnu2NdAV9+kJof1b3ZhKf1Q7uevWWUKFm7gCfdsJH57cCqxen5u/ybzoA4kS6MNW2EdmYvVXgoQ6I+QR+QhJeV4wdMWz06Uk6YOdUGRemRw+20PFTnMvsgVOaNF4wHhpu0pCZjUtZvMl0+0NVlh2P+Y76nZI5yxtL9w7bbSfD47NTtFbqGzXg83rT2OQjaN0GNhvnw/uJmrZyfRlVh2G9hzvSitZQTzHjW/HS19H7Sr2XrobyOvS2UdNIawmm12kLlT+woXiCNfSoJM9LO2r+Zi75KVf6M3nZufOVPuuu9GH4ybZJiaczsdZjfk3UrKT2X6nZS6ShRQkA1+0X71Uy7VVr0Jckua6LixjruL5WIYDB7mARG/RiVlaEw0guzf1+/ANPrJu3E88twFRMisP24FlyA+Smea38FEr0ON7pG/vFNmSteudgiwxKHAqXGMBh3pjG8XaNhK72gBL53I/tpK41uEzFRVC+FbnDzvNyq0JL78nM7AJYHkvhvyhKn1axfDGDlp5F3qBSoAJ1nQdlYqvgDAUaxQpsPB7OKy6hBHXLXCs1t/qIJD8KQ7j3jtUE0S2cmMJcKfevMHwrk3Mz2aJh6lGfsAcsxsmgnw6dHxrDljenZaCmvbilwwmpOl50GjNXUMVDj5R6ulqjGvibGGdErUnus7hvS0QCBGjJ5Gf8wPgY7YYyXjTRwMneQe0GLY8Tx2rYD7nTeKSgq+bQ1E4u2YYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_0155edShiM92eKaqDbfaYDFL",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ecosystem": "PyPI",
+      "name": "pydantic",
+      "version": "2.14.4"
+     },
+     "name": "osv_query_vulns",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_015sHNBePjK3iqBMuuB2SKnu",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ecosystem": "npm",
+      "name": "vite",
+      "version": "8.4.2"
+     },
+     "name": "osv_query_vulns",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01182M3DU3Dgv26CbxFFs7iS",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "system": "pypi",
+      "name": "pydantic",
+      "version": "2.14.4"
+     },
+     "name": "depsdev_get_version",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01V5gsT9apUwmndAFhwuVJZs",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "system": "npm",
+      "name": "vite",
+      "version": "8.4.2"
+     },
+     "name": "depsdev_get_version",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_012LshSQNLSV8zHCgaWbgWUa",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "name": "pydantic",
+      "version": "2.14.4"
+     },
+     "name": "pypi_get_release",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_0155edShiM92eKaqDbfaYDFL",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_015sHNBePjK3iqBMuuB2SKnu",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01182M3DU3Dgv26CbxFFs7iS",
+     "content": "{\"licenses\": [\"MIT\"], \"advisories\": [], \"published\": \"2026-11-19\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01V5gsT9apUwmndAFhwuVJZs",
+     "content": "{\"licenses\": [\"MIT\"], \"advisories\": [], \"published\": \"2026-12-08\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_012LshSQNLSV8zHCgaWbgWUa",
+     "content": "{\"version\": \"2.14.4\", \"released\": \"2026-11-19\", \"yanked\": false, \"requires_python\": \">=3.10\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSmAgKEAgUGAI4AUIIdGhpbmtpbmcSDCTDCRgE2Ug5BJq2khoMwo+BY6QfVei7MdbvIjDy10K2mGDua6K7VYWK784MrmMyO80UdOpWhWncHxVfpKXBXQUqVzyg+xOpqg/CPJ4qtQepP0sIewneQ+O7gvRNaqxpmRkDqRkuExrQ9sG1GqZ1e6yD4bvnqYJQax4olyYbmic04L2DFnhreVaYHgB5zT+95PlMSDLF9lmMwT+EkUQ6purey0P4rj7vYn3OsH1Fe0biBb8s0ondMeD9PTBd+kBMwyIMDA39vo0YeOEpRR5DqfRIsl3EfmceqqbCFMY6CTFlXKINBZOuWkebx/zmNoF+2nhwXZwhzj83QV1ki678eUZOG6n+AgLthBm4MniAyaF/ynv3BwtwhOWpyKk+3zR9Kfwwcp0l98KXadyxPvD014W5PeWC3oEghr/u+n2JJZbAAXiWBsGtCrAkb1G8CCEpaumg09Ycs7bocWXWxr9QNiblwh8evUh28lX6oQQ/cYBpamfVrMa6a+Tup60t0ji1NjG5TSDiZEwB11CjvyeD4mp36PnnCwWKcPOczoSwKeOIrJrktPurlQTHQv5jCXOHCcOR7FWmKsvZWB9W7Sj130gVJA+jyAtHPijhu0+eCtL/leUwF5YsrGam5e4T3GqPGhG/UTCqooK2XC2v80ilZYG9tRGoLAVjO+TAHgV9LpvgK8a5I4aX/rxw3YE8oJ142QjU6PWux6u2IRmyTl1SzWB9VZu3eksu/LecGAgw21KkNj1lHU69Kl9pO9JAPMWZQGlKtspfAlgBf/fVkB9s3UmYOwSw+Dg6pX2qxcd3wmRylfJYi7Z4IwhdU5Nm9M0nYs0wh6oogP4ABHNmqPhH1jqh67sBmkPJqovsSiZBfdb+nbE2tkXucjLqGOB+4Pc+aNFaJ1acUEdP+GQyaJvthZoafE8KQRW5qrMkXXgkLmbsVXiFsjvFXEFDKHE9xW+McAYw+YDcln3UPs9vzmRR9CuPMQR8SOSqZ9KhPAM7aNVbyQaqcBejFfWY/3VVXTv3/NCtIy77nzbuqzQjBQs3s+1/sifPKHqS3JGfeDrBI43E2J95AhSUFrVeRzU1QVPWUA+kJsgZ1hGHcNgPsL5m/KJlDkioezB0ueXhqLwIxoclwYxQ6Nx5ViyFcCo3jjA9vU3M3HtDAEWLQvRguWMPpGpbeQSmpYwR3s4uVgIcnXtmOU83Pj/Tr7g59CvmHP1TRDWHJFvoMDuLgG9xDq7WTOHLR6svuIUTEIofyRfrMBMQMX/GnCrR6zak5e2xzVKygGZrKiSFJrqjJdoabrYN2Q1bGLYaOG8TLLC+1Di2pNojXaRQZ+CUL9uhNeKvZrArVunITgpDxl+N1AvbmmYyefbOD+KPGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "Both latest versions look clean, and the download count is below.\n\n**Latest versions and publish dates**\n- **pydantic** (PyPI): **2.14.4**, published **2026-11-19**. Not yanked.\n- **vite** (npm): **8.4.2**, published **2026-12-08**.\n\nThe tools only return dates, not times of day, so these are day-level.\n\n**vite downloads, last 7 days (2026-12-02 to 2026-12-08):** **310,710,837**\n\n**Vulnerabilities**\n- **pydantic 2.14.4:** No known vulnerabilities. OSV.dev returned no entries, and deps.dev lists no security advisories for this version.\n- **vite 8.4.2:** No known vulnerabilities. OSV.dev returned no entries, and deps.dev lists no security advisories for this version.\n\nBoth checks cover only the exact versions above. Advisories published after today's lookup would not appear.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

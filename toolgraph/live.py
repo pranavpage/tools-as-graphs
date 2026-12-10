@@ -83,7 +83,7 @@ class LiveGraph:
         jobs = self.similar_jobs(text, m, min_sim)
         broken = self.broken_tools()
         if not jobs:
-            return {"jobs": [], "tools": [], "broken": broken}
+            return {"jobs": [], "tools": [], "broken": broken, "facts": []}
         rows = self.q("UNWIND $js AS j MATCH (:Job {id: j.id})-[u:USED]->(t:Tool) "
                       "RETURN t.name AS tool, sum(j.w) AS s, avg(u.pos) AS pos",
                       {"js": [{"id": j["id"], "w": j["score"] * j["signal"]} for j in jobs]})
@@ -103,7 +103,12 @@ class LiveGraph:
             for f in set(json.loads(r["f"] or "[]")):
                 cnt[f] += 1
         need = max(2, 0.6 * len(rows))
-        out = [tuple(f.split("|", 2)) for f, c in sorted(cnt.items(), key=lambda x: -x[1]) if c >= need]
+        out, seen = [], set()
+        for f, c in sorted(cnt.items(), key=lambda x: -x[1]):
+            tool, arg, val = f.split("|", 2)
+            if c >= need and (tool, arg) not in seen:  # one value per argument: never contradictory hints
+                seen.add((tool, arg))
+                out.append((tool, arg, val))
         return [f for f in out if f[0] in tools][:max_n]
 
     # ------------------------------------------------------------- writing
@@ -144,8 +149,10 @@ class LiveGraph:
                "MERGE (a)-[f:FOLLOWED_BY]->(b) ON CREATE SET f.n = 0 SET f.n = f.n + p.n",
                {"ps": [{"a": a, "b": b, "n": c} for (a, b), c in pairs.items()]})
 
+    DOWN = 0.4  # a 👎 is often about the answer (missing data), not the tools: weaken the job, don't erase it
+
     def feedback(self, job_id: str, signal: float):
-        """User feedback overrides the implicit signal (0 = 'that was wrong', 1 = 'good')."""
+        """User feedback overrides the implicit signal (1 = 👍, LiveGraph.DOWN = 👎, 0 = 'never use this job')."""
         self.q("MATCH (j:Job {id: $id}) SET j.signal = $s", {"id": job_id, "s": signal})
 
     def stats(self) -> dict:

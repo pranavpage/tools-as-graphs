@@ -22,7 +22,7 @@ def main():
             sid, verdict = rest
             stops = [r for r in _read(sid) if r["type"] == "stop"]
             if stops:
-                g.feedback(stops[-1]["job_id"], 1.0 if verdict == "up" else 0.0)
+                g.feedback(stops[-1]["job_id"], 1.0 if verdict == "up" else LiveGraph.DOWN)
         elif cmd == "stats":
             print(json.dumps(g.stats()))
         elif cmd == "suggest":
