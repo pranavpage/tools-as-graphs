@@ -14,18 +14,18 @@ own benchmark against BM25 search (−59% tokens) don't carry over to Claude Cod
 
 ## What was built
 
-- `sprawl/mcp_server.py`: the 294 Acme tools as a stdio MCP server over a world copy; `--broken gmail` makes a
+- `experiments/sprawl/mcp_server.py`: the 294 Acme tools as a stdio MCP server over a world copy; `--broken gmail` makes a
   service fail with "auth expired".
 - `plugin/toolgraph/`: a Claude Code plugin made only of hooks (no extra tools in the prompt), backed by
-  `toolgraph/live.py`, a Relate graph that starts empty:
+  `toolgraph/graph.py`, a Relate graph that starts empty:
   - `UserPromptSubmit`: find similar past jobs (vector index; Relate score ≥ 0.88, i.e. cosine ≥ 0.76). Inject
     the tools they used, in order, a `ToolSearch select:` line that loads them all, argument values that were the
     same across those jobs, and tools that keep failing. The user sees one line ("🧠 toolgraph: matched 2 past
     jobs, preloading 29 tools, 4 remembered values").
   - `PostToolUse`/`PostToolUseFailure`: log each MCP call and update that tool's health.
   - `Stop`: add the job to the graph with an implicit signal (1 if no errors, 0.7 if it recovered, 0.3 if a tool
-    never worked). `python -m toolgraph.cli feedback <session> up|down` overrides it with user feedback.
-- `sprawl/stream.py`: pretend users (Haiku personas) write each request in their own words. A Haiku check
+    never worked). `python -m toolgraph.hooks feedback <session> up|down` overrides it with user feedback.
+- `experiments/sprawl/claude_code.py`: pretend users (Haiku personas) write each request in their own words. A Haiku check
   makes sure no step was dropped, and after the job the pretend user reacts 👍/👎 to the agent's reply.
 - `demo/`: a heavier daily "morning queue" (5 tickets, 12 services, 35–45 tool calls) and scripts to run it
   headless or in your own Claude Code.

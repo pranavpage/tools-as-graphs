@@ -8,7 +8,7 @@ Tables: [`analysis.md`](analysis.md) · toolbox: [`toolbox.json`](toolbox.json) 
 
 ## 1. The toolbox
 
-[`tgraph/toolbox.py`](../../tgraph/toolbox.py) generated the specs once with Claude Opus 5.5. They are committed and fixed.
+[`experiments/tau3/toolbox.py`](../../experiments/tau3/toolbox.py) generated the specs once with Claude Opus 5.5. They are committed and fixed.
 
 | Kind | n | What happens when called |
 |---|---|---|

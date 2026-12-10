@@ -1,19 +1,22 @@
 [project]
-name = "tgraph"
-version = "0.2.0"
-description = "Tools as a graph: shortlist an agent's tools from a graph of past runs (Relate hackathon)"
+name = "tools-as-graphs"
+version = "0.5.0"
+description = "A tool graph that learns which tools recurring agent jobs need (Relate hackathon)"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "tau2",
     "relate-db>=1.6",
     "fastembed>=0.4",
-    "litellm==1.81.11",  # same as tau2-bench uv.lock, used for v0.1
     "anthropic>=2.19.0",
+    "httpx>=0.27",
     "mcp>=1.20",
+    "litellm==1.81.11",  # experiments/sprawl and experiments/tau3 call models through litellm
 ]
 
+[project.optional-dependencies]
+tau3 = ["tau2"]  # only for experiments/tau3 (v0.1–v0.4)
+
 [tool.uv.sources]
-tau2 = { path = "vendor/tau2-bench", editable = true }
+tau2 = { git = "https://github.com/sierra-research/tau2-bench", rev = "d9222900" }
 
 [tool.uv]
 package = false

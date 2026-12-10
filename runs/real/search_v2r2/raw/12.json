@@ -1,0 +1,332 @@
+{
+ "request": "Morning. Quick brief on quantum error correction before reading group. Need four things:\n\n1. The 5 newest arXiv papers on it. Titles, authors, dates, and one line on what each does.\n2. Hacker News stories about it from the past week. Title, points, comment count, link.\n3. The most-starred GitHub repo for it. Name, star count, what it does.\n4. A short Wikipedia summary of \"Quantum error correction.\"\n\nKeep it tight. Bullets are fine. Thanks.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Quick brief on quantum error correction before reading group. Need four things:\n\n1. The 5 newest arXiv papers on it. Titles, authors, dates, and one line on what each does.\n2. Hacker News stories about it from the past week. Title, points, comment count, link.\n3. The most-starred GitHub repo for it. Name, star count, what it does.\n4. A short Wikipedia summary of \"Quantum error correction.\"\n\nKeep it tight. Bullets are fine. Thanks."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS+wQKEAgUGAI4AUIIdGhpbmtpbmcSDHEbCVI1NaXew9p7mRoM+KywM09EuIBAxIN0IjCYn1HzkKFQ11eNorsOH75xmDJKaXxHRWP3Z7WrXXTJzLzO3fwntRdbWDQPqsIkhFMqmASd99zL399EOxlw/E86P1xsO55i0g09eOxeuhIXlvHXH9u+1LXPiTXGQC2AVs2WLIB8gIOxt0t3LxBFbtvWJ/iIUr7PUqe7KU+UeqOAr/VgZ2mDauZq9cRt9wLPmPgSAkIHNl77LotHY7JDbHvYUzbwQ3alZ3xNpqBzNzJsuHG82DaG38V4lofI+2nrfxn0G8mG8OXihS65XwkiIrvYiZ7Pmi1wKYzv+876Dg70iY0L3P+I5UFTj1W2qSzQWpTzrbpLVM1qEpuurv1B6Ha/hU3R3BjDAjD0BSRPsughTODBRsApb+SAy5l4FWN23lH81M0tQVWYus0mapKtPh/TVOBw24qk/oJwwKXYMjK3d9Z8j3b6m6q+zEw6KscisbqF3wBpy3etjRhfmhNtkze+zaW23D0T9TEvGOLrZzwYhwxDdXCkKGeRDj8oMG5CWkZMQlyhhLDFWLfcNAagYlsE9l2lfECiGv9/WhlcbLpam9uXekO6bYOkvhTb1QSGbQCajzW9peBHlhVqW0HLDvNJ8YkD81F1FJ4a9xSY/4nPHmnpOuGqFeetqRpChRf3OEpjjVPWn/bkp5brzYB7f3k9YojCXzDmuaFxQYehxGQAMaeWw5Kwwc9m+0PP+lb/51AKS17r4/us9E9okSVzm+6KrszBhVsgkLKOuPsd2FNGgX4qsTT8h03OBiLbrgxnUrPHGE2bjeB/+Lnc9BgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_014qTBqthByPxUdK7df5A4wn",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "arXiv search papers"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01QA2HfYPiYehracGwhDMmn5",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Hacker News search stories"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_016uZUNkTvMKwkTNSxWh8ZxR",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "GitHub search repositories stars"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01CtLJBD7t7WrvGWPFrs5E9X",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Wikipedia article summary"
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "arxiv_get_paper",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_list_recent",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "arxiv_search_by_author",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_014qTBqthByPxUdK7df5A4wn",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hn_search",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_new_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_get_comments",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_top_stories",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hn_best_stories",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01QA2HfYPiYehracGwhDMmn5",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "gh_search_repos",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "gh_get_repo",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_list_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_pull_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_016uZUNkTvMKwkTNSxWh8ZxR",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "wikipedia_page_views",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_summary",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "crossref_search_works",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wikipedia_get_sections",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01CtLJBD7t7WrvGWPFrs5E9X",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01Qzx54jPhVqKgggtpQYCmzY",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "max_results": 5,
+      "sort_by": "submittedDate"
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01U4pWpGPsiCooat5vjHJ6oP",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "since_days": 7,
+      "limit": 5
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01KFtTZpSVH1qwrWqR9N86kg",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01WwM9m9gwFu53X56UksVt9j",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Quantum error correction"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01Qzx54jPhVqKgggtpQYCmzY",
+     "content": "[{\"id\": \"2612.14278v1\", \"title\": \"Hello Quantum World! A rigorous, non-mathematical introduction to quantum information science\", \"published\": \"2026-12-09\", \"authors\": [\"Edwin Barnes\", \"Sophia E. Economou\"], \"abstract\": \"Quantum information science promises to revolutionize computing, communication, and information processing by harnessing the remarkable properties of quantum mechanics. However, learning the fundamental principles of quantum information traditionally requires substantial mathematical preparation, particularly in linear algebra. Hello Quantum World! takes a different approach, offering a rigorous y\\u2026\"}, {\"id\": \"2612.11713v1\", \"title\": \"Online Neural Postselection of Fault-Tolerant Quantum Resources\", \"published\": \"2026-12-07\", \"authors\": [\"Hongkun Chen\", \"Grace M. Sommers\", \"J. Wilson Staples\", \"Yifan F. Zhang\"], \"abstract\": \"Postselection can suppress logical errors in quantum error-correcting codes. Applying it to resource states before use allows rejected resources to be prepared again without restarting the entire computation. However, selection must then rely on incomplete detector records, making it challenging to assess the quality of resource states. We develop a general framework for scalable online postselect\\u2026\"}, {\"id\": \"2612.11630v1\", \"title\": \"Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders\", \"published\": \"2026-12-07\", \"authors\": [\"Kazi Mahathir Rahman\", \"Kazi Yeasir Arafat\"], \"abstract\": \"A surface code of distance d promises to correct every set of up to t = floor((d-1)/2) faults, which is why its logical error rate falls like p^(t+1). Neural decoders are judged by average error rates, which cannot show whether they keep this promise. We check it exactly: counting a fault as one mechanism of the circuit's detector error model, we enumerate every set of one and two faults. Under ci\\u2026\"}, {\"id\": \"2612.11609v1\", \"title\": \"Improving Weighted Union-Find Decoding Toward MWPM for Near-Term Surface-Code Quantum Computing\", \"published\": \"2026-12-07\", \"authors\": [\"Heramb Kumar Karil\", \"Selvagangai C.\", \"Foram P. Shingala\", \"Natarajan Venkatachalam\"], \"abstract\": \"Real-time fault-tolerant quantum error correction (QEC) on planar surface codes motivates decoders combining high accuracy with hardware-amenable operations. Weighted Union-Find (WUF) is an attractive alternative to Minimum-Weight Perfect Matching (MWPM), but suffers a persistent logical error rate (LER) gap under realistic noise. We trace this gap to (i) boundary-sink ambiguity in opposing-bounda\\u2026\"}, {\"id\": \"2612.11582v1\", \"title\": \"Fault-Tolerant Compilation of Guppy Programs\", \"published\": \"2026-12-07\", \"authors\": [\"Pablo Andres-Martinez\", \"Henry Semenenko\", \"Maximilian R\\u00fcsch\", \"Callum Macpherson\", \"Alec Edgington\"], \"abstract\": \"We present Guppy FT, an open-source framework for fault-tolerant compilation of quantum programs written in Guppy. With Guppy FT, users with no QEC background can automatically encode their programs using quantum error correction (QEC) architectures that are independently developed by experts. QEC architecture developers enjoy all the expressivity Guppy provides to implement their gadgets, being a\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01U4pWpGPsiCooat5vjHJ6oP",
+     "content": "[]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01KFtTZpSVH1qwrWqR9N86kg",
+     "content": "[{\"full_name\": \"tqec/tqec\", \"stars\": 395, \"description\": \"Design automation software tools for Topological Quantum Error Correction\", \"language\": \"Python\", \"updated\": \"2026-12-09\"}, {\"full_name\": \"qiskit-community/qiskit-ignis\", \"stars\": 170, \"description\": \"Ignis (deprecated) provides tools for quantum hardware verification, noise characterization, and error correction.\", \"language\": \"Python\", \"updated\": \"2022-06-30\"}, {\"full_name\": \"NVIDIA/Ising-Decoding\", \"stars\": 126, \"description\": \"A set of training recipes for AI Quantum Error Correction Decoders\", \"language\": \"Python\", \"updated\": \"2026-12-02\"}, {\"full_name\": \"quantumlib/tesseract-decoder\", \"stars\": 124, \"description\": \"Search-based decoder for quantum error correction (QEC) written in C++ and Python.\", \"language\": \"C++\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"qiskit-community/qiskit-qec\", \"stars\": 121, \"description\": \"Qiskit quantum error correction framework\", \"language\": \"Python\", \"updated\": \"2025-01-27\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01WwM9m9gwFu53X56UksVt9j",
+     "content": "{\"title\": \"Quantum error correction\", \"description\": \"Process in quantum computing\", \"summary\": \"Quantum error correction (QEC) comprises a set of techniques used in quantum memory and quantum computing to protect quantum information from errors arising from decoherence and other sources of quantum noise. QEC schemes that employ codewords stabilized by a set of commuting operators are known as stabilizer codes, and the corresponding codewords are referred to as quantum error-correcting codes (QECCs).\", \"url\": \"https://en.wikipedia.org/wiki/Quantum_error_correction\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSiQoKEAgUGAI4AUIIdGhpbmtpbmcSDG8ae4o58GurhCVm4BoMhYhxEa50dAxVV3rkIjCX8gMnWjsiKEkPupbkghI66nOUSIq62xNKp/AHpmoIIhE3DZCLGVOTjSjZOBwzXJ8qpgnAypDBL3K++vdbhQ0NBz6aijbvJfR8yCrTfOmVbmbgozqgWCGMRmNKREqTEfCVZsXggJnB57KP1r1HEnhEWyzPEIgHzGFAS3NFn58bFqtxUEGtorG6pWpmDf2gDeB6nmxyQCIRUVFlqhJpSHYFIG60nnvacZcEA4WKbkzZBlez27UyI7pyEdF9+VZGGNsWY0assiUaXtTQDCpPMgDr4OBYQ3qXHciZ1AfKe18Xr+yZwJU9db2kahw0ZVuzZ/hwp+hsQO6P9APVqG17k6YxOLwD+aILKr3VZ6gRxcss/7W9m9651t9xdoGZmB9LukhN4G/qwI2vEITatoEFUyxjNRzNmQaZB7q6yg82SgtA/X9sjd4T2Ujnxpsdd3Njb1dc06r1TpXtCse2RPN4YptjnaDmDzhwJ+8WYpToEH2PrcWKZdxSIXhCca/IOfnnT3kfkShGoOH70z11Fwx09BM4+DspyU+F3JgNc8trR4dkS5xg1f8hXBRFCxtX80fU7h3SaJR4NGhgobFjCq9KnT09LkYV8Wk1JxvVtB8sy8KU2uFaRRDxNcSWJxPqjAfADWclQeLPsu+bdWxNwUuj+/jxzJ8/Am95XRUoescH7dRbF1fFwh7EgXIp20OYBJLwyuKClyUPHKC97toHWXOGSrnE+2Zau0gxh2X/jsmiMqgSE+K1WRuuWr5bAn0I6ArkUGI0IQGCKEu7BFi9IlM6JrWCZR23zVSOAY+XDU9qlo+KYfguS2MKNM2gqb/rnO4tCSBi+7t1iVAD3zjwSIGnCnrH3NjLsFYL0ko37oQZ8pg4XbkfRksO06qc6WF+q3i23MQdoNb1Iwk9w6x44Yo23Qrk0JmmSkne9mM3SzMJyEB+RjMdv2nXIzEZGhD+mq+VaWceeg/br0n3y1uYO2bQ2mmGZs8zTIYYCGLtKezQDBFPJLaOqHc0hjcGIPxbOJq0GZ423DxlM1JuASaXlFdUhmBPd6meOqpWNRPxnju8ZWGs15Q2Fg7N9+NsliS51CVVJkbixvniveO0G+YO8AZl9zXshDyEpOJX9/tW8cXmrtw7FkLnkvFIh9mpwhJfAdqwuzfPap3B2X76l9Q5TN+laNWHUOFJ/1La17v+kv+mkQLDRoCBpK2PHNsrl7xYEmbsiOTgTdmHpFp+J/CP4meY1iRsJAqMecLFQ4rfHmLO1lVPvn8AKxVgbV6tl2q7xY+UbPy1SyKuNK+UDS2JFmZQmMcwRyBkwKJcPJ8PipDTiGXsrjWOsCM9xEndQVEiws4U/Kg6LFybbl5Ejka5HsoKSxBuMtHeO5VSCjmeHF7byFylJLVTIArPpSIrS7sDOU+JaMh4IOOUK0TfCyaajSiPpc0eJihLNECHfuEkseW112b/wxnrCvRJSTBvpP++S8jay2hsOK9bhV/O+Rc1JUQhriC8Yg0OnhNbS0nnpOvQd/w/8isGsFTnRBxmVrCsukiD1cekhf/I3iYxYgkjJP/0Hlf3afokxeJDyklJaaDe4veY0S1K8Pm74ClYwhW2PgzL/va+3OE6qmuS6YC7D1YSShXAxn1LtBsjNk0hW+6imFdtoec6LjNZT3MGkxgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01KNusRpC5KnWMxfUimaiCtS",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "limit": 15
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01VS6iPDpj3v8wET16KnnT5G",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "quantum error correction",
+      "since_days": 14,
+      "limit": 10
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01KNusRpC5KnWMxfUimaiCtS",
+     "content": "[{\"id\": \"42215910\", \"title\": \"Understanding Google's Quantum Error Correction Breakthrough\", \"points\": 183, \"comments\": 98, \"created\": \"2024-11-22\", \"url\": \"https://www.quantum-machines.co/blog/understanding-googles-quantum-error-correction-breakthrough/\"}, {\"id\": \"34898258\", \"title\": \"Google claims breakthrough in quantum computer error correction\", \"points\": 128, \"comments\": 47, \"created\": \"2023-02-22\", \"url\": \"https://www.ft.com/content/9e04ff7d-f56a-4d5f-a4fa-849336abf659\"}, {\"id\": \"35521598\", \"title\": \"Real-time quantum error correction beyond break-even\", \"points\": 88, \"comments\": 9, \"created\": \"2023-04-11\", \"url\": \"https://www.nature.com/articles/s41586-023-05782-6\"}, {\"id\": \"46383233\", \"title\": \"Quantum Error Correction Goes FOOM\", \"points\": 70, \"comments\": 24, \"created\": \"2025-12-25\", \"url\": \"https://algassert.com/post/2503\"}, {\"id\": \"43203745\", \"title\": \"AWS Cat Qubits Make Quantum Error Correction Effective, Affordable\", \"points\": 42, \"comments\": 11, \"created\": \"2025-02-28\", \"url\": \"https://www.nextplatform.com/2025/02/27/aws-cat-qubits-make-quantum-error-correction-effective-affordable/\"}, {\"id\": \"42367591\", \"title\": \"Google Debuts New Quantum Chip, Error Correction Breakthrough, Roadmap Details\", \"points\": 25, \"comments\": 6, \"created\": \"2024-12-09\", \"url\": \"https://www.hpcwire.com/2024/12/09/google-debuts-new-quantum-chip-error-correction-breakthrough-and-roadmap-details/\"}, {\"id\": \"28151817\", \"title\": \"Demonstrating the Fundamentals of Quantum Error Correction\", \"points\": 22, \"comments\": 0, \"created\": \"2021-08-12\", \"url\": \"https://ai.googleblog.com/2021/08/demonstrating-fundamentals-of-quantum.html\"}, {\"id\": \"42367781\", \"title\": \"Quantum error correction below the surface code threshold\", \"points\": 15, \"comments\": 0, \"created\": \"2024-12-09\", \"url\": \"https://www.nature.com/articles/s41586-024-08449-y\"}, {\"id\": \"9604148\", \"title\": \"Advance in quantum error correction\", \"points\": 12, \"comments\": 1, \"created\": \"2015-05-26\", \"url\": \"http://newsoffice.mit.edu/2015/quantum-error-correction-0526\"}, {\"id\": \"44027008\", \"title\": \"First successful demonstration of quantum error correction of qudits\", \"points\": 11, \"comments\": 1, \"created\": \"2025-05-19\", \"url\": \"https://phys.org/news/2025-05-successful-quantum-error-qudits.html\"}, {\"id\": \"9154954\", \"title\": \"A step closer to quantum computation with Quantum Error Correction\", \"points\": 9, \"comments\": 0, \"created\": \"2015-03-06\", \"url\": \"http://googleresearch.blogspot.com/2015/03/a-step-closer-to-quantum-computation.html\"}, {\"id\": \"45698141\", \"title\": \"IBM says quantum computing error correction algorithm can run on AMD chips\", \"points\": 7, \"comments\": 3, \"created\": \"2025-10-24\", \"url\": \"https://www.reuters.com/business/ibm-says-key-quantum-computing-algorithm-can-run-conventional-amd-chips-2025-10-24/\"}, {\"id\": \"49478383\", \"title\": \"The curious symmetry between quantum error correction and the brain\", \"points\": 6, \"comments\": 0, \"created\": \"2026-08-28\", \"url\": \"https://arxivblog.substack.com/p/the-curious-symmetry-between-quantum\"}, {\"id\": \"44329914\", \"title\": \"Microsoft advances quantum error correction with a family of novel 4D codes\", \"points\": 6, \"comments\": 0, \"created\": \"2025-06-20\", \"url\": \"https://azure.microsoft.com/en-us/blog/quantum/2025/06/19/microsoft-advances-quantum-error-correction-with-a-family-of-novel-four-dimensional-codes/\"}, {\"id\": \"48375562\", \"title\": \"Real-time and low-latency quantum error correction with superconducting qubits\", \"points\": 4, \"comments\": 0, \"created\": \"2026-06-02\", \"url\": \"https://www.nature.com/articles/s41467-026-73331-6\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01VS6iPDpj3v8wET16KnnT5G",
+     "content": "[]",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS4AkKEAgUGAI4AUIIdGhpbmtpbmcSDDx5To7wBKmTl0gGKRoM8PDclLkfByjY0ixSIjAaf5J+Ddy/CeMV5ajXxiY/iN5C97GATDDBAx7KScgAyliYxb97x14u2HmJ1VV0Rboq/QhX41NWNe1Kpp8Ma4a8Hg0iDPauFD1ik/m3zzTjP2yHOhhzg8sXWsHJKldYJRFPO2RcTZPqj+sCTVm5ezqx4MsGvWdJ9D6L1Y9JnGByoVi8Pu+kiKjRoQCZL1/kzC/VZiPLrHE4iU3cSE4PdbiAmCnVLqfnXlMIKpsiApA9YwdLQ9Ax5qF/kLV5umsDkiImFS4ey5rDMWJ7hbLMUs5HquFgUOS+z2p+cR/Rbh2IWrGdpE6Xtcuifnwm4IJgLHn1sA5vPS6vVxTr+YfaDSQuvq3NL8JSt0OP8phOox4hGp5xH5o1fDb9NJBHnrN/mvcBU/3MtfGSAg2DymYLSrVhV0RWrvjgRv+WsGJrhySGPBeRa/h4ow83CHPTVOeTmg3fVO1P9X1w8cqHrm+R6FpJt2w1cC+oqRbCqJYtQ9IJUsyMvYBEunWbJRf9VkB3l6D9yqbnatOXNxeGrwnSAMqAvaNJx1PYmDWLdccasScdKdAqzvGcb2y+PWQdSIDBUA9Mk7YjMSbVywfmf/xyL31x5nPBWyKtrru+RCJ+S2VvGAuWpvFqu/1L1WtpFE0KJcendiSUNfq5WwTd7cYotYPH1siBtkKaBI2QLIs10P4cuVuwGBjkpj/gSVNnTOWU1Vt8/R1ANBqo3YJCx8Z0QCwAIPESaTr52XkxfVQo70fJJgIJ8slf7HbwS4KuAG30lC9weekRGMhNZ56OWdiex/+Vy43WHuu9wUGFLRnDJQwfg88vFFKpM+6rEz9ljDv/DBvdNkSxwOp3fPt4yV6I7govEp9T2PJ8hS1QT+MaZ3u8GEfv7KEJnV1jtMwbzg4pLLQ5APOXYZ+a9rdEHaT4/RCAGTzbGZVujcRrn9mmEmnR99bPLWrbG32bk+2V7SNlwYS6q2pyHT9gXEItS7v4SWX7NufW6K1EjNlfPfeKiPcw6E7Cl9xHg8CRAEhKpOeXBghBSs8ndoMQv38mDXP5Ry5J2kCYepvt5eBCdpCqpbqWg1syMxLGFvkYvVrxB490IuRn99XUqdPP6WjQdl3Ri+Y1jAxunGOYw/t+LDnOZRjhP7h84CX27gXKvH+yBFTh0MNxxGxuHGSbeI/nS6/JTMj6dVj7NgjjZFQtWuBQ4cLfNoBjmAoAt0MXjB87qt231jfegzY7dFoBeuBlJgf7r6BaV2JJ0mAzImDd86PdjAP4HEC20sdxEL0XZHoKO/+NlsMBz3P34Odl1sR2D2/mXsyhGXZSgvW98pLryn2DCoSQsgQzXjyP93AGs3GMePGa+yAbFDJO8S3S9O2POdDSFFNmqQYMjJzndkIkNOG2/RezKMRYtrMzJj879lR7bpDu5usipzPKddZbK3o5wK+jkxYS7cvDdktRTr2u9iSslyIA9oOvREbjxKpnBsx4/V3x8t6B2KRtUK+ND3Ej3wB4PQTaDLlP+8mIPpXNAudEuCQWJLEqvofOGrs5fc8KJEUG8bi35olyQfrkOkL/3Q3rAl1VAXxeyog5Cv3hIcePrZCU/rcmmNEhm7SZPHxBmw7aNioYAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**Quantum error correction brief (as of 2026-12-10)**\n\n**1. Five newest arXiv papers**\n- **\"Hello Quantum World! A rigorous, non-mathematical introduction to quantum information science\"**: Edwin Barnes, Sophia E. Economou (2026-12-09). General intro to quantum information, not QEC-specific.\n- **\"Online Neural Postselection of Fault-Tolerant Quantum Resources\"**: Hongkun Chen, Grace M. Sommers, J. Wilson Staples, Yifan F. Zhang (2026-12-07). Framework for online postselection of resource states to suppress logical errors.\n- **\"Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders\"**: Kazi Mahathir Rahman, Kazi Yeasir Arafat (2026-12-07). Checks exhaustively whether neural surface-code decoders keep their distance-based fault-tolerance guarantee, and trains them to pass.\n- **\"Improving Weighted Union-Find Decoding Toward MWPM for Near-Term Surface-Code Quantum Computing\"**: Heramb Kumar Karil, Selvagangai C., Foram P. Shingala, Natarajan Venkatachalam (2026-12-07). Narrows the logical error rate gap between the fast Weighted Union-Find decoder and minimum-weight perfect matching.\n- **\"Fault-Tolerant Compilation of Guppy Programs\"**: Pablo Andres-Martinez, Henry Semenenko, Maximilian R\u00fcsch, Callum Macpherson, Alec Edgington (2026-12-07). Open-source Guppy FT framework that automatically encodes programs with QEC architectures.\n\n**2. Hacker News, past week**\n- No stories found. I searched the last 7 and last 14 days and got zero results.\n- The most recent QEC stories I found are older: a Nature real-time QEC paper (2026-06-02, 4 points) and a \"curious symmetry between QEC and the brain\" post (2026-08-28, 6 points). Neither is from the past week.\n- Top all-time hits for reference: \"Understanding Google's Quantum Error Correction Breakthrough\" (183 points, 98 comments, 2024-11-22, quantum-machines.co/blog/understanding-googles-quantum-error-correction-breakthrough/).\n\n**3. Most-starred GitHub repo**\n- **tqec/tqec**: 395 stars, Python. Design automation tools for topological quantum error correction. Last updated 2026-12-09.\n- Runners-up: qiskit-community/qiskit-ignis (170, deprecated), NVIDIA/Ising-Decoding (126, AI QEC decoder training recipes), quantumlib/tesseract-decoder (124).\n\n**4. Wikipedia summary**\n- Quantum error correction (QEC) is a set of techniques used in quantum memory and quantum computing to protect quantum information from errors caused by decoherence and other quantum noise. Schemes that use codewords stabilized by commuting operators are called stabilizer codes, and their codewords are quantum error-correcting codes (QECCs).",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

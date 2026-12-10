@@ -1,0 +1,117 @@
+{
+ "request": "Morning. Quick brief on vector databases before reading group.\n\nNeed four things:\n1. The 5 newest arXiv papers on vector databases. Titles, authors, dates, one-line takeaway each.\n2. Hacker News stories about vector databases from the past week. Titles, points, links.\n3. The most-starred GitHub repo for vector databases. Name, star count, what it does.\n4. A short Wikipedia summary of \"Vector database.\"\n\nKeep it tight. I'm reading this on my phone.",
+ "system": "You are a personal assistant with a very large toolbox: public data services (encyclopedia, papers, news, code hosting, weather, currency, maps, holidays, package registries, vulnerability databases, ...) and the internal tools of the company you work for (Acme Outdoor). Most tools are not loaded yet: search for what you need. Nobody will answer questions mid-task, so act on your own judgement and finish every part. Today is 2026-12-10. When done, reply with a concise answer covering every part of the request.\n\nMemory: 2 similar past request(s) were done with these tools, in this order (already loaded for you): arxiv_search -> hn_search -> gh_search_repos -> wikipedia_get_summary. Search for anything else you need.\nMemory: argument values that were the same in those jobs (reuse unless this request says otherwise): gh_search_repos(sort='stars'); arxiv_search(sort_by='submittedDate'); hn_search(since_days='7')",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Morning. Quick brief on vector databases before reading group.\n\nNeed four things:\n1. The 5 newest arXiv papers on vector databases. Titles, authors, dates, one-line takeaway each.\n2. Hacker News stories about vector databases from the past week. Titles, points, links.\n3. The most-starred GitHub repo for vector databases. Name, star count, what it does.\n4. A short Wikipedia summary of \"Vector database.\"\n\nKeep it tight. I'm reading this on my phone."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSwwYKEAgUGAI4AUIIdGhpbmtpbmcSDNezc3eyoNLE+TTzZhoMMW46Ykd75tClifvkIjBMqf/Hlj3gkZSaUI0JjwxjTZ4UrHGJmjdHO6pyY3vJjaJSavA13ow3MJ1VkOkiyrAq4AXjK2zYYYy53io/5+KcwZ6bl4RW1uhEjIvb1LbmElPhPqxBpY52xt5vGyKYNSMyAocjD4DfB3fOK+ffb08oH0igESP1v+p11eKRwd1UgwZfn9b2vGQT+jVc1kSLN4hwMLEr1sbL2nhNIR/MS+U1M26cI3qxal1L7CDKweAyz8sYjdff3X2lPOlaNG0y5ISoZhz9JZgUiZYesxKbZn9pJ2cywjM/YYrel1GAGV4cDCjOMNR11LkG5BmxrQHBNbIK2Fq9+mHBdRgG7zottPqT0sYKBNyhiARD7u3z7Hti+CvX8W6+ELS6d2Cevod/iWOwYTdEjBfy5EtkJ9PA7sjyLVckLEjqxqiCwZnzmd6xqr/GJxrp8cxuqAguuPoE6K6BpX8uGvvhl5Hybv4AkqYtqhmj1Ga5FavUp6JOA4EIjUMkkyt95VkZajiL9zlOomMyg7WIffDi2Z8mwJcSWK+1ZScOHIW681G+9Bh3sLC+4y4puaOLh+bxOozXWITRHedEauPGit2ib2StErrNYfmxQ9/K1qSrbzLPx/CQBBhaUaP0vFT5Y1tFtCbjsn0fNNiAp3lfPmVfKJhSxdWBjGayWPTsMv5BEmvcNYly/YHfkNtePTQdCIvu6ppTySiKirjajVnYc3KNSaH87KzVAK613izQdGQhWqo0pdVTrWd3ffAPtc8UxkAzyU+wcd3iOp5Tlz/qhup7nxwqoZznT4Amvs+/7rX+wOVhig5v7A+ZpV9WdNVaWqbYkz8W5HcBCPGI28/fq37I2rgwrba1jEAh+7vkGTCPtWVRZi7S0UrM7XH39g4B8GCxDFaGxnlCngAwWQxPiHUFgfG/x92mllZAMifiHz/woeR9dCckvQCE6X/uIQZt7iiBFGcFg4q23wIR4OYa8adh92vAcFdQFk2pfwnGE1UwekuanWfKKLUu5GRtvj/enoxUxYwl+WFGO0pp3AmppSZuxQ6iG/KStVIpOCKQGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_019pJZvHsR8hux9QB9oMk5KP",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vector databases",
+      "sort_by": "submittedDate",
+      "max_results": 5
+     },
+     "name": "arxiv_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01DN8hCLbAKax62qGz7ZC8sA",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vector database",
+      "since_days": 7
+     },
+     "name": "hn_search",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01E7XwF1madqWCBVYyxtxo9D",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "vector database",
+      "sort": "stars",
+      "limit": 5
+     },
+     "name": "gh_search_repos",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01CtrfsDZ6m7s9sS9bZf8Chk",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "title": "Vector database"
+     },
+     "name": "wikipedia_get_summary",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_019pJZvHsR8hux9QB9oMk5KP",
+     "content": "[{\"id\": \"2612.09422v1\", \"title\": \"EduRAG: A Retrieval-Augmented Chatbot for Open Educational Resource Discovery\", \"published\": \"2026-12-06\", \"authors\": [\"Tayyab Ali\", \"Sowmya Sathi\", \"Shivani Samarla\", \"Hong Li\", \"Xiaocan Lucy Wang\"], \"abstract\": \"The increasing accessibility of open educational resources (OER) has posed new obstacles for the efficient identification of pertinent learning materials due to the fragmented nature of digital repositories. Based on a grant-supported research project at Towson University, this article presents EduRAG, a research-driven chatbot built on Retrieval-Augmented Generation (RAG), designed to enhance acc\\u2026\"}, {\"id\": \"2612.07772v1\", \"title\": \"Plasmod: An Agent-Native Database for Event-Derived Memory, State, and Evidence\", \"published\": \"2026-12-04\", \"authors\": [\"Zhenke Duan\", \"Yongsheng Yang\", \"Bo Hu\", \"Fanghen Li\", \"Xiaochuan Ding\"], \"abstract\": \"Long-running AI agents continuously generate observations, tool results, state updates, artifacts, memories, and inter-agent messages. Reusing these records requires semantic retrieval together with object identity, causal provenance, temporal validity, and access scope. Existing systems often distribute these responsibilities across relational databases, vector databases, and hybrid storage syste\\u2026\"}, {\"id\": \"2612.07423v1\", \"title\": \"EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG\", \"published\": \"2026-12-04\", \"authors\": [\"Jigyansha Jeevan Rout\", \"Amlan Anurag\"], \"abstract\": \"Retrieval-augmented generation is moving onto phones and other edge devices, where the retrieval layer must fit in a small binary, run without a server, and perform well on mobile processors. We present EdgeVDB, an open-source embedded vector database written in C++17 with a single C interface used by Kotlin, Swift and Python bindings. Around an HNSW index it packages lexical (BM25) and structural\\u2026\"}, {\"id\": \"2612.13771v1\", \"title\": \"Async Attention\", \"published\": \"2026-12-03\", \"authors\": [\"Jonas Knupp\", \"Sohir Maskey\", \"Philipp Scholl\", \"Kristian Kersting\"], \"abstract\": \"Long-context LLM decoding is slow and memory-intensive since layers wait for attention to read a growing KV cache that fills scarce GPU memory. We introduce asynchronous attention (async attention), which delays the use of attention outputs to later steps, taking attention off the critical path. During decode, async attention can run in parallel with subsequent layers, be batched across adjacent t\\u2026\"}, {\"id\": \"2612.01725v1\", \"title\": \"Emotion-Disentangled Memory Management Framework for LLM Agents\", \"published\": \"2026-12-01\", \"authors\": [\"Peng Liu\", \"Jihao Zhao\", \"Zhen Tao\", \"Yansong Zhang\", \"Cuiping Li\"], \"abstract\": \"Large Language Models (LLMs) and memory system agents have become essential for long-term conversational interactions. However, existing LLM-based conversational agents typically treat emotional information as general contextual tokens, resulting in uniform memory processing that dilutes personalization and undermines user trust. To bridge this gap, we propose an \\\\textbf{E}motion-Disentangled \\\\tex\\u2026\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01DN8hCLbAKax62qGz7ZC8sA",
+     "content": "[{\"id\": \"50822887\", \"title\": \"Show HN: I Benchmarked Grep vs. Serena vs. Semble for Claude Code\", \"points\": 1, \"comments\": 0, \"created\": \"2026-12-09\", \"url\": \"https://github.com/vkuprin/grep-vs-serena-vs-semble\"}, {\"id\": \"50810173\", \"title\": \"Show HN: For anime lovers \\u2013 an anime semantic discovery and recommendation API\", \"points\": 2, \"comments\": 0, \"created\": \"2026-12-08\", \"url\": \"https://aarecords.tech/\"}, {\"id\": \"50795289\", \"title\": \"SaaS is not dead. This is what we did for a to-b order\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-07\", \"url\": null}, {\"id\": \"50791995\", \"title\": \"LLMs can natively read and write vector databases\", \"points\": 1, \"comments\": 1, \"created\": \"2026-12-07\", \"url\": \"https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8\"}, {\"id\": \"50789252\", \"title\": \"LLMs can natively read and write vector databases\", \"points\": 3, \"comments\": 0, \"created\": \"2026-12-07\", \"url\": \"https://twitter.com/jxmnop/status/2129696948122943677\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01E7XwF1madqWCBVYyxtxo9D",
+     "content": "[{\"full_name\": \"redis/redis\", \"stars\": 77992, \"description\": \"For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data structure server, and document and vector query engine.\", \"language\": \"C\", \"updated\": \"2026-12-09\"}, {\"full_name\": \"pathwaycom/serviette\", \"stars\": 58613, \"description\": \"A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. Built on Pathway.\", \"language\": \"Python\", \"updated\": \"2026-11-10\"}, {\"full_name\": \"milvus-io/milvus\", \"stars\": 46845, \"description\": \"Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search\", \"language\": \"Go\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"pingcap/tidb\", \"stars\": 40814, \"description\": \"TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructur\\u2026\", \"language\": \"Go\", \"updated\": \"2026-12-10\"}, {\"full_name\": \"The-Vibe-Company/quivr\", \"stars\": 39682, \"description\": \"An open-source engine that turns continuous content streams into search and monitoring. Durable ingestion, hybrid search, alerts, and plugins for formats, models and business rules.\", \"language\": \"Go\", \"updated\": \"2026-12-10\"}]",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01CtrfsDZ6m7s9sS9bZf8Chk",
+     "content": "{\"title\": \"Vector database\", \"description\": \"Type of database that uses vectors to represent other data\", \"summary\": \"A vector database, vector store or vector search engine is a database that stores and retrieves embeddings of data in vector space. Vector databases typically implement approximate nearest neighbor algorithms so users can search for records semantically similar to a given input, unlike traditional databases which primarily look up records by exact match. Use-cases for vector databases include similarity search, semantic search, multi-modal search, recommendations engines, object detection, and retrieval-augmented generation (RAG).\", \"url\": \"https://en.wikipedia.org/wiki/Vector_database\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSjQsKEAgUGAI4AUIIdGhpbmtpbmcSDOBFfLkgJqHnMoaTHBoM+WG9R/Zc8+vW+BQ3IjCcLNovERWgPWtSM2w7EhbEsCS4aNFhcct1OlXvg7nUYjEidxzD6Xbhukx28XaZmvUqqgp5fNe3CBtEM5UshCJ62jKHX+Fa3KLEpBdstr9xbrxesSgbmYDaXogmbyV2nRH+X52h9Egff+y5NKqLw9957MbP2O7mpBb8qVx1mn6uCvEF96sfrDj9PxtBJTt3Bk3rb+0MFrZICUM5a6+IbdjuvDdI2FfEAmrvcNJ57s3vLt76dWq/GvZp5c8DVJoUxAJLvosiC2v1yJHdbwdnO5vcMHqcuEnOsmg0OvU/B9f+8BofbU94BERXdsHdQHVQvAebVjSKvMdUf8J65GcQ6jd+km0ehLFSJ/kt2cQS7ulfVgB15Sv+TBEBnBG1U1IW9EondLdqOvwo/+srxegwAThyn77sOBXK1VQig5uL+QBXR4GSLJGucp+JwStsakU3qJPPWZXqhr0bO0BZ8+q+rB9CDP3XukFdCZhFs6Pxx1w3Zo2AF3yOcaVfTj+Nt2f8yRhtXXHqRjgmaILLgb59SoXofjr5a4CXXZtCz0z8VhJXswgISSa/gi1biFwq+h958Cv7UQ1QPPRyNumiY7IUO4VeGJUvWD1Edsv7rjqu2f1DKvE+fJSEfSSNdHa+sWZrEdnUZ/sG+pYAdUt/2ioJE+vreYjzKidxb+Bs2pfYYXvZV5O+RZeNzm+htDk3ITeLi+tO4HY3oqctsP63vslFtQ5ZLYyYmJv8gPIhXTTX3n1zCpEIqES1nueiGy2I7EZNEZp+6cOheRhQWu0Qv4Dp+bMmkALeqweR3O3nIwF7XGPUpo20V0imMlhP19nfDmVdUZ/Foz2ij3sXc9AucI9HoxQ9BnpQbO0iestAb9LSOGUY80gOJb9quFTF1qJXdjpJeKJgKBAc+49+3gAsEvwGzcHbHAoSCtJMfi5SynZIuRdYjpQxItz1ny5LIw5OsbHCIMm5AoXx89WjRYyenNERQGomTneQf2p+JZIb93B6fOhbyt7xH0ZZCIQZQ3xxexCNaD39gt5peBZMODcF5jPFKyirjzOzLXEl1kXkVP3WmvFt8gXqu8buYBOZAtDnnot/0NX4TBWZ0ok9dUw+OzyDGRXCLy3oYu2ElhzBNIozpNNuJpP/dSb3WDdYJIO9d4+6XtrKyciRtN7bWsM1lKb74kjkGpFayiWi4CwG0Aorre6mPodH0pCTtIRSFXWQ+mr7YsJWwdSx+lDXZPWjP1t5Sj9igVtue+EpIxCLb9YHwoKTm+W0/IuOxBcQ5n8xbJOaI1G3YBQhkA3QHp3PimTz3vxp9M5/VA4jDjj3qZ+wbE8bBziH7iE7gnF7ktXgvHXxKCj62DEHniOiwbowUG7kRoNcsdumc1tNI300OAvx1PMVqT5sDgJCnf3X2BC3UofSapl0kJ2Pl61RXEJOD81e/+BEPT2n8nFVZpAnmdTXpX9pPCy5+XjFmbA93UBCNC+PJWSHDuEwA1CZjOmQ390Q8P1lvaIMd4DdOsA1KEc8yUeZqCWyP4BRmWlFDtJMl38QW21jAYz+CfhfBIGKouMK4Ap8LwH0+frh+f5laqNNq1yYS93lZQrgrGkNEoUGj/kS8wmGaHP3o9sCfgqNQliQN9QKf5CbJKtaO8Ltzin1nDjKH/340ejjAC681Ci2yvWcaIkBuCvmjJgN/06QS9E6Uwsf99dp2xGe7KlnFY7Z6dzo9pptvrCCG9ZVjCxbQmSPIuXzjztLIZH4aQ00PsmG5IL4TfYVZBSt5bddAq0KVATTH0kqht5zbcqdh273GRRE0rwRpYZ6H84YAitKIsGlH24mjuAzdP/Fjek7WWhXWBgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "citations": null,
+     "text": "**1. Newest arXiv papers on vector databases** (only 2 are really about vector DBs; the rest are adjacent)\n- **EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG**, Rout & Anurag, Dec 4. Open-source C++ embedded vector DB with HNSW plus BM25 search, for phones and edge devices.\n- **Plasmod: An Agent-Native Database for Event-Derived Memory, State, and Evidence**, Duan et al., Dec 4. Argues AI agents need a unified store that replaces separate relational, vector, and hybrid systems.\n- **EduRAG: A Retrieval-Augmented Chatbot for Open Educational Resource Discovery**, Ali et al., Dec 6. RAG chatbot for finding educational resources; vector retrieval is an application, not the focus.\n- **Async Attention**, Knupp et al., Dec 3. LLM decoding speedup; not about vector databases.\n- **Emotion-Disentangled Memory Management Framework for LLM Agents**, Liu et al., Dec 1. Memory for conversational agents; not about vector databases.\n\n**2. Hacker News, past 7 days** (all low traction)\n- **LLMs can natively read and write vector databases**, 3 pts. https://twitter.com/jxmnop/status/2129696948122943677\n- **LLMs can natively read and write vector databases**, 1 pt, 1 comment. https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8\n- **Show HN: I Benchmarked Grep vs. Serena vs. Semble for Claude Code**, 1 pt. https://github.com/vkuprin/grep-vs-serena-vs-semble\n- **Show HN: For anime lovers, an anime semantic discovery and recommendation API**, 2 pts. https://aarecords.tech/\n\nOnly the first two are really on topic.\n\n**3. Most-starred GitHub repo for vector databases**\n- **Milvus** (milvus-io/milvus): about 46.8k stars. A high-performance, cloud-native vector database for scalable approximate nearest-neighbor search. Written in Go, updated today.\n- For reference, Redis (redis/redis, about 78k stars) is more popular overall, but it's a general-purpose database with vector search as one feature.\n\n**4. Wikipedia: \"Vector database\"**\nA vector database (also called a vector store or vector search engine) stores and retrieves embeddings of data in vector space. It usually uses approximate nearest-neighbor algorithms to find items semantically similar to a query, rather than exact-match lookups. Common uses include semantic and multimodal search, recommendations, object detection, and retrieval-augmented generation (RAG).",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}
