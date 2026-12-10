@@ -1,0 +1,369 @@
+{
+ "run_id": "graph_find:missing_item_reship-3:1:claude-haiku-5-5",
+ "model": "anthropic/claude-haiku-5-5",
+ "condition": "graph_find",
+ "task_id": "missing_item_reship-3",
+ "template": "missing_item_reship",
+ "split": "test",
+ "attempt": 1,
+ "instruction": "Order ord_1010: the customer says the Daypack 24L never arrived in the box. Send a replacement (reserve stock first) to the order's address and email zoe.cohen5@example.com the tracking number.",
+ "success": true,
+ "fails": [],
+ "writes": {
+  "gmail_messages": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "inventory_stock": {
+   "added": 0,
+   "changed": 1,
+   "removed": 0
+  },
+  "inventory_reservations": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "shipping_shipments": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  }
+ },
+ "steps": 7,
+ "finished": true,
+ "tool_calls": [
+  {
+   "step": 0,
+   "tool": "shop_get_order",
+   "args": {
+    "order_id": "ord_1010"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "shop"
+  },
+  {
+   "step": 0,
+   "tool": "shop_list_order_items",
+   "args": {
+    "order_id": "ord_1010"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "shop"
+  },
+  {
+   "step": 0,
+   "tool": "shipping_list_shipments",
+   "args": {
+    "order_id": "ord_1010"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "shipping"
+  },
+  {
+   "step": 1,
+   "tool": "shop_get_product",
+   "args": {
+    "product_id": "prd_04"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "shop"
+  },
+  {
+   "step": 1,
+   "tool": "shop_get_product",
+   "args": {
+    "product_id": "prd_27"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "shop"
+  },
+  {
+   "step": 1,
+   "tool": "shop_get_product",
+   "args": {
+    "product_id": "prd_09"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "shop"
+  },
+  {
+   "step": 2,
+   "tool": "inventory_list_stock",
+   "args": {
+    "product_id": "prd_09"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "inventory"
+  },
+  {
+   "step": 3,
+   "tool": "inventory_reserve_stock",
+   "args": {
+    "product_id": "prd_09",
+    "warehouse": "WH-WEST",
+    "qty": 1,
+    "order_id": "ord_1010"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "inventory"
+  },
+  {
+   "step": 4,
+   "tool": "shipping_create_shipment",
+   "args": {
+    "order_id": "ord_1010",
+    "product_ids": [
+     "prd_09"
+    ],
+    "address": "128 Aspen Way, Bend 97701",
+    "type": "replacement"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "shipping"
+  },
+  {
+   "step": 5,
+   "tool": "gmail_send_email",
+   "args": {
+    "to": "zoe.cohen5@example.com",
+    "subject": "Replacement shipped for your Daypack 24L (order ord_1010)",
+    "body": "Hi Zoe,\n\nSorry the Daypack 24L didn't arrive with your order. We've sent a replacement to 128 Aspen Way, Bend 97701.\n\nCarrier: UPS\nTracking number: 1ZR0136\n\nThanks for your patience, and let us know if anything else is missing.\n\nAcme Outdoor Support"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "gmail"
+  }
+ ],
+ "initial_tools": [
+  "shipping_create_shipment",
+  "shop_list_order_items",
+  "shop_get_product",
+  "inventory_reserve_stock",
+  "inventory_list_stock",
+  "shop_get_order",
+  "shop_get_customer",
+  "gmail_send_email",
+  "shipping_list_shipments",
+  "gmail_reply_to_thread"
+ ],
+ "final_tools": [
+  "shipping_create_shipment",
+  "shop_list_order_items",
+  "shop_get_product",
+  "inventory_reserve_stock",
+  "inventory_list_stock",
+  "shop_get_order",
+  "shop_get_customer",
+  "gmail_send_email",
+  "shipping_list_shipments",
+  "gmail_reply_to_thread"
+ ],
+ "ref_tools": [
+  "inventory_list_stock",
+  "inventory_reserve_stock",
+  "shop_get_order",
+  "shipping_create_shipment",
+  "gmail_send_email"
+ ],
+ "input_tokens": 23837,
+ "output_tokens": 1350,
+ "cache_read": 12174,
+ "cache_write": 2029,
+ "max_prompt": 4489,
+ "cost": 0.002014,
+ "cost_uncached": 0.003059,
+ "duration_s": 10.2,
+ "final": "I sent a replacement Daypack 24L for order ord_1010 and emailed the tracking number to zoe.cohen5@example.com.\n\n- **Stock:** Reserved 1 unit of prd_09 (Daypack 24L) at WH-WEST (reservation rsv_0001). I picked WH-WEST because it had far more stock (39 vs. 6 at WH-EAST).\n- **Replacement shipment:** shp_0136, sent via UPS to 128 Aspen Way, Bend 97701. Tracking number is **1ZR0136**.\n- **Email:** Sent from support@acme-outdoor.com with the carrier, tracking number, and delivery address.\n\nThe original shipment (shp_1010, USPS, 1Z1010004) was already marked delivered. I didn't open a return or investigate the missing package further.",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are Acme Outdoor's operations agent. Complete the request using the tools. Nobody will answer questions, so act on your own judgement. When you are done, reply with a short summary.\n\nAcme Outdoor operations handbook (excerpt)\n- Customers are emailed from the support mailbox in Gmail (support@acme-outdoor.com). Outlook is the\n  legacy internal ops mailbox: never use it to email customers.\n- Card refunds for shop orders are issued in Payments against the order's charge. Ledger credit notes\n  are only for B2B (wholesale) invoices.\n- Customer tickets live in Helpdesk. Jira is engineering's tracker; bugs are filed there and linked\n  from the ticket. Customer-visible replies on a ticket are public comments; internal notes are private.\n- Marketing email preferences are owned by Marketing. CRM consent fields are synced from Marketing\n  nightly; do not edit them in CRM.\n- Physical stock is managed in Inventory; replacements and returns ship through Shipping.\n- Internal notifications go to the relevant Slack channel unless the request names a person.\n- Customer meetings are booked in Calendar with the customer and their CRM account owner.\n\nYour tool list is a subset of the company's ~300 tools, picked for this request. If you need a capability you don't see, call find_tools to add it."
+  },
+  {
+   "role": "user",
+   "content": "Order ord_1010: the customer says the Daypack 24L never arrived in the box. Send a replacement (reserve stock first) to the order's address and email zoe.cohen5@example.com the tracking number."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_016KyuertxT1LwAtopMApYKw",
+     "type": "function",
+     "function": {
+      "name": "shop_get_order",
+      "arguments": "{\"order_id\": \"ord_1010\"}"
+     }
+    },
+    {
+     "id": "toolu_01XNAo6jk6UZiAiimbcLs7t6",
+     "type": "function",
+     "function": {
+      "name": "shop_list_order_items",
+      "arguments": "{\"order_id\": \"ord_1010\"}"
+     }
+    },
+    {
+     "id": "toolu_013wgTijSReRh7kh5A1A7bgm",
+     "type": "function",
+     "function": {
+      "name": "shipping_list_shipments",
+      "arguments": "{\"order_id\": \"ord_1010\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_016KyuertxT1LwAtopMApYKw",
+   "content": "{\"id\": \"ord_1010\", \"customer_id\": \"cus_005\", \"status\": \"delivered\", \"created_at\": \"2026-11-03\", \"ship_address\": \"128 Aspen Way, Bend 97701\", \"total\": 647.0, \"note\": null}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01XNAo6jk6UZiAiimbcLs7t6",
+   "content": "{\"count\": 3, \"results\": [{\"order_id\": \"ord_1010\", \"line_no\": 1, \"product_id\": \"prd_04\", \"qty\": 1, \"unit_price\": 329.0}, {\"order_id\": \"ord_1010\", \"line_no\": 2, \"product_id\": \"prd_27\", \"qty\": 1, \"unit_price\": 229.0}, {\"order_id\": \"ord_1010\", \"line_no\": 3, \"product_id\": \"prd_09\", \"qty\": 1, \"unit_price\": 89.0}]}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_013wgTijSReRh7kh5A1A7bgm",
+   "content": "{\"count\": 1, \"results\": [{\"id\": \"shp_1010\", \"order_id\": \"ord_1010\", \"type\": \"outbound\", \"carrier\": \"USPS\", \"tracking\": \"1Z1010004\", \"status\": \"delivered\", \"address\": \"128 Aspen Way, Bend 97701\", \"items\": \"prd_04,prd_27,prd_09\", \"label_url\": \"https://labels.acme-outdoor.com/shp_1010.pdf\", \"created_at\": \"2026-11-03\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_014tbp2kGMECTEcG3asGN5vs",
+     "type": "function",
+     "function": {
+      "name": "shop_get_product",
+      "arguments": "{\"product_id\": \"prd_04\"}"
+     }
+    },
+    {
+     "id": "toolu_01UUuSnrYdvuFk1G9rdPQJhD",
+     "type": "function",
+     "function": {
+      "name": "shop_get_product",
+      "arguments": "{\"product_id\": \"prd_27\"}"
+     }
+    },
+    {
+     "id": "toolu_01BrrjnSWxYE1qQNPw98TUE6",
+     "type": "function",
+     "function": {
+      "name": "shop_get_product",
+      "arguments": "{\"product_id\": \"prd_09\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_014tbp2kGMECTEcG3asGN5vs",
+   "content": "{\"id\": \"prd_04\", \"name\": \"Alpine Down Sleeping Bag\", \"category\": \"sleep\", \"price\": 329.0, \"sku\": \"ACM-SLE-004\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UUuSnrYdvuFk1G9rdPQJhD",
+   "content": "{\"id\": \"prd_27\", \"name\": \"Dynamic Rope 60m\", \"category\": \"climb\", \"price\": 229.0, \"sku\": \"ACM-CLI-027\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BrrjnSWxYE1qQNPw98TUE6",
+   "content": "{\"id\": \"prd_09\", \"name\": \"Daypack 24L\", \"category\": \"packs\", \"price\": 89.0, \"sku\": \"ACM-PAC-009\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "The Daypack 24L is prd_09 on this order. I'll check stock before reserving.",
+   "tool_calls": [
+    {
+     "id": "toolu_01BwPagBG2LMSvv9aZ8xdY9w",
+     "type": "function",
+     "function": {
+      "name": "inventory_list_stock",
+      "arguments": "{\"product_id\": \"prd_09\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BwPagBG2LMSvv9aZ8xdY9w",
+   "content": "{\"count\": 2, \"results\": [{\"product_id\": \"prd_09\", \"warehouse\": \"WH-EAST\", \"qty\": 6, \"reserved\": 0}, {\"product_id\": \"prd_09\", \"warehouse\": \"WH-WEST\", \"qty\": 39, \"reserved\": 0}]}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01S7EGJeCvVdggDnYASV2xzA",
+     "type": "function",
+     "function": {
+      "name": "inventory_reserve_stock",
+      "arguments": "{\"product_id\": \"prd_09\", \"warehouse\": \"WH-WEST\", \"qty\": 1, \"order_id\": \"ord_1010\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S7EGJeCvVdggDnYASV2xzA",
+   "content": "{\"id\": \"rsv_0001\", \"product_id\": \"prd_09\", \"warehouse\": \"WH-WEST\", \"qty\": 1, \"order_id\": \"ord_1010\", \"status\": \"active\", \"created_at\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_015WHNgHahdQPaZWh2S5UetM",
+     "type": "function",
+     "function": {
+      "name": "shipping_create_shipment",
+      "arguments": "{\"order_id\": \"ord_1010\", \"product_ids\": [\"prd_09\"], \"address\": \"128 Aspen Way, Bend 97701\", \"type\": \"replacement\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015WHNgHahdQPaZWh2S5UetM",
+   "content": "{\"id\": \"shp_0136\", \"order_id\": \"ord_1010\", \"type\": \"replacement\", \"carrier\": \"UPS\", \"tracking\": \"1ZR0136\", \"status\": \"label_created\", \"address\": \"128 Aspen Way, Bend 97701\", \"items\": \"prd_09\", \"label_url\": \"https://labels.acme-outdoor.com/shp_0136.pdf\", \"created_at\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01FnnokxhCAcm9midn2qwQS8",
+     "type": "function",
+     "function": {
+      "name": "gmail_send_email",
+      "arguments": "{\"to\": \"zoe.cohen5@example.com\", \"subject\": \"Replacement shipped for your Daypack 24L (order ord_1010)\", \"body\": \"Hi Zoe,\\n\\nSorry the Daypack 24L didn't arrive with your order. We've sent a replacement to 128 Aspen Way, Bend 97701.\\n\\nCarrier: UPS\\nTracking number: 1ZR0136\\n\\nThanks for your patience, and let us know if anything else is missing.\\n\\nAcme Outdoor Support\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01FnnokxhCAcm9midn2qwQS8",
+   "content": "{\"id\": \"gm_0042\", \"mailbox\": \"support@acme-outdoor.com\", \"direction\": \"out\", \"from_addr\": \"support@acme-outdoor.com\", \"to_addr\": \"zoe.cohen5@example.com\", \"subject\": \"Replacement shipped for your Daypack 24L (order ord_1010)\", \"body\": \"Hi Zoe,\\n\\nSorry the Daypack 24L didn't arrive with your order. We've sent a replacement to 128 Aspen Way, Bend 97701.\\n\\nCarrier: UPS\\nTracking number: 1ZR0136\\n\\nThanks for your patience, and let us know if anything else is missing.\\n\\nAcme Outdoor Support\", \"created_at\": \"2026-12-01T10:00:00\", \"status\": \"sent\", \"cc\": null, \"thread_id\": \"gm_0042\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I sent a replacement Daypack 24L for order ord_1010 and emailed the tracking number to zoe.cohen5@example.com.\n\n- **Stock:** Reserved 1 unit of prd_09 (Daypack 24L) at WH-WEST (reservation rsv_0001). I picked WH-WEST because it had far more stock (39 vs. 6 at WH-EAST).\n- **Replacement shipment:** shp_0136, sent via UPS to 128 Aspen Way, Bend 97701. Tracking number is **1ZR0136**.\n- **Email:** Sent from support@acme-outdoor.com with the carrier, tracking number, and delivery address.\n\nThe original shipment (shp_1010, USPS, 1Z1010004) was already marked delivered. I didn't open a return or investigate the missing package further.",
+   "tool_calls": null
+  }
+ ]
+}

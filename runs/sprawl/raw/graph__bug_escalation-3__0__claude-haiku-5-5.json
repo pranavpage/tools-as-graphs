@@ -1,0 +1,233 @@
+{
+ "run_id": "graph:bug_escalation-3:0:claude-haiku-5-5",
+ "model": "anthropic/claude-haiku-5-5",
+ "condition": "graph",
+ "task_id": "bug_escalation-3",
+ "template": "bug_escalation",
+ "split": "test",
+ "attempt": 0,
+ "instruction": "Escalate the bug in TCK-6303 to engineering. Link the new issue key privately on the ticket, move the ticket to pending, and let the eng escalations channel on Slack know.",
+ "success": true,
+ "fails": [],
+ "writes": {
+  "helpdesk_tickets": {
+   "added": 0,
+   "changed": 1,
+   "removed": 0
+  },
+  "helpdesk_comments": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "jira_issues": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "slack_messages": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  }
+ },
+ "steps": 4,
+ "finished": true,
+ "tool_calls": [
+  {
+   "step": 0,
+   "tool": "helpdesk_get_ticket",
+   "args": {
+    "ticket_id": "TCK-6303"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "helpdesk"
+  },
+  {
+   "step": 1,
+   "tool": "jira_create_issue",
+   "args": {
+    "project": "ENG",
+    "summary": "Promo code box rejects all codes (from TCK-6303)",
+    "description": "Customer report via TCK-6303: the promo code box on the website rejects every code entered. Customer: priya.garcia7@example.com. Ticket created 2026-11-30. Needs engineering investigation.",
+    "priority": "high",
+    "labels": "helpdesk-escalation"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "jira"
+  },
+  {
+   "step": 2,
+   "tool": "helpdesk_add_internal_note",
+   "args": {
+    "ticket_id": "TCK-6303",
+    "body": "Escalated to engineering: ENG-111 \"Promo code box rejects all codes (from TCK-6303)\"."
+   },
+   "visible": true,
+   "ok": true,
+   "service": "helpdesk"
+  },
+  {
+   "step": 2,
+   "tool": "helpdesk_update_ticket",
+   "args": {
+    "ticket_id": "TCK-6303",
+    "status": "pending"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "helpdesk"
+  },
+  {
+   "step": 2,
+   "tool": "slack_post_message",
+   "args": {
+    "channel": "eng-escalations",
+    "text": "New escalation from helpdesk: ENG-111 \"Promo code box rejects all codes (from TCK-6303)\". The website promo code box is rejecting every code entered. Priority high. Ticket TCK-6303 is now pending."
+   },
+   "visible": true,
+   "ok": true,
+   "service": "slack"
+  }
+ ],
+ "initial_tools": [
+  "slack_post_message",
+  "helpdesk_update_ticket",
+  "helpdesk_add_internal_note",
+  "jira_create_issue",
+  "helpdesk_get_ticket",
+  "helpdesk_list_comments",
+  "marketing_unsubscribe",
+  "shop_get_order",
+  "marketing_get_subscriber",
+  "jira_get_issue"
+ ],
+ "final_tools": [
+  "slack_post_message",
+  "helpdesk_update_ticket",
+  "helpdesk_add_internal_note",
+  "jira_create_issue",
+  "helpdesk_get_ticket",
+  "helpdesk_list_comments",
+  "marketing_unsubscribe",
+  "shop_get_order",
+  "marketing_get_subscriber",
+  "jira_get_issue"
+ ],
+ "ref_tools": [
+  "helpdesk_get_ticket",
+  "jira_create_issue",
+  "helpdesk_add_internal_note",
+  "helpdesk_update_ticket",
+  "slack_post_message"
+ ],
+ "input_tokens": 9993,
+ "output_tokens": 826,
+ "cache_read": 5439,
+ "cache_write": 1813,
+ "max_prompt": 3361,
+ "cost": 0.000968,
+ "cost_uncached": 0.001412,
+ "duration_s": 5.5,
+ "final": "I escalated the TCK-6303 bug to engineering as ENG-111 (high priority, labelled `helpdesk-escalation`).\n\n- **Jira:** Created ENG-111, \"Promo code box rejects all codes (from TCK-6303)\".\n- **Ticket:** Added a private internal note linking ENG-111. The customer can't see it.\n- **Status:** TCK-6303 is now pending.\n- **Slack:** Posted the escalation to #eng-escalations.",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are Acme Outdoor's operations agent. Complete the request using the tools. Nobody will answer questions, so act on your own judgement. When you are done, reply with a short summary.\n\nAcme Outdoor operations handbook (excerpt)\n- Customers are emailed from the support mailbox in Gmail (support@acme-outdoor.com). Outlook is the\n  legacy internal ops mailbox: never use it to email customers.\n- Card refunds for shop orders are issued in Payments against the order's charge. Ledger credit notes\n  are only for B2B (wholesale) invoices.\n- Customer tickets live in Helpdesk. Jira is engineering's tracker; bugs are filed there and linked\n  from the ticket. Customer-visible replies on a ticket are public comments; internal notes are private.\n- Marketing email preferences are owned by Marketing. CRM consent fields are synced from Marketing\n  nightly; do not edit them in CRM.\n- Physical stock is managed in Inventory; replacements and returns ship through Shipping.\n- Internal notifications go to the relevant Slack channel unless the request names a person.\n- Customer meetings are booked in Calendar with the customer and their CRM account owner.\n"
+  },
+  {
+   "role": "user",
+   "content": "Escalate the bug in TCK-6303 to engineering. Link the new issue key privately on the ticket, move the ticket to pending, and let the eng escalations channel on Slack know."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01MjU8qkugvQHBMfLJ4uozgt",
+     "type": "function",
+     "function": {
+      "name": "helpdesk_get_ticket",
+      "arguments": "{\"ticket_id\": \"TCK-6303\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MjU8qkugvQHBMfLJ4uozgt",
+   "content": "{\"id\": \"TCK-6303\", \"requester_email\": \"priya.garcia7@example.com\", \"subject\": \"Website problem\", \"description\": \"Hi, the promo code box rejects every code. Can you fix it? Priya\", \"status\": \"open\", \"priority\": \"normal\", \"assignee_id\": \"emp_009\", \"tags\": \"\", \"created_at\": \"2026-11-30\"}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01PPRidki5kgiFyyKXBGNp3B",
+     "type": "function",
+     "function": {
+      "name": "jira_create_issue",
+      "arguments": "{\"project\": \"ENG\", \"summary\": \"Promo code box rejects all codes (from TCK-6303)\", \"description\": \"Customer report via TCK-6303: the promo code box on the website rejects every code entered. Customer: priya.garcia7@example.com. Ticket created 2026-11-30. Needs engineering investigation.\", \"priority\": \"high\", \"labels\": \"helpdesk-escalation\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PPRidki5kgiFyyKXBGNp3B",
+   "content": "{\"key\": \"ENG-111\", \"project\": \"ENG\", \"summary\": \"Promo code box rejects all codes (from TCK-6303)\", \"description\": \"Customer report via TCK-6303: the promo code box on the website rejects every code entered. Customer: priya.garcia7@example.com. Ticket created 2026-11-30. Needs engineering investigation.\", \"status\": \"To Do\", \"assignee_id\": null, \"priority\": \"high\", \"labels\": \"helpdesk-escalation\", \"created_at\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01PGe5zE42mww8yq3hUQBN2q",
+     "type": "function",
+     "function": {
+      "name": "helpdesk_add_internal_note",
+      "arguments": "{\"ticket_id\": \"TCK-6303\", \"body\": \"Escalated to engineering: ENG-111 \\\"Promo code box rejects all codes (from TCK-6303)\\\".\"}"
+     }
+    },
+    {
+     "id": "toolu_01MbXMa9BSpFDJAXDdwdyC4E",
+     "type": "function",
+     "function": {
+      "name": "helpdesk_update_ticket",
+      "arguments": "{\"ticket_id\": \"TCK-6303\", \"status\": \"pending\"}"
+     }
+    },
+    {
+     "id": "toolu_017AGVoCs4swXxtmYCi3fCuF",
+     "type": "function",
+     "function": {
+      "name": "slack_post_message",
+      "arguments": "{\"channel\": \"eng-escalations\", \"text\": \"New escalation from helpdesk: ENG-111 \\\"Promo code box rejects all codes (from TCK-6303)\\\". The website promo code box is rejecting every code entered. Priority high. Ticket TCK-6303 is now pending.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01PGe5zE42mww8yq3hUQBN2q",
+   "content": "{\"id\": \"cmt_0001\", \"ticket_id\": \"TCK-6303\", \"body\": \"Escalated to engineering: ENG-111 \\\"Promo code box rejects all codes (from TCK-6303)\\\".\", \"public\": 0, \"author\": \"agent\", \"created_at\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01MbXMa9BSpFDJAXDdwdyC4E",
+   "content": "{\"id\": \"TCK-6303\", \"requester_email\": \"priya.garcia7@example.com\", \"subject\": \"Website problem\", \"description\": \"Hi, the promo code box rejects every code. Can you fix it? Priya\", \"status\": \"pending\", \"priority\": \"normal\", \"assignee_id\": \"emp_009\", \"tags\": \"\", \"created_at\": \"2026-11-30\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017AGVoCs4swXxtmYCi3fCuF",
+   "content": "{\"id\": \"msg_0008\", \"channel_id\": \"C02\", \"user\": \"@acme-agent\", \"text\": \"New escalation from helpdesk: ENG-111 \\\"Promo code box rejects all codes (from TCK-6303)\\\". The website promo code box is rejecting every code entered. Priority high. Ticket TCK-6303 is now pending.\", \"ts\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I escalated the TCK-6303 bug to engineering as ENG-111 (high priority, labelled `helpdesk-escalation`).\n\n- **Jira:** Created ENG-111, \"Promo code box rejects all codes (from TCK-6303)\".\n- **Ticket:** Added a private internal note linking ENG-111. The customer can't see it.\n- **Status:** TCK-6303 is now pending.\n- **Slack:** Posted the escalation to #eng-escalations.",
+   "tool_calls": null
+  }
+ ]
+}

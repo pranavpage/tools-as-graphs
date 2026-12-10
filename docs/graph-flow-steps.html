@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="conductor-embed-aspect" content="16:9">
+<title>How the tool graph picks tools: one real job</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 22px 0; }
+  header h1 { font-size: 15px; font-weight: 600; margin: 0; flex: 1; }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); cursor: pointer; border: 0; padding: 0; }
+  .dot.on { background: var(--primary); }
+  main { flex: 1; padding: 12px 22px; overflow: hidden; display: flex; }
+  .step { display: none; flex: 1; flex-direction: column; gap: 12px; min-height: 0; }
+  .step.on { display: flex; }
+  .kicker { font-size: 12px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .06em; }
+  h2 { margin: 0; font-size: 22px; }
+  p { margin: 0; line-height: 1.5; max-width: 70ch; }
+  .muted { color: var(--muted-foreground); }
+  .quote { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius); padding: 14px 16px; font-size: 16px; line-height: 1.5; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; font-size: 13px; line-height: 1.45; }
+  .score { font-weight: 700; color: var(--primary); font-size: 18px; }
+  .bars { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+  .bar { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 10px; }
+  .bar code { font-size: 12px; }
+  .fill { height: 12px; border-radius: 6px; background: color-mix(in oklab, var(--primary) 70%, transparent); }
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+  .pill { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-family: var(--font-mono); font-size: 12px; }
+  .pill.hot { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 14%, transparent); }
+  .pill.bad { border-color: var(--destructive); background: color-mix(in oklab, var(--destructive) 14%, transparent); }
+  .pill.search { border-style: dashed; }
+  .arrow { color: var(--muted-foreground); }
+  .grid { display: grid; grid-template-columns: repeat(42, 1fr); gap: 3px; max-width: 760px; }
+  .sq { aspect-ratio: 1; border-radius: 2px; background: color-mix(in oklab, var(--foreground) 12%, transparent); }
+  .sq.on { background: var(--primary); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .big { font-size: 28px; font-weight: 700; }
+  .ok { color: var(--success); font-weight: 700; }
+  .no { color: var(--destructive); font-weight: 700; }
+  .tok { display: grid; grid-template-columns: 170px 1fr 70px; align-items: center; gap: 10px; font-size: 13px; }
+  .tok .fill.gray { background: color-mix(in oklab, var(--foreground) 30%, transparent); }
+  .tok .fill.red { background: color-mix(in oklab, var(--destructive) 60%, transparent); }
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 22px 16px; }
+  button.nav { background: var(--primary); color: var(--primary-foreground); border: 0; border-radius: var(--radius); padding: 8px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+  button.nav[disabled] { opacity: .35; cursor: default; }
+  button.ghost { background: transparent; color: var(--foreground); border: 1px solid var(--border); }
+  .hint { font-size: 12px; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+<header>
+  <h1>How the tool graph picks tools: one real job from our test set</h1>
+  <div class="dots" id="dots"></div>
+</header>
+<main id="main">
+
+  <section class="step">
+    <div class="kicker">Step 1 · The request</div>
+    <h2>A new job arrives</h2>
+    <div class="quote">"Order ord_1010: the customer says the Daypack 24L never arrived in the box. Send a replacement (reserve stock first) to the order's address and email zoe.cohen5@example.com the tracking number."</div>
+    <p>The assistant can use <b>294 tools</b> across 30 company systems. Several look alike: there's a "send email" in Gmail and in an old Outlook mailbox, plus a "save draft". Showing all 294 tools costs a lot of reading. Showing the wrong few means it can't finish.</p>
+    <p class="muted">Question: which handful does it actually need?</p>
+  </section>
+
+  <section class="step">
+    <div class="kicker">Step 2 · Memory search</div>
+    <h2>Find similar jobs done before</h2>
+    <p>Each past successful job is stored in the graph with a "meaning fingerprint" of its wording. We compare the new request's fingerprint with all of them and take the closest.</p>
+    <div class="cards">
+      <div class="card"><div class="score">91% similar</div>"Order ord_1174: the customer says the <b>Climbing Harness</b> never arrived in the box. Send a replacement…"<div class="muted">done twice before</div></div>
+      <div class="card"><div class="score">87% similar</div>"Ivy Cohen emailed that the <b>Trail Running Shoes</b> was missing from order ord_1062. Reserve a unit… ship them a replacement…"<div class="muted">done twice before</div></div>
+      <div class="card"><div class="score">87% similar</div>"Aisha Schmidt emailed that the <b>Headlamp 400lm</b> was missing from order ord_1030…"<div class="muted">also done before</div></div>
+    </div>
+    <p class="muted">Different products and customers, same kind of job. That's the point: companies repeat workflows.</p>
+  </section>
+
+  <section class="step">
+    <div class="kicker">Step 3 · Follow the "USED" links</div>
+    <h2>Which tools did those jobs use?</h2>
+    <p>Each past job links to the tools it used. Tools used by more of the similar jobs (and closer ones) score higher.</p>
+    <div class="bars" id="used"></div>
+  </section>
+
+  <section class="step">
+    <div class="kicker">Step 4 · Follow the "FOLLOWED_BY" links</div>
+    <h2>What usually comes next?</h2>
+    <p>Tools also link to the tool that usually came next, with a count. Following one step catches a next step the similar jobs might have skipped. Here the chains confirm the workflow:</p>
+    <div class="chain"><span class="pill hot">shop_get_order</span><span class="arrow">→ 16× →</span><span class="pill hot">shop_list_order_items</span></div>
+    <div class="chain"><span class="pill hot">inventory_reserve_stock</span><span class="arrow">→ 6× →</span><span class="pill hot">shipping_create_shipment</span></div>
+    <div class="chain"><span class="pill">shop_get_product</span><span class="arrow">→ 7× →</span><span class="pill">shop_get_customer</span></div>
+    <p class="muted">Links from these tools into unrelated jobs (credit notes, address changes) get only a small score, so they don't make the cut.</p>
+  </section>
+
+  <section class="step">
+    <div class="kicker">Step 5 · The shortlist</div>
+    <h2>Hand over 10 of 294 tools</h2>
+    <div class="grid" id="grid"></div>
+    <div class="chain" id="short"></div>
+    <p class="muted">It also gets a "find more tools" button in case something is missing. It didn't need it here.</p>
+  </section>
+
+  <section class="step">
+    <div class="kicker">Step 6 · The assistant works</div>
+    <h2>Job done, using only the shortlist <span class="ok">✓</span></h2>
+    <div class="chain" id="calls"></div>
+    <p>Look up the order and its items, find the product, check stock in both warehouses, reserve one, create the replacement shipment, and email the tracking number from Gmail. <b>Zero searches.</b> Checked against the final database: correct.</p>
+    <p class="muted">It read about 24,000 tokens (word pieces) in total, because each step only carried 10 tool descriptions.</p>
+  </section>
+
+  <section class="step">
+    <div class="kicker">Step 7 · Compare</div>
+    <h2>Same job, other ways of choosing tools</h2>
+    <div class="two">
+      <div class="card">
+        <b>Anthropic's built-in tool search</b> <span class="no">✗ failed</span>
+        <p class="muted" style="margin-top:6px">Starts with no tools and searches by keywords. It searched 7 times, 3 of them for "send email…". The results never included the right Gmail send tool. They did include the old Outlook mailbox (which the handbook says never to use for customers) and "save draft". Sensibly, it chose the draft:</p>
+        <div class="chain" style="margin-top:8px"><span class="pill search">search: send email Gmail customer</span><span class="pill search">search: gmail send email message</span><span class="pill bad">gmail_create_draft</span></div>
+        <p class="muted" style="margin-top:6px">"…the tracking email to Zoe is only a draft; I couldn't send it."</p>
+      </div>
+      <div class="card">
+        <b>Show all 294 tools</b> <span class="ok">✓ worked</span>
+        <p class="muted" style="margin-top:6px">Right answer, but every step re-reads all 294 tool descriptions (~54,000 tokens per step).</p>
+      </div>
+    </div>
+    <div class="kicker" style="margin-top:4px">Tokens read for this job</div>
+    <div class="tok"><span>All 294 tools ✓</span><div class="fill gray" style="width:100%"></div><span>426k</span></div>
+    <div class="tok"><span>Built-in tool search ✗</span><div class="fill red" style="width:19.4%"></div><span>83k</span></div>
+    <div class="tok"><span><b>Graph shortlist ✓</b></span><div class="fill" style="width:5.6%"></div><span><b>24k</b></span></div>
+    <p class="muted">Across all 29 test jobs: graph + find-tools 97% done, tool search 69%, all tools 100% at 14× the reading.</p>
+  </section>
+
+</main>
+<footer>
+  <button class="nav ghost" id="prev">← Back</button>
+  <span class="hint">Click, or use ← → keys</span>
+  <button class="nav" id="next">Next →</button>
+</footer>
+<script>
+  const used = [["shop_get_order",4.44],["shop_list_order_items",4.44],["shop_get_product",4.44],["inventory_list_stock",4.44],
+    ["inventory_reserve_stock",4.44],["shipping_create_shipment",4.44],["shop_get_customer",3.57],["shipping_list_shipments",2.70],
+    ["gmail_send_email",2.70],["gmail_reply_to_thread",1.74],["gmail_search_messages",1.74],["shop_get_customer_by_email",0.87]];
+  const ub = document.getElementById("used");
+  for (const [t, w] of used) {
+    const row = document.createElement("div"); row.className = "bar";
+    row.innerHTML = `<code>${t}</code><div class="fill" style="width:${(w / 4.44) * 100}%"></div>`;
+    ub.appendChild(row);
+  }
+  const shortlist = ["shipping_create_shipment","shop_list_order_items","shop_get_product","inventory_reserve_stock","inventory_list_stock",
+    "shop_get_order","shop_get_customer","gmail_send_email","shipping_list_shipments","gmail_reply_to_thread"];
+  const g = document.getElementById("grid");
+  const lit = new Set([3, 17, 40, 58, 77, 101, 130, 161, 200, 240]);
+  for (let i = 0; i < 294; i++) { const s = document.createElement("div"); s.className = "sq" + (lit.has(i) ? " on" : ""); g.appendChild(s); }
+  document.getElementById("short").innerHTML = shortlist.map(t => `<span class="pill hot">${t}</span>`).join("");
+  const calls = ["shop_get_order","shop_list_order_items","shipping_list_shipments","shop_get_product","shop_get_product","shop_get_product",
+    "inventory_list_stock","inventory_reserve_stock","shipping_create_shipment","gmail_send_email"];
+  document.getElementById("calls").innerHTML = calls.map((t, i) => `<span class="pill hot">${t}</span>` + (i < calls.length - 1 ? '<span class="arrow">→</span>' : "")).join("");
+
+  const steps = [...document.querySelectorAll(".step")];
+  const dots = document.getElementById("dots");
+  let cur = 0;
+  steps.forEach((_, i) => { const b = document.createElement("button"); b.className = "dot"; b.onclick = () => show(i); dots.appendChild(b); });
+  function show(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, j) => s.classList.toggle("on", j === cur));
+    [...dots.children].forEach((d, j) => d.classList.toggle("on", j === cur));
+    document.getElementById("prev").disabled = cur === 0;
+    document.getElementById("next").disabled = cur === steps.length - 1;
+  }
+  document.getElementById("prev").onclick = () => show(cur - 1);
+  document.getElementById("next").onclick = () => show(cur + 1);
+  document.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+  show(0);
+</script>
+</body>
+</html>

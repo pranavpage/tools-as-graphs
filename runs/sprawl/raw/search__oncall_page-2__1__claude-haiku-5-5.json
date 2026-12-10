@@ -1,0 +1,628 @@
+{
+ "run_id": "search:oncall_page-2:1:claude-haiku-5-5",
+ "model": "anthropic/claude-haiku-5-5",
+ "condition": "search",
+ "task_id": "oncall_page-2",
+ "template": "oncall_page",
+ "split": "test",
+ "attempt": 1,
+ "instruction": "Ticket TCK-7302 reports an outage. Open a critical engineering issue, assign it to whoever is on call in engineering, DM them the issue key on Slack, and set the ticket to urgent.",
+ "success": true,
+ "fails": [],
+ "writes": {
+  "helpdesk_tickets": {
+   "added": 0,
+   "changed": 1,
+   "removed": 0
+  },
+  "jira_issues": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "slack_messages": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  }
+ },
+ "steps": 4,
+ "finished": true,
+ "tool_calls": [
+  {
+   "step": 0,
+   "tool": "tool_search",
+   "args": {
+    "query": "Helpdesk ticket get update priority",
+    "limit": 10
+   },
+   "visible": true,
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 0,
+   "tool": "tool_search",
+   "args": {
+    "query": "Jira create issue critical engineering",
+    "limit": 10
+   },
+   "visible": true,
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 0,
+   "tool": "tool_search",
+   "args": {
+    "query": "on-call engineer schedule lookup",
+    "limit": 10
+   },
+   "visible": true,
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 0,
+   "tool": "tool_search",
+   "args": {
+    "query": "Slack send direct message user",
+    "limit": 10
+   },
+   "visible": true,
+   "ok": true,
+   "service": null,
+   "added": [
+    "slack_send_dm",
+    "social_send_direct_message",
+    "social_list_direct_messages",
+    "social_mark_message_read",
+    "slack_search_messages",
+    "slack_post_message",
+    "slack_list_channels",
+    "wiki_share_page",
+    "sms_check_opt_out",
+    "hr_get_employee"
+   ]
+  },
+  {
+   "step": 0,
+   "tool": "helpdesk_get_ticket",
+   "args": {
+    "ticket_id": "TCK-7302"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "helpdesk"
+  },
+  {
+   "step": 0,
+   "tool": "hr_get_on_call",
+   "args": {
+    "team": "engineering"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "hr"
+  },
+  {
+   "step": 1,
+   "tool": "jira_create_issue",
+   "args": {
+    "project": "ENG",
+    "summary": "Outage: order confirmation emails not sending (linked to TCK-7302)",
+    "description": "Customer ticket TCK-7302 reports an outage: order confirmation emails have stopped sending. Customer report from elena.tanaka71@example.com. Please investigate as a critical incident.",
+    "priority": "critical",
+    "labels": "outage,support-escalation"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "jira"
+  },
+  {
+   "step": 2,
+   "tool": "jira_assign_issue",
+   "args": {
+    "key": "ENG-111",
+    "assignee_id": "emp_012"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "jira"
+  },
+  {
+   "step": 2,
+   "tool": "slack_send_dm",
+   "args": {
+    "user": "@ivyn",
+    "text": "You're on call for engineering. Critical outage issue opened: ENG-111 (order confirmation emails not sending, linked to customer ticket TCK-7302). It's assigned to you."
+   },
+   "visible": true,
+   "ok": true,
+   "service": "slack"
+  },
+  {
+   "step": 2,
+   "tool": "helpdesk_update_ticket",
+   "args": {
+    "ticket_id": "TCK-7302",
+    "priority": "urgent"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "helpdesk"
+  }
+ ],
+ "initial_tools": [],
+ "final_tools": [
+  "freshdesk_link_migrated_ticket",
+  "helpdesk_update_ticket",
+  "freshdesk_update_ticket_status",
+  "freshdesk_search_tickets",
+  "legal_assign_request",
+  "freshdesk_get_ticket",
+  "helpdesk_get_ticket",
+  "freshdesk_update_contact",
+  "freshdesk_create_contact",
+  "helpdesk_create_ticket",
+  "jira_create_issue",
+  "jira_get_issue",
+  "jira_add_comment",
+  "jira_assign_issue",
+  "jira_transition_issue",
+  "hr_get_on_call",
+  "jira_create_ticket",
+  "github_create_issue",
+  "jira_search_issues",
+  "hr_search_employees",
+  "social_cancel_scheduled_post",
+  "recruiting_list_interviews",
+  "recruiting_schedule_interview",
+  "ads_get_campaign",
+  "recruiting_get_interview",
+  "social_get_post",
+  "social_schedule_post",
+  "slack_send_dm",
+  "social_send_direct_message",
+  "social_list_direct_messages",
+  "social_mark_message_read",
+  "slack_search_messages",
+  "slack_post_message",
+  "slack_list_channels",
+  "wiki_share_page",
+  "sms_check_opt_out",
+  "hr_get_employee"
+ ],
+ "ref_tools": [
+  "helpdesk_get_ticket",
+  "hr_get_on_call",
+  "jira_create_issue",
+  "jira_assign_issue",
+  "slack_send_dm",
+  "helpdesk_update_ticket"
+ ],
+ "input_tokens": 37158,
+ "output_tokens": 1331,
+ "cache_read": 28302,
+ "cache_write": 8844,
+ "max_prompt": 9960,
+ "cost": 0.002055,
+ "cost_uncached": 0.004381,
+ "duration_s": 8.2,
+ "final": "Done. Summary:\n\n- **Jira issue ENG-111** created with priority *critical* (labels: outage, support-escalation). It describes the problem: order confirmation emails have stopped sending, reported in TCK-7302.\n- **Assigned** to Ivy Novak (emp_012), who is the engineering on-call engineer.\n- **Slack DM** sent to @ivyn with the key ENG-111 and a link back to TCK-7302.\n- **TCK-7302** priority set to *urgent*. Its status and assignee are unchanged.\n\nI did not reply to the customer (Elena Tanaka). The ticket has no customer-facing update yet, so that may be worth doing once engineering has a estimate.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Ticket TCK-7302 reports an outage. Open a critical engineering issue, assign it to whoever is on call in engineering, DM them the issue key on Slack, and set the ticket to urgent."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSywUKEAgUGAI4AUIIdGhpbmtpbmcSDMyD0o4rDQ2mNr35zxoM03GNoeSKHzAIr/i5IjBHUnxYpMCoh85ROcU8Hp95trOVeEULlWLhU1V4gnOU1ORAbuQRlZY1S2gVbTncj84q6AQOHm+nZcnC3MeB7I9oJQ+BR+MMS9m1qO6w276LGaFyk8V59bUgylvzvopXiCj/5eH79tNGcfYkcz3N+7ekXmK/DMULkZ6nJYD/O1PlKSKqqjtfpS/pIBLPNs0ZmZjXi2jNGypVC746js5O4wWT5r3RdFIvuId4snRlYSKDciYd2ts8ABv+1kdGooqVdZNXm++5QgG54jqyu6s9ibe1JaHC3EHpRhYKhnT8BH++WYjQoH+Re4dx+Jq9IvOzt4roer9GfyqJwWK0Q8V4WABDdElujXsTCUv9d4SsjV9ejSp2EmDhAcZRhfUvhhi8nv1+/aZw1QauLsEGthfAymylZOalwSRPHESE+2xK7/Ay6wirDwSYMb0mVM+G2NxorGqFS0dxfrg+9RcWfdoKUUjT1ZyPlCqY2z9PV7ZOxs+tao9k0my1J3YwZqwVwQSh26Q6KGAGcVmw8PBFy4uT+BB2ozJb0r2WTtXpNtconmhx4z//9gfyyh37juWumzpSqXy/4c5PbcVHay7BaKtq0pO/pwFfaZtQwthZwXOMdqJCC9nPLcA3CEgOr+Ma0s/CLNgdr9H6Tlu4gEtI1Ig7PHyVmm158vm/+mRo/yh9RDTFDFWf+V+PTyp5ysFUn2nZppTpaTgvgv/qeE3U1H59eL8KfPFL749VzdAua0qm7N7ft8EX/KNgmprgL6bD4yJrMSXgjcBvz56JlOLSE1LuWE9Vf6XKxmE6NIiJqpEBaJdRVWX+EFy4nnrdITomxyhhFAQgvoKrpheBS/7aDudP/SUn/nV0tCrTN8GUyvRWnW/Te+ZQK/zpNxG3KApFGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01NNFRpL9pcAfn6thqm7MP7t",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Helpdesk ticket get update priority",
+      "limit": 10
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01LH9njEE4XMShJy3SQw9Ws4",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Jira create issue critical engineering",
+      "limit": 10
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_011Jnkmbi3jegrpUL5LnX8e3",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "on-call engineer schedule lookup",
+      "limit": 10
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01GtvLMpE38VmkJf47WHbTt6",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Slack send direct message user",
+      "limit": 10
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "freshdesk_link_migrated_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "helpdesk_update_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_update_ticket_status",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_search_tickets",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "legal_assign_request",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_get_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "helpdesk_get_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_update_contact",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_create_contact",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "helpdesk_create_ticket",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01NNFRpL9pcAfn6thqm7MP7t",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "jira_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_get_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_add_comment",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_assign_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_transition_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hr_get_on_call",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_search_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hr_search_employees",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01LH9njEE4XMShJy3SQw9Ws4",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hr_get_on_call",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_cancel_scheduled_post",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "recruiting_list_interviews",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "recruiting_schedule_interview",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hr_search_employees",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "ads_get_campaign",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "recruiting_get_interview",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_get_post",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_schedule_post",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_011Jnkmbi3jegrpUL5LnX8e3",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "slack_send_dm",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_send_direct_message",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_list_direct_messages",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_mark_message_read",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "slack_search_messages",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "slack_post_message",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "slack_list_channels",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wiki_share_page",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "sms_check_opt_out",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hr_get_employee",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01GtvLMpE38VmkJf47WHbTt6",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01RQjBi6a8RfdLeNLEA4Jegy",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ticket_id": "TCK-7302"
+     },
+     "name": "helpdesk_get_ticket",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_015aTTG8bFqd98Jh1Ewfptze",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "team": "engineering"
+     },
+     "name": "hr_get_on_call",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01RQjBi6a8RfdLeNLEA4Jegy",
+     "content": "{\"id\": \"TCK-7302\", \"requester_email\": \"elena.tanaka71@example.com\", \"subject\": \"URGENT: site broken\", \"description\": \"Order confirmation emails stopped sending! Elena\", \"status\": \"open\", \"priority\": \"normal\", \"assignee_id\": \"emp_009\", \"tags\": \"\", \"created_at\": \"2026-11-30\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_015aTTG8bFqd98Jh1Ewfptze",
+     "content": "{\"id\": \"emp_012\", \"name\": \"Ivy Novak\", \"email\": \"ivy.novak@acme-outdoor.com\", \"title\": \"Software Engineer\", \"team\": \"engineering\", \"manager_id\": \"emp_009\", \"slack_handle\": \"@ivyn\", \"on_call\": 1}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQS0QYKEAgUGAI4AUIIdGhpbmtpbmcSDHKyRbs2OopaZbo9TxoMZuGeo1soSiCtsxoBIjC+WYqdD7A96vbAwdg93QtzhgdFSbkLDrVN+4Rlae3i6g+vEWnaIrTNb0iTw1B175Qq7gVoSxPoGscScY2mThN6cZWTjwjhJZDJa70bxrOTsSicJw9Y1xWTwqePZLudidVOT05ig10Gj4OjNZ2C2AkpIGoW0icjYnqhE6gv+EQT/2mmeXlcOLpbo3zdTWg4pFUBg4J9k3CZxecInyd5/tKw+w99OmCykNDwU/1c24FJs0Bw0ov1ht12MhkXPHsvX/3h+de2rH2udOok8wS5Y/S+R6NYnCk0OltIFjAktXOLsMag7QMcqEloNeJOxQmxwdvycog1ewgNn71NQmqOwq4g76rnarnC4+R/HvMncLw7efwAJVcTfJ6vZo65W9Ku4+eS+fht6pQ+NFdm+gF/eG5gSkkekyAhuxF0fEtR2CQne0u9kRp5S5umoNFLkBQ/IO2Ps4l7mP3b3Zn83j1MGRmnVvmG//g8b0PRU/JIC2kvQwsgfrEnRIYO1sLBQEqfM4P4UUC+3VPIu7wglq1q8QqUowHKS1a5y6uGs1JMyRK1d8qa9cBq3A9l1ZBSP1Kh4MJO4DrliWK+Yrh1bOVfDqQTJmMREt/p4XypuitBV9XUh7mVtZCj2997UAnCQXEQ8lzuWkB5OXkvclFYXpbJJWXT2dUDlXatz2/JAir+ZSsUUwizw7N4+ci+FfgZBIGfjHMDh5yoDGpqUqlB2uuAgBSkH+4Gx0B3HOfPXWk/3VKijtzl1+X2oqkPU4CkkGSrVgzziK0/ZnqOLG7zQ1tx8bhzGusF+fxWqexrPFPo+BoHIns2rFd6gMstpFplh7TzyHbxeKy5McV0qJUNhmZikrulWeucKKu58TsvAvkF044Qkn0NfzK7g7YawH70BiK/Ou9KYotJvnNGh/vXFfjNqoznp9d2L2pZUrjGvkO+zAXwu3B7M3Fz4MwG/Bb5Uv9qLtrxVtuqb0X9joBRQECpujv9M8W8FXOfiAgqYmTTa/JOVDKwZxWHAEqTS0flHpTDINEEXy8fJChHTsKn9dOgEPrQ8JS62z5qFza3/FROEj+lA28YAQ==",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01EZtLQxyjYMkctTLjDJUG2t",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "project": "ENG",
+      "summary": "Outage: order confirmation emails not sending (linked to TCK-7302)",
+      "description": "Customer ticket TCK-7302 reports an outage: order confirmation emails have stopped sending. Customer report from elena.tanaka71@example.com. Please investigate as a critical incident.",
+      "priority": "critical",
+      "labels": "outage,support-escalation"
+     },
+     "name": "jira_create_issue",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01EZtLQxyjYMkctTLjDJUG2t",
+     "content": "{\"key\": \"ENG-111\", \"project\": \"ENG\", \"summary\": \"Outage: order confirmation emails not sending (linked to TCK-7302)\", \"description\": \"Customer ticket TCK-7302 reports an outage: order confirmation emails have stopped sending. Customer report from elena.tanaka71@example.com. Please investigate as a critical incident.\", \"status\": \"To Do\", \"assignee_id\": null, \"priority\": \"critical\", \"labels\": \"outage,support-escalation\", \"created_at\": \"2026-12-01T10:00:00\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "id": "toolu_01YJ7KuQtBmsqqS8Ex8Gzpgo",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "key": "ENG-111",
+      "assignee_id": "emp_012"
+     },
+     "name": "jira_assign_issue",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01LWASrMnEryTyQmDMbwbK4T",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "user": "@ivyn",
+      "text": "You're on call for engineering. Critical outage issue opened: ENG-111 (order confirmation emails not sending, linked to customer ticket TCK-7302). It's assigned to you."
+     },
+     "name": "slack_send_dm",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_01HYBoG4u2zqm9p9gBNFWVhA",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ticket_id": "TCK-7302",
+      "priority": "urgent"
+     },
+     "name": "helpdesk_update_ticket",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01YJ7KuQtBmsqqS8Ex8Gzpgo",
+     "content": "{\"key\": \"ENG-111\", \"project\": \"ENG\", \"summary\": \"Outage: order confirmation emails not sending (linked to TCK-7302)\", \"description\": \"Customer ticket TCK-7302 reports an outage: order confirmation emails have stopped sending. Customer report from elena.tanaka71@example.com. Please investigate as a critical incident.\", \"status\": \"To Do\", \"assignee_id\": \"emp_012\", \"priority\": \"critical\", \"labels\": \"outage,support-escalation\", \"created_at\": \"2026-12-01T10:00:00\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01LWASrMnEryTyQmDMbwbK4T",
+     "content": "{\"id\": \"msg_0008\", \"channel_id\": \"dm:emp_012\", \"user\": \"@acme-agent\", \"text\": \"You're on call for engineering. Critical outage issue opened: ENG-111 (order confirmation emails not sending, linked to customer ticket TCK-7302). It's assigned to you.\", \"ts\": \"2026-12-01T10:00:00\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01HYBoG4u2zqm9p9gBNFWVhA",
+     "content": "{\"id\": \"TCK-7302\", \"requester_email\": \"elena.tanaka71@example.com\", \"subject\": \"URGENT: site broken\", \"description\": \"Order confirmation emails stopped sending! Elena\", \"status\": \"open\", \"priority\": \"urgent\", \"assignee_id\": \"emp_009\", \"tags\": \"\", \"created_at\": \"2026-11-30\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "citations": null,
+     "text": "Done. Summary:\n\n- **Jira issue ENG-111** created with priority *critical* (labels: outage, support-escalation). It describes the problem: order confirmation emails have stopped sending, reported in TCK-7302.\n- **Assigned** to Ivy Novak (emp_012), who is the engineering on-call engineer.\n- **Slack DM** sent to @ivyn with the key ENG-111 and a link back to TCK-7302.\n- **TCK-7302** priority set to *urgent*. Its status and assignee are unchanged.\n\nI did not reply to the customer (Elena Tanaka). The ticket has no customer-facing update yet, so that may be worth doing once engineering has a estimate.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

@@ -27,33 +27,83 @@ def _usage(msgs, role):
     return i, o
 
 
-def trace_rows(raw_dir: Path):
-    domain, cond = raw_dir.name.removeprefix("pilot_").rsplit("_", 1)
-    data = json.loads((raw_dir / "results.json").read_text())
+def _cost(msgs, role):
+    """Haiku 5.5: $0.10/$0.50 per M up to 100K prompt tokens, $0.50/$2.50 above.
+    Cache writes bill at 1.25x input, cache reads at 0.1x."""
+    total = 0.0
+    for m in msgs:
+        u = m.get("usage") if m["role"] == role else None
+        if not u:
+            continue
+        p, o = u.get("prompt_tokens", 0) or 0, u.get("completion_tokens", 0) or 0
+        w = u.get("cache_creation_input_tokens", 0) or 0
+        r = u.get("cache_read_input_tokens", 0) or 0
+        pin, pout = (PRICE_IN, PRICE_OUT) if p <= 100_000 else (5 * PRICE_IN, 5 * PRICE_OUT)
+        total += (p - w - r + 1.25 * w + 0.1 * r) * pin + o * pout
+    return total
+
+
+def _cost_uncached(msgs, role):
+    total = 0.0
+    for m in msgs:
+        u = m.get("usage") if m["role"] == role else None
+        if not u:
+            continue
+        p, o = u.get("prompt_tokens", 0) or 0, u.get("completion_tokens", 0) or 0
+        pin, pout = (PRICE_IN, PRICE_OUT) if p <= 100_000 else (5 * PRICE_IN, 5 * PRICE_OUT)
+        total += p * pin + o * pout
+    return total
+
+
+def _cache(msgs, role="assistant"):
+    w = r = 0
+    for m in msgs:
+        if m["role"] == role and m.get("usage"):
+            w += m["usage"].get("cache_creation_input_tokens", 0) or 0
+            r += m["usage"].get("cache_read_input_tokens", 0) or 0
+    return w, r
+
+
+PREFIXED = {"B", "T", "G", "GF"}  # conditions whose model sees "<domain>_<tool>" names
+
+
+def trace_rows(raw_dir: Path, domain: str = None, cond: str = None, run_dir: Path = RUN_DIR):
+    if domain is None:
+        domain, cond = raw_dir.name.removeprefix("pilot_").rsplit("_", 1)
+    # Prefer re-graded results (tgraph.rescore) when they exist; raw stays untouched.
+    rescored = run_dir / "rescored" / raw_dir.name / "results.json"
+    src = rescored if rescored.exists() else raw_dir / "results.json"
+    data = json.loads(src.read_text())
     for sim in data["simulations"]:
         msgs = sim["messages"]
         results = {m["id"]: m for m in msgs if m["role"] == "tool"}
-        calls, llm_calls, assistant_turns = [], 0, 0
+        calls, llm_calls, assistant_turns, routing, visible = [], 0, 0, None, None
         for m in msgs:
             if m["role"] != "assistant":
                 continue
             assistant_turns += 1
             sl = (m.get("raw_data") or {}).get("shortlist") or {}
             llm_calls += sl.get("llm_calls", 1)
+            routing = routing or sl.get("routing")
+            visible = sl.get("visible_tools", visible)
             hidden = sl.get("hidden_calls", [])
             for h in [h for h in hidden if h["hidden_round"] != "mixed"]:
                 calls.append(_hidden_call(h, domain))
+            call_names = sl.get("call_names", {})
             for tc in m.get("tool_calls") or []:
                 r = results.get(tc["id"], {})
                 calls.append({"tool": tc["name"], "tool_domain": domain,
-                              "shown_as": (f"{domain}_{tc['name']}" if cond == "B"
-                                           else tc["name"]),
+                              "shown_as": call_names.get(tc["id"]) or (
+                                  f"{domain}_{tc['name']}"
+                                  if cond.split("_")[0].removesuffix("c") in PREFIXED
+                                  else tc["name"]),
                               "args": tc["arguments"], "ok": not r.get("error", False),
                               "executed_by": "tau", "wrong_domain": False,
                               "unknown_tool": False})
             for h in [h for h in hidden if h["hidden_round"] == "mixed"]:
                 calls.append(_hidden_call(h, domain))
         ai, ao = _usage(msgs, "assistant")
+        cw, cr = _cache(msgs)
         ui, uo = _usage(msgs, "user")
         yield {
             "run_id": sim["id"],
@@ -71,11 +121,21 @@ def trace_rows(raw_dir: Path):
             "agent_output_tokens": ao,
             "user_input_tokens": ui,
             "user_output_tokens": uo,
-            "agent_cost": round(ai * PRICE_IN + ao * PRICE_OUT, 6),
-            "user_cost": round(ui * PRICE_IN + uo * PRICE_OUT, 6),
+            "agent_cache_write_tokens": cw,
+            "agent_cache_read_tokens": cr,
+            # cache writes bill at 1.25x input, cache reads at 0.1x
+            "agent_cost": round(_cost(msgs, "assistant"), 6),
+            "agent_cost_uncached": round(_cost_uncached(msgs, "assistant"), 6),
+            "max_prompt_tokens": max([(m.get("usage") or {}).get("prompt_tokens", 0) or 0
+                                      for m in msgs if m["role"] == "assistant"] or [0]),
+            "user_cost": round(_cost(msgs, "user"), 6),
             "duration_s": sim.get("duration"),
             "tool_calls": calls,
+            "shortlist": (routing or {}).get("shortlist"),
+            "router_text": (routing or {}).get("router_text"),
+            "final_visible_tools": visible,
             "raw_file": str((raw_dir / "results.json").relative_to(ROOT)),
+            "scored_file": str(src.relative_to(ROOT)),
         }
 
 
@@ -84,7 +144,9 @@ def _hidden_call(h, own_domain):
             "shown_as": h["name"], "args": h["arguments"], "ok": not h["error"],
             "executed_by": "agent_sandbox",
             "wrong_domain": h["kind"] == "foreign",
-            "unknown_tool": h["kind"] == "unknown"}
+            "unknown_tool": h["kind"] == "unknown",
+            "meta_tool": h["kind"] == "meta",
+            "distractor": h["kind"] == "synthetic"}
 
 
 def main():
@@ -164,7 +226,11 @@ def main():
                 oracle[f"{r['domain']}/{r['task_id']}"] |= {
                     c["tool"] for c in r["tool_calls"] if c["tool_domain"] == r["domain"]
                     and not c["unknown_tool"]}
-        (RUN_DIR / "oracle_tools.json").write_text(
+        # oracle_tools.json is what condition D actually ran with: never overwrite it.
+        oracle_path = RUN_DIR / "oracle_tools.json"
+        if oracle_path.exists():
+            oracle_path = RUN_DIR / "oracle_tools.recomputed.json"
+        oracle_path.write_text(
             json.dumps({k: sorted(v) for k, v in oracle.items()}, indent=1))
     print("total cost $", round(sum(r["agent_cost"] + r["user_cost"] for r in rows), 4),
           "runs", len(rows))

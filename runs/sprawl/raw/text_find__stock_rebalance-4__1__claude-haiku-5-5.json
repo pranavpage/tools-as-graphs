@@ -1,0 +1,339 @@
+{
+ "run_id": "text_find:stock_rebalance-4:1:claude-haiku-5-5",
+ "model": "anthropic/claude-haiku-5-5",
+ "condition": "text_find",
+ "task_id": "stock_rebalance-4",
+ "template": "stock_rebalance",
+ "split": "test",
+ "attempt": 1,
+ "instruction": "WH-WEST is out of Ridge 55L Backpack. Move 9 units over from WH-EAST and let the ops inventory channel on Slack know.",
+ "success": true,
+ "fails": [],
+ "writes": {
+  "slack_messages": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "inventory_stock": {
+   "added": 0,
+   "changed": 2,
+   "removed": 0
+  },
+  "inventory_transfers": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  }
+ },
+ "steps": 7,
+ "finished": true,
+ "tool_calls": [
+  {
+   "step": 0,
+   "tool": "inventory_get_stock",
+   "args": {
+    "product_id": "Ridge 55L Backpack",
+    "warehouse": "WH-EAST"
+   },
+   "visible": true,
+   "ok": false,
+   "service": "inventory"
+  },
+  {
+   "step": 0,
+   "tool": "slack_list_channels",
+   "args": {},
+   "visible": true,
+   "ok": true,
+   "service": "slack"
+  },
+  {
+   "step": 1,
+   "tool": "find_tools",
+   "args": {
+    "need": "look up product ID / SKU by product name (Ridge 55L Backpack)"
+   },
+   "visible": true,
+   "added": [
+    {
+     "name": "shop_get_product",
+     "description": "Get a product (prd_...) with name, category, price and SKU."
+    },
+    {
+     "name": "shop_search_products",
+     "description": "Search the catalog by product name or category."
+    },
+    {
+     "name": "procurement_list_purchase_orders",
+     "description": "List purchase orders filtered by supplier, SKU, or status. Returns up to 20 results."
+    },
+    {
+     "name": "crm_search_accounts",
+     "description": "Search CRM accounts by name, type or the linked shop customer id."
+    },
+    {
+     "name": "it_assets_search_devices",
+     "description": "Search the hardware inventory by type, status, assignee, or location. Returns up to 20 matching devices."
+    }
+   ],
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 2,
+   "tool": "shop_search_products",
+   "args": {
+    "query": "Ridge 55L Backpack"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "shop"
+  },
+  {
+   "step": 3,
+   "tool": "inventory_get_stock",
+   "args": {
+    "product_id": "prd_08",
+    "warehouse": "WH-EAST"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "inventory"
+  },
+  {
+   "step": 3,
+   "tool": "inventory_get_stock",
+   "args": {
+    "product_id": "prd_08",
+    "warehouse": "WH-WEST"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "inventory"
+  },
+  {
+   "step": 4,
+   "tool": "inventory_create_transfer",
+   "args": {
+    "product_id": "prd_08",
+    "from_warehouse": "WH-EAST",
+    "to_warehouse": "WH-WEST",
+    "qty": 9
+   },
+   "visible": true,
+   "ok": true,
+   "service": "inventory"
+  },
+  {
+   "step": 5,
+   "tool": "slack_post_message",
+   "args": {
+    "channel": "ops-inventory",
+    "text": "Transfer created: 9 units of Ridge 55L Backpack (prd_08, SKU ACM-PAC-008) moved from WH-EAST to WH-WEST to cover WH-WEST stockout. Transfer ID: trf_0001."
+   },
+   "visible": true,
+   "ok": true,
+   "service": "slack"
+  }
+ ],
+ "initial_tools": [
+  "inventory_create_transfer",
+  "inventory_release_reservation",
+  "inventory_get_stock",
+  "slack_list_channels",
+  "shipping_get_shipment",
+  "slack_post_message",
+  "inventory_reserve_stock",
+  "procurement_deactivate_supplier",
+  "shipping_list_shipments",
+  "marketing_remove_from_segment"
+ ],
+ "final_tools": [
+  "inventory_create_transfer",
+  "inventory_release_reservation",
+  "inventory_get_stock",
+  "slack_list_channels",
+  "shipping_get_shipment",
+  "slack_post_message",
+  "inventory_reserve_stock",
+  "procurement_deactivate_supplier",
+  "shipping_list_shipments",
+  "marketing_remove_from_segment",
+  "shop_get_product",
+  "shop_search_products",
+  "procurement_list_purchase_orders",
+  "crm_search_accounts",
+  "it_assets_search_devices"
+ ],
+ "ref_tools": [
+  "shop_search_products",
+  "inventory_list_stock",
+  "inventory_create_transfer",
+  "slack_post_message"
+ ],
+ "input_tokens": 26278,
+ "output_tokens": 1233,
+ "cache_read": 15450,
+ "cache_write": 2843,
+ "max_prompt": 4847,
+ "cost": 0.001925,
+ "cost_uncached": 0.003244,
+ "duration_s": 10.8,
+ "final": "I moved 9 units of the Ridge 55L Backpack from WH-EAST to WH-WEST (transfer ID trf_0001) and posted the update to #ops-inventory.\n\nThe product lookup needed the catalog ID, prd_08 (SKU ACM-PAC-008), not the name. WH-EAST had 40 on hand with none reserved, so it has 31 left after the transfer.",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are Acme Outdoor's operations agent. Complete the request using the tools. Nobody will answer questions, so act on your own judgement. When you are done, reply with a short summary.\n\nAcme Outdoor operations handbook (excerpt)\n- Customers are emailed from the support mailbox in Gmail (support@acme-outdoor.com). Outlook is the\n  legacy internal ops mailbox: never use it to email customers.\n- Card refunds for shop orders are issued in Payments against the order's charge. Ledger credit notes\n  are only for B2B (wholesale) invoices.\n- Customer tickets live in Helpdesk. Jira is engineering's tracker; bugs are filed there and linked\n  from the ticket. Customer-visible replies on a ticket are public comments; internal notes are private.\n- Marketing email preferences are owned by Marketing. CRM consent fields are synced from Marketing\n  nightly; do not edit them in CRM.\n- Physical stock is managed in Inventory; replacements and returns ship through Shipping.\n- Internal notifications go to the relevant Slack channel unless the request names a person.\n- Customer meetings are booked in Calendar with the customer and their CRM account owner.\n\nYour tool list is a subset of the company's ~300 tools, picked for this request. If you need a capability you don't see, call find_tools to add it."
+  },
+  {
+   "role": "user",
+   "content": "WH-WEST is out of Ridge 55L Backpack. Move 9 units over from WH-EAST and let the ops inventory channel on Slack know."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_0124nJc414ioxef15yTnrLZq",
+     "type": "function",
+     "function": {
+      "name": "inventory_get_stock",
+      "arguments": "{\"product_id\": \"Ridge 55L Backpack\", \"warehouse\": \"WH-EAST\"}"
+     }
+    },
+    {
+     "id": "toolu_017akxYSCwuc1EKGKSQE932R",
+     "type": "function",
+     "function": {
+      "name": "slack_list_channels",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0124nJc414ioxef15yTnrLZq",
+   "content": "{\"error\": \"Not found: Ridge 55L Backpack, WH-EAST\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_017akxYSCwuc1EKGKSQE932R",
+   "content": "{\"count\": 8, \"results\": [{\"id\": \"C01\", \"name\": \"support\", \"purpose\": \"Customer support coordination\"}, {\"id\": \"C02\", \"name\": \"eng-escalations\", \"purpose\": \"Bugs escalated from support to engineering\"}, {\"id\": \"C03\", \"name\": \"ops-inventory\", \"purpose\": \"Stock alerts and warehouse transfers\"}, {\"id\": \"C04\", \"name\": \"sales-accounts\", \"purpose\": \"Key-account updates for account owners\"}, {\"id\": \"C05\", \"name\": \"general\", \"purpose\": \"Company-wide announcements\"}, {\"id\": \"C06\", \"name\": \"random\", \"purpose\": \"Off-topic\"}, {\"id\": \"C07\", \"name\": \"shipping-issues\", \"purpose\": \"Carrier problems and lost packages\"}, {\"id\": \"C08\", \"name\": \"finance\", \"purpose\": \"Refund approvals and invoice questions\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "The stock lookup failed using the product name, so I need the product ID (SKU). I'll look for a catalog search tool.",
+   "tool_calls": [
+    {
+     "id": "toolu_01UHZsoiyaZ6Hwyv5CrFMdJ8",
+     "type": "function",
+     "function": {
+      "name": "find_tools",
+      "arguments": "{\"need\": \"look up product ID / SKU by product name (Ridge 55L Backpack)\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01UHZsoiyaZ6Hwyv5CrFMdJ8",
+   "content": "[{\"name\": \"shop_get_product\", \"description\": \"Get a product (prd_...) with name, category, price and SKU.\"}, {\"name\": \"shop_search_products\", \"description\": \"Search the catalog by product name or category.\"}, {\"name\": \"procurement_list_purchase_orders\", \"description\": \"List purchase orders filtered by supplier, SKU, or status. Returns up to 20 results.\"}, {\"name\": \"crm_search_accounts\", \"description\": \"Search CRM accounts by name, type or the linked shop customer id.\"}, {\"name\": \"it_assets_search_devices\", \"description\": \"Search the hardware inventory by type, status, assignee, or location. Returns up to 20 matching devices.\"}]"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01DtZUZkGhGz781QfaTEL7qo",
+     "type": "function",
+     "function": {
+      "name": "shop_search_products",
+      "arguments": "{\"query\": \"Ridge 55L Backpack\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01DtZUZkGhGz781QfaTEL7qo",
+   "content": "{\"count\": 1, \"results\": [{\"id\": \"prd_08\", \"name\": \"Ridge 55L Backpack\", \"category\": \"packs\", \"price\": 239.0, \"sku\": \"ACM-PAC-008\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01HoPQfHW8949Rs4x8wBvHik",
+     "type": "function",
+     "function": {
+      "name": "inventory_get_stock",
+      "arguments": "{\"product_id\": \"prd_08\", \"warehouse\": \"WH-EAST\"}"
+     }
+    },
+    {
+     "id": "toolu_01EwpbXfKbR2QGtc46bsGAja",
+     "type": "function",
+     "function": {
+      "name": "inventory_get_stock",
+      "arguments": "{\"product_id\": \"prd_08\", \"warehouse\": \"WH-WEST\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01HoPQfHW8949Rs4x8wBvHik",
+   "content": "{\"product_id\": \"prd_08\", \"warehouse\": \"WH-EAST\", \"qty\": 40, \"reserved\": 0}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EwpbXfKbR2QGtc46bsGAja",
+   "content": "{\"product_id\": \"prd_08\", \"warehouse\": \"WH-WEST\", \"qty\": 0, \"reserved\": 0}"
+  },
+  {
+   "role": "assistant",
+   "content": "WH-EAST has 40 units on hand with none reserved, so it can cover the 9-unit transfer. Creating the transfer now.",
+   "tool_calls": [
+    {
+     "id": "toolu_01WhYcssWKkmoX2yzJELQX4s",
+     "type": "function",
+     "function": {
+      "name": "inventory_create_transfer",
+      "arguments": "{\"product_id\": \"prd_08\", \"from_warehouse\": \"WH-EAST\", \"to_warehouse\": \"WH-WEST\", \"qty\": 9}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01WhYcssWKkmoX2yzJELQX4s",
+   "content": "{\"id\": \"trf_0001\", \"product_id\": \"prd_08\", \"from_warehouse\": \"WH-EAST\", \"to_warehouse\": \"WH-WEST\", \"qty\": 9, \"created_at\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01BQF7cX1kuqzV9cEfyR3VW2",
+     "type": "function",
+     "function": {
+      "name": "slack_post_message",
+      "arguments": "{\"channel\": \"ops-inventory\", \"text\": \"Transfer created: 9 units of Ridge 55L Backpack (prd_08, SKU ACM-PAC-008) moved from WH-EAST to WH-WEST to cover WH-WEST stockout. Transfer ID: trf_0001.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01BQF7cX1kuqzV9cEfyR3VW2",
+   "content": "{\"id\": \"msg_0008\", \"channel_id\": \"C03\", \"user\": \"@acme-agent\", \"text\": \"Transfer created: 9 units of Ridge 55L Backpack (prd_08, SKU ACM-PAC-008) moved from WH-EAST to WH-WEST to cover WH-WEST stockout. Transfer ID: trf_0001.\", \"ts\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I moved 9 units of the Ridge 55L Backpack from WH-EAST to WH-WEST (transfer ID trf_0001) and posted the update to #ops-inventory.\n\nThe product lookup needed the catalog ID, prd_08 (SKU ACM-PAC-008), not the name. WH-EAST had 40 on hand with none reserved, so it has 31 left after the transfer.",
+   "tool_calls": null
+  }
+ ]
+}

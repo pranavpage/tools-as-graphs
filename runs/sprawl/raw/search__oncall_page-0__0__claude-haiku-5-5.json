@@ -1,0 +1,628 @@
+{
+ "run_id": "search:oncall_page-0:0:claude-haiku-5-5",
+ "model": "anthropic/claude-haiku-5-5",
+ "condition": "search",
+ "task_id": "oncall_page-0",
+ "template": "oncall_page",
+ "split": "test",
+ "attempt": 0,
+ "instruction": "Ticket TCK-7300 reports an outage. Open a critical engineering issue, assign it to whoever is on call in engineering, DM them the issue key on Slack, and set the ticket to urgent.",
+ "success": true,
+ "fails": [],
+ "writes": {
+  "helpdesk_tickets": {
+   "added": 0,
+   "changed": 1,
+   "removed": 0
+  },
+  "jira_issues": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "slack_messages": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  }
+ },
+ "steps": 4,
+ "finished": true,
+ "tool_calls": [
+  {
+   "step": 0,
+   "tool": "tool_search",
+   "args": {
+    "query": "Helpdesk ticket TCK-7300 get ticket update priority",
+    "limit": 10
+   },
+   "visible": true,
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 0,
+   "tool": "tool_search",
+   "args": {
+    "query": "Jira create issue critical bug engineering",
+    "limit": 10
+   },
+   "visible": true,
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 0,
+   "tool": "tool_search",
+   "args": {
+    "query": "on-call engineering schedule who is on call",
+    "limit": 10
+   },
+   "visible": true,
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 0,
+   "tool": "tool_search",
+   "args": {
+    "query": "Slack send direct message user",
+    "limit": 10
+   },
+   "visible": true,
+   "ok": true,
+   "service": null,
+   "added": [
+    "slack_send_dm",
+    "social_send_direct_message",
+    "social_list_direct_messages",
+    "social_mark_message_read",
+    "slack_search_messages",
+    "slack_post_message",
+    "slack_list_channels",
+    "wiki_share_page",
+    "sms_check_opt_out",
+    "hr_get_employee"
+   ]
+  },
+  {
+   "step": 0,
+   "tool": "helpdesk_get_ticket",
+   "args": {
+    "ticket_id": "TCK-7300"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "helpdesk"
+  },
+  {
+   "step": 0,
+   "tool": "hr_get_on_call",
+   "args": {
+    "team": "engineering"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "hr"
+  },
+  {
+   "step": 1,
+   "tool": "jira_create_issue",
+   "args": {
+    "project": "ENG",
+    "summary": "Checkout outage reported in TCK-7300",
+    "description": "Customer report (TCK-7300, requester chloe.silva39@example.com): checkout is completely down and customers cannot pay. Ticket is set to urgent. Please investigate immediately.",
+    "priority": "critical",
+    "labels": "outage,checkout"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "jira"
+  },
+  {
+   "step": 2,
+   "tool": "jira_assign_issue",
+   "args": {
+    "key": "ENG-111",
+    "assignee_id": "emp_012"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "jira"
+  },
+  {
+   "step": 2,
+   "tool": "slack_send_dm",
+   "args": {
+    "user": "@ivyn",
+    "text": "You're on call for engineering. Critical checkout outage issue opened: ENG-111 (linked to support ticket TCK-7300). Checkout is down and customers can't pay. Please take a look."
+   },
+   "visible": true,
+   "ok": true,
+   "service": "slack"
+  },
+  {
+   "step": 2,
+   "tool": "helpdesk_update_ticket",
+   "args": {
+    "ticket_id": "TCK-7300",
+    "priority": "urgent"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "helpdesk"
+  }
+ ],
+ "initial_tools": [],
+ "final_tools": [
+  "freshdesk_link_migrated_ticket",
+  "freshdesk_update_ticket_status",
+  "helpdesk_update_ticket",
+  "freshdesk_search_tickets",
+  "freshdesk_get_ticket",
+  "helpdesk_get_ticket",
+  "freshdesk_archive_ticket",
+  "helpdesk_create_ticket",
+  "freshdesk_create_contact",
+  "legal_assign_request",
+  "jira_create_issue",
+  "jira_get_issue",
+  "jira_add_comment",
+  "jira_assign_issue",
+  "jira_transition_issue",
+  "hr_get_on_call",
+  "jira_create_ticket",
+  "github_create_issue",
+  "jira_search_issues",
+  "hr_search_employees",
+  "social_cancel_scheduled_post",
+  "recruiting_list_interviews",
+  "recruiting_schedule_interview",
+  "sms_list_messages",
+  "ads_get_campaign",
+  "recruiting_get_interview",
+  "social_get_post",
+  "slack_send_dm",
+  "social_send_direct_message",
+  "social_list_direct_messages",
+  "social_mark_message_read",
+  "slack_search_messages",
+  "slack_post_message",
+  "slack_list_channels",
+  "wiki_share_page",
+  "sms_check_opt_out",
+  "hr_get_employee"
+ ],
+ "ref_tools": [
+  "helpdesk_get_ticket",
+  "hr_get_on_call",
+  "jira_create_issue",
+  "jira_assign_issue",
+  "slack_send_dm",
+  "helpdesk_update_ticket"
+ ],
+ "input_tokens": 36277,
+ "output_tokens": 1330,
+ "cache_read": 26535,
+ "cache_write": 9730,
+ "max_prompt": 9732,
+ "cost": 0.002148,
+ "cost_uncached": 0.004293,
+ "duration_s": 8.4,
+ "final": "I've done all four steps for the TCK-7300 checkout outage.\n\n- **Jira issue:** Created ENG-111 with priority critical, summarising the outage and linking back to TCK-7300.\n- **Assignment:** ENG-111 is assigned to Ivy Novak (emp_012), who is the engineering on-call engineer.\n- **Slack:** Sent Ivy a DM at @ivyn with the issue key ENG-111 and a summary of the outage.\n- **Ticket:** TCK-7300 is now set to urgent priority. Its status is still open and it remains assigned to emp_009.\n\nI did not reply to the customer, Chloe Silva, since the request didn't ask for it.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Ticket TCK-7300 reports an outage. Open a critical engineering issue, assign it to whoever is on call in engineering, DM them the issue key on Slack, and set the ticket to urgent."
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSqAUKEAgUGAI4AUIIdGhpbmtpbmcSDPnoU0/G0+Q9CGzntBoM5nmFlVV1ZcpJ5hG7IjDkuz6yhnaoJPWVmVW498suI7hqSg+7t7W/QW5BxHTy1WJGg1WvKIM1yQugc6oM/VoqxQRiSo4FRHr7HlLg0hCTtdQucnjFbZeXaOZWa0q4iQ+PAgufShZV/RHMgUbXpefUrTNN/vwQo2Jj0FlDT69Y5gGzGan/9ECSu/DmIGWTIH0gveOn2BQtCIdWrW47trNiwah0wj6Zbe6xej8Z/2uJiLmawgYPNocZjI4Ptf6jEc5wGyNnO+BiVimCKCjQ4xJnNklNRgl9chM+ZaMufsR6QLXMjegnT8yrmms90SNEpZIxuCm01NQkg6gKvsq46d3Xfba/CfEbVNUOQ9niCUhrJ+oNyE4nIDIT3KQUDjtTDbHR8nunmmmV7wgJAG04ntb2TU17uHV8m/LvAy1xPoNzEKxeEwiXloeHkb+7s5/9gb7NZEAPlyrLJLChmxpjrEnAPfh8QNv0VXmqxag4fRzXdcQejiRdoi1/58Fdl18jxd1CT1Y+tRqQAGWnnweI/tWEscWZW6B7GeQ5bVLU9x8Dwac1QpTPLtRUqIDxHPQGNPqkOtH/FYqsloYzNRUvSAO2kjdwaK56K4jvMehEQRt4ss4pp4UkuNFGRLNT4q3pqH/fiqIM14p9V10fywv2V8icj4T1CsAbFiXw9rjzSsj6BrYAEGJs7cGRv/Xfm/RbHGxIBuiyoul8y9p3BXvIZaNFe9NDPI6pB5CVWBfaTQU2ZZqevHvayZkD3Qf1TjRMhRIGlsFAgQjyR67flIxXtyMZq4/lHrxBkFtYCRevzcGUQOVAGtce7Xuv8zqsZMtBGy02etyS5pjBErrqjCTwxz0Qry0jRfRTChgB",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "srvtoolu_01TZnJRBUBFKfMSetuvpwmPR",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Helpdesk ticket TCK-7300 get ticket update priority",
+      "limit": 10
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_012QXxhpX3vn8d8eCJ2TvH2J",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Jira create issue critical bug engineering",
+      "limit": 10
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_016uUKHMSadewsQdgkVcz2Wf",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "on-call engineering schedule who is on call",
+      "limit": 10
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "id": "srvtoolu_01QAm7J5qTpRcLraUq4azW8c",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "query": "Slack send direct message user",
+      "limit": 10
+     },
+     "name": "tool_search_tool_bm25",
+     "type": "server_tool_use"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "freshdesk_link_migrated_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_update_ticket_status",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "helpdesk_update_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_search_tickets",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_get_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "helpdesk_get_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_archive_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "helpdesk_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "freshdesk_create_contact",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "legal_assign_request",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01TZnJRBUBFKfMSetuvpwmPR",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "jira_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_get_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_add_comment",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_assign_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_transition_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hr_get_on_call",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_ticket",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "github_create_issue",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_search_issues",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hr_search_employees",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_012QXxhpX3vn8d8eCJ2TvH2J",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "hr_get_on_call",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_cancel_scheduled_post",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "recruiting_list_interviews",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "recruiting_schedule_interview",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hr_search_employees",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "sms_list_messages",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "ads_get_campaign",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "recruiting_get_interview",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_get_post",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "jira_create_issue",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_016uUKHMSadewsQdgkVcz2Wf",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "content": {
+      "tool_references": [
+       {
+        "tool_name": "slack_send_dm",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_send_direct_message",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_list_direct_messages",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "social_mark_message_read",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "slack_search_messages",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "slack_post_message",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "slack_list_channels",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "wiki_share_page",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "sms_check_opt_out",
+        "type": "tool_reference"
+       },
+       {
+        "tool_name": "hr_get_employee",
+        "type": "tool_reference"
+       }
+      ],
+      "type": "tool_search_tool_search_result"
+     },
+     "tool_use_id": "srvtoolu_01QAm7J5qTpRcLraUq4azW8c",
+     "type": "tool_search_tool_result"
+    },
+    {
+     "id": "toolu_01CWsUtELMpifREiyocFhndS",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ticket_id": "TCK-7300"
+     },
+     "name": "helpdesk_get_ticket",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_015RH8dYGM2RG9NefENftgAv",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "team": "engineering"
+     },
+     "name": "hr_get_on_call",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01CWsUtELMpifREiyocFhndS",
+     "content": "{\"id\": \"TCK-7300\", \"requester_email\": \"chloe.silva39@example.com\", \"subject\": \"URGENT: site broken\", \"description\": \"Checkout is completely down, nobody can pay! Chloe\", \"status\": \"open\", \"priority\": \"normal\", \"assignee_id\": \"emp_009\", \"tags\": \"\", \"created_at\": \"2026-11-30\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_015RH8dYGM2RG9NefENftgAv",
+     "content": "{\"id\": \"emp_012\", \"name\": \"Ivy Novak\", \"email\": \"ivy.novak@acme-outdoor.com\", \"title\": \"Software Engineer\", \"team\": \"engineering\", \"manager_id\": \"emp_009\", \"slack_handle\": \"@ivyn\", \"on_call\": 1}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "signature": "CAQSjgcKEAgUGAI4AUIIdGhpbmtpbmcSDOr1ryGWg7202KIqixoMhMMs7AiSXU3djAA+IjAyeoNgIFukE2gdZ0eWNXKuNCx+LGZn2HhaX3N/ddsPDbR8d6hblJ+9P5Zn4w7Ykh0qqwbCV7Eqjh7O0AWxcinWZVZXrNRg5PsoqlVy1al1zNw+1PGDqHaHH6qxyHF+PxMSxiXcMUBPpa1GOVcUk8YlFQDp6b+BG6BLIUCU/qywX72f6B2YgXyoJ5/ydu9Lx0ArK0GuhCqtB8Nv5ztnWFOwmw5jDi1D7rAhJxhD0Qtx2CtiPhbSHaCJAgPGZMVkf3jfCfi1/CWGK2C1od2WkayqhTtKQHQW9ouiU6jouilla+dkVJdxQccRb9TOL8CmGArlUyOMlItBN6b0kZajuFR6avwcWBYQ6wMy/VtowVnZcg6ikiiIWdfDfbtywRc7gmSoRYoKe7AgrFo270UAQ1Duqglb4EL7keAfSQSQIDYH0pZvXTXKQyImYNDwvGxRgSwJNmo1Tf/NyBSYtCUM0ZsRnJyeAl7xME+qIxOZKnMApymqk5huo44eYbegGtDisWCdSZUTsVOXqSHiSIx5vXGPezUKpW0BMhFQGcsl5/m7FBMaBtuhKlozpmiVSFz/VWOa7e77o+Mf0ebw+bxIWsESWYnKYba0kaNvDXlNy4pTk3A1DQQgAEuVRDunYY3fg/5Hpz+qU387UlpfpD5bqlw7WWreIXNliyN+wQFUrlvzGkhxOrSVIwkM3dokPKSreqe8f7LoMc0mfDTbCCJoCkZhbZlW4cT+2hBUGLL1mpFUvZ2KEcB1rbYF1vxjHB25FxOyXepP+V/NR9oKyA9GUEIJ4PcLiBE7vVziK5Khh9a/VYMpRJodqr+4PB9v8jb0vWsAQ8NUDl0HkhSV/MJ/Bwx7bqjjLMLFx8s5O3vQDR5RU5+VrlgbC+wqePuIW+VXEfHa0B6ysJKNAt+gMjQRUZjc+d46+6eYmxPmn092SexERxx2wiP5eMe+w4sFQyL32Y+3BwK0MMp6pec8hgzQKZprq6gvOr6EvC8LtkAlnXhHa44vyHHcSlaiMBpbz+RzESpfmkJzgwKMi9aCWrsbf6wkm2vvuh5dcdsvjuG+Iddruz7kaJ+/CPIODoW9tZMrJlyIqGVdBB7kS+MsLZKqpb35albOBflac6poEwm1qbV3alWNdiL/aVhnQFumcpruGAE=",
+     "thinking": "",
+     "type": "thinking"
+    },
+    {
+     "id": "toolu_01GYkF4DjdRxxqjHeZqBW8sV",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "project": "ENG",
+      "summary": "Checkout outage reported in TCK-7300",
+      "description": "Customer report (TCK-7300, requester chloe.silva39@example.com): checkout is completely down and customers cannot pay. Ticket is set to urgent. Please investigate immediately.",
+      "priority": "critical",
+      "labels": "outage,checkout"
+     },
+     "name": "jira_create_issue",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01GYkF4DjdRxxqjHeZqBW8sV",
+     "content": "{\"key\": \"ENG-111\", \"project\": \"ENG\", \"summary\": \"Checkout outage reported in TCK-7300\", \"description\": \"Customer report (TCK-7300, requester chloe.silva39@example.com): checkout is completely down and customers cannot pay. Ticket is set to urgent. Please investigate immediately.\", \"status\": \"To Do\", \"assignee_id\": null, \"priority\": \"critical\", \"labels\": \"outage,checkout\", \"created_at\": \"2026-12-01T10:00:00\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "id": "toolu_01P4Sr7ZtRZQLy9tDLidCh3s",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "key": "ENG-111",
+      "assignee_id": "emp_012"
+     },
+     "name": "jira_assign_issue",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_012iqYoWxa9eP3aMHT8ecEMi",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "user": "@ivyn",
+      "text": "You're on call for engineering. Critical checkout outage issue opened: ENG-111 (linked to support ticket TCK-7300). Checkout is down and customers can't pay. Please take a look."
+     },
+     "name": "slack_send_dm",
+     "type": "tool_use",
+     "toolset_name": null
+    },
+    {
+     "id": "toolu_0147r2DNARVcqZEHKxdc8LDG",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "ticket_id": "TCK-7300",
+      "priority": "urgent"
+     },
+     "name": "helpdesk_update_ticket",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01P4Sr7ZtRZQLy9tDLidCh3s",
+     "content": "{\"key\": \"ENG-111\", \"project\": \"ENG\", \"summary\": \"Checkout outage reported in TCK-7300\", \"description\": \"Customer report (TCK-7300, requester chloe.silva39@example.com): checkout is completely down and customers cannot pay. Ticket is set to urgent. Please investigate immediately.\", \"status\": \"To Do\", \"assignee_id\": \"emp_012\", \"priority\": \"critical\", \"labels\": \"outage,checkout\", \"created_at\": \"2026-12-01T10:00:00\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_012iqYoWxa9eP3aMHT8ecEMi",
+     "content": "{\"id\": \"msg_0008\", \"channel_id\": \"dm:emp_012\", \"user\": \"@acme-agent\", \"text\": \"You're on call for engineering. Critical checkout outage issue opened: ENG-111 (linked to support ticket TCK-7300). Checkout is down and customers can't pay. Please take a look.\", \"ts\": \"2026-12-01T10:00:00\"}",
+     "is_error": false
+    },
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_0147r2DNARVcqZEHKxdc8LDG",
+     "content": "{\"id\": \"TCK-7300\", \"requester_email\": \"chloe.silva39@example.com\", \"subject\": \"URGENT: site broken\", \"description\": \"Checkout is completely down, nobody can pay! Chloe\", \"status\": \"open\", \"priority\": \"urgent\", \"assignee_id\": \"emp_009\", \"tags\": \"\", \"created_at\": \"2026-11-30\"}",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "citations": null,
+     "text": "I've done all four steps for the TCK-7300 checkout outage.\n\n- **Jira issue:** Created ENG-111 with priority critical, summarising the outage and linking back to TCK-7300.\n- **Assignment:** ENG-111 is assigned to Ivy Novak (emp_012), who is the engineering on-call engineer.\n- **Slack:** Sent Ivy a DM at @ivyn with the issue key ENG-111 and a summary of the outage.\n- **Ticket:** TCK-7300 is now set to urgent priority. Its status is still open and it remains assigned to emp_009.\n\nI did not reply to the customer, Chloe Silva, since the request didn't ask for it.",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

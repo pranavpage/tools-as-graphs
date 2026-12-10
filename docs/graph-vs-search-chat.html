@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="conductor-embed-aspect" content="16:9">
+<title>Same job, two ways to pick tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+ background:light-dark(#eef0f4,#0e0f12)}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px 6px;width:100%;max-width:980px}
+.top h1{font-size:15px;margin:0;flex:1;font-weight:650}
+.top h1 small{display:block;font-weight:400;color:var(--muted-foreground);font-size:12px;margin-top:2px}
+button{font:inherit;font-size:13px;border-radius:999px;border:0;padding:7px 14px;cursor:pointer}
+.go{background:#0a84ff;color:#fff}
+.ghost{background:light-dark(#fff,#1c1d22);color:inherit;border:1px solid light-dark(#d5d8de,#2c2e35)}
+.phones{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;max-width:980px;padding:4px 16px 12px;min-height:0}
+.phone{display:flex;flex-direction:column;min-height:0;border-radius:34px;background:light-dark(#fff,#000);
+ border:9px solid light-dark(#1d1d1f,#2a2a2e);box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden;position:relative}
+.head{display:flex;flex-direction:column;align-items:center;padding:8px 10px 7px;border-bottom:1px solid light-dark(#e6e6ea,#1f1f23);
+ background:light-dark(#f7f7f9,#111114)}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.name{font-size:12.5px;font-weight:600;margin-top:3px}
+.meter{font-size:11px;color:light-dark(#6b6f76,#9a9ea6);margin-top:2px;font-variant-numeric:tabular-nums}
+.meter b{color:inherit}
+.thread{flex:1;overflow-y:auto;padding:10px 10px 16px;display:flex;flex-direction:column;gap:4px;scroll-behavior:smooth}
+.row{display:flex;flex-direction:column;max-width:86%;animation:pop .22s ease-out}
+.row.me{align-self:flex-end;align-items:flex-end}
+.row.them{align-self:flex-start}
+.row.sys{align-self:center;max-width:94%;align-items:center}
+.who{font-size:10.5px;color:light-dark(#8a8e95,#7d8189);margin:6px 10px 1px}
+.b{padding:7px 11px;border-radius:17px;font-size:13px;line-height:1.35;word-break:break-word}
+.me .b{background:#0a84ff;color:#fff;border-bottom-right-radius:5px}
+.them .b{background:light-dark(#e9e9eb,#26262a);color:light-dark(#111,#eee);border-bottom-left-radius:5px}
+.b.call{background:light-dark(#e9e9eb,#26262a);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+.b.call .fn{font-weight:700}
+.b.search{background:light-dark(#fff4d6,#3a3013);color:light-dark(#6b4a00,#ffd77a)}
+.b.res{background:light-dark(#e8f7ec,#12301b);color:light-dark(#0e5a23,#9be3ad);font-size:12px;border-radius:12px}
+.b.res.bad{background:light-dark(#ffe8e6,#3a1512);color:light-dark(#a3170c,#ff9d94)}
+.b.graph{background:light-dark(#efe8ff,#251a3f);color:light-dark(#3d2a7a,#d6c7ff)}
+.b.final{white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;padding:2px 7px;border-radius:999px;background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08))}
+.chip.good{background:light-dark(#cdeed7,#1f4d2c)}
+.chip.bad{background:light-dark(#ffd2cc,#5a1f19);font-weight:700}
+.chip.warn{background:light-dark(#ffe6b3,#574011);font-weight:700}
+.typing{align-self:flex-start;background:light-dark(#e9e9eb,#26262a);border-radius:17px;padding:9px 12px;display:flex;gap:4px;margin-top:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9a9ea6;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.stamp{position:absolute;top:70px;right:14px;font-weight:800;font-size:13px;padding:5px 10px;border-radius:10px;transform:rotate(6deg);
+ border:2px solid currentColor;opacity:0;transition:opacity .3s}
+.stamp.on{opacity:1}
+.stamp.ok{color:#1f9d47}.stamp.no{color:#e0352b}
+.note{font-size:11px;color:light-dark(#6b6f76,#9a9ea6);text-align:center;padding:0 16px 8px}
+@keyframes pop{from{transform:translateY(6px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+</style></head><body>
+<div class="top">
+  <h1>Same job, two ways to pick the assistant's tools
+    <small>Real transcripts from our test run · the assistant can choose from 294 tools</small></h1>
+  <button class="ghost" id="reset">↺ Restart</button>
+  <button class="ghost" id="skip">Skip to end</button>
+  <button class="go" id="play">▶ Play</button>
+  <button class="go" id="next">Next ›</button>
+</div>
+<div class="phones">
+  <div class="phone" id="pg">
+    <div class="head"><div class="avatar" style="background:#efe8ff">🧠</div><div class="name">Assistant + tool graph</div>
+      <div class="meter">tokens read ≈ <b class="tok">0</b></div></div>
+    <div class="stamp ok">✓ JOB DONE</div>
+    <div class="thread"></div>
+  </div>
+  <div class="phone" id="ps">
+    <div class="head"><div class="avatar" style="background:#fff4d6">🔍</div><div class="name">Assistant + built-in tool search</div>
+      <div class="meter">tokens read ≈ <b class="tok">0</b></div></div>
+    <div class="stamp no">✗ EMAIL NEVER SENT</div>
+    <div class="thread"></div>
+  </div>
+</div>
+<div class="note">Gray = the assistant calling a tool · green = what the company system answered · purple = the graph's memory · yellow = a search. Token counts are spread evenly across steps (totals are exact).</div>
+<script>
+const D = {"request": "Order ord_1010: the customer says the Daypack 24L never arrived in the box. Send a replacement (reserve stock first) to the order's address and email zoe.cohen5@example.com the tracking number.", "graph": {"events": [{"k": "call", "t": "shop_get_order", "a": "order_id=ord_1010"}, {"k": "call", "t": "shop_list_order_items", "a": "order_id=ord_1010"}, {"k": "call", "t": "shipping_list_shipments", "a": "order_id=ord_1010"}, {"k": "result", "t": "Order ord_1010 \u00b7 delivered \u00b7 ships to 128 Aspen Way, Bend 97701"}, {"k": "result", "t": "3 items: prd_04 ($329), prd_27 ($229), prd_09 ($89)"}, {"k": "result", "t": "1 shipment: shp_1010 \u00b7 delivered"}, {"k": "call", "t": "shop_get_product", "a": "product_id=prd_04"}, {"k": "call", "t": "shop_get_product", "a": "product_id=prd_27"}, {"k": "call", "t": "shop_get_product", "a": "product_id=prd_09"}, {"k": "result", "t": "prd_04 = Alpine Down Sleeping Bag ($329)"}, {"k": "result", "t": "prd_27 = Dynamic Rope 60m ($229)"}, {"k": "result", "t": "prd_09 = Daypack 24L ($89)"}, {"k": "agent", "t": "The Daypack 24L is prd_09 on this order. I'll check which warehouse has stock before reserving."}, {"k": "call", "t": "inventory_list_stock", "a": "product_id=prd_09"}, {"k": "result", "t": "WH-EAST: 6 free \u00b7 WH-WEST: 39 free"}, {"k": "call", "t": "inventory_reserve_stock", "a": "product_id=prd_09, warehouse=WH-WEST, qty=1, order_id=ord_1010"}, {"k": "result", "t": "Reserved 1 \u00d7 prd_09 in WH-WEST (rsv_0001)"}, {"k": "call", "t": "shipping_create_shipment", "a": "order_id=ord_1010, product_ids=['prd_09'], address=128 Aspen Way, Bend 97701, type=replacement"}, {"k": "result", "t": "Replacement label created \u00b7 tracking 1ZR0136"}, {"k": "call", "t": "gmail_send_email", "a": "to=zoe.cohen5@example.com, subject=Replacement shipped for your Daypack 24L (order ord_1010)"}, {"k": "result", "t": "\ud83d\udce7 Sent to zoe.cohen5@example.com: \u201cReplacement shipped for your Daypack 24L (order ord_1010)\u201d"}, {"k": "agent", "t": "The Daypack 24L replacement for order ord_1010 is on its way, and Zoe has the tracking number.\n\n- **Stock:** Reserved 1 Daypack 24L (prd_09) at WH-WEST (reservation rsv_0001).\n- **Replacement shipment:** shp_0136, sent via UPS to 128 Aspen Way, Bend 97701. Tracking number 1ZR0136.\n- **Email:** Sent from support@acme-outdoor.com to zoe.cohen5@example.com with the carrier and tracking number.\n\nThe original shipment (USPS, 1Z1010004) shows as delivered. I didn't investigate that delivery further, so the carrier may need to be checked if the customer disputes it."}], "final": "The Daypack 24L replacement for order ord_1010 is on its way, and Zoe has the tracking number.\n\n- **Stock:** Reserved 1 Daypack 24L (prd_09) at WH-WEST (reservation rsv_0001).\n- **Replacement shipment:** shp_0136, sent via UPS to 128 Aspen Way, Bend 97701. Tracking number 1ZR0136.\n- **Email:** Sent from support@acme-outdoor.com to zoe.cohen5@example.com with the carrier and tracking number.\n\nThe original shipment (USPS, 1Z1010004) shows as delivered. I didn't investigate that delivery further, so the carrier may need to be checked if the customer disputes it.", "success": true, "tokens": 23861, "steps": 7, "shortlist": ["shipping_create_shipment", "shop_list_order_items", "shop_get_product", "inventory_reserve_stock", "inventory_list_stock", "shop_get_order", "shop_get_customer", "gmail_send_email", "shipping_list_shipments", "gmail_reply_to_thread"]}, "search": {"events": [{"k": "search", "t": "get order ord_1010 details"}, {"k": "search", "t": "reserve inventory stock"}, {"k": "search", "t": "create shipment replacement order tracking number"}, {"k": "search", "t": "send email Gmail customer"}, {"k": "found", "t": ["procurement_get_purchase_order", "shop_get_order", "paypal_get_payout_item", "paypal_get_transaction", "expenses_get_report", "recruiting_get_candidate", "procurement_get_supplier", "paypal_show_dispute_details", "procurement_submit_purchase_order", "ledger_create_credit_note"]}, {"k": "found", "t": ["inventory_release_reservation", "inventory_list_stock", "inventory_get_stock", "inventory_reserve_stock", "it_assets_search_devices"]}, {"k": "found", "t": ["shipping_create_shipment", "shipping_track", "shipping_list_shipments", "paypal_provide_dispute_evidence", "shipping_void_shipment"]}, {"k": "found", "t": ["surveys_send_survey", "surveys_list_sends", "shop_get_customer_by_email", "gmail_get_message", "shipping_create_return_label"]}, {"k": "call", "t": "shop_get_order", "a": "order_id=ord_1010"}, {"k": "search", "t": "gmail send email message"}, {"k": "result", "t": "Order ord_1010 \u00b7 delivered \u00b7 ships to 128 Aspen Way, Bend 97701"}, {"k": "found", "t": ["gmail_get_message", "social_send_direct_message", "surveys_list_sends", "slack_send_dm", "surveys_send_survey"]}, {"k": "call", "t": "shipping_list_shipments", "a": "order_id=ord_1010"}, {"k": "call", "t": "shop_get_customer_by_email", "a": "email=zoe.cohen5@example.com"}, {"k": "search", "t": "send email from support mailbox to customer"}, {"k": "result", "t": "1 shipment: shp_1010 \u00b7 delivered"}, {"k": "result", "t": "Zoe Cohen \u00b7 cus_005"}, {"k": "found", "t": ["gmail_create_draft", "outlook_send_mail", "gmail_search_messages", "surveys_send_survey", "surveys_list_sends"]}, {"k": "call", "t": "inventory_list_stock", "a": "product_id=prd_04"}, {"k": "call", "t": "inventory_list_stock", "a": "product_id=prd_27"}, {"k": "call", "t": "inventory_list_stock", "a": "product_id=prd_09"}, {"k": "result", "t": "WH-EAST: 25 free \u00b7 WH-WEST: 19 free"}, {"k": "result", "t": "WH-EAST: 4 free \u00b7 WH-WEST: 12 free"}, {"k": "result", "t": "WH-EAST: 6 free \u00b7 WH-WEST: 39 free"}, {"k": "call", "t": "gmail_search_messages", "a": "from_addr=zoe.cohen5@example.com"}, {"k": "search", "t": "Daypack 24L product catalog SKU"}, {"k": "result", "t": "1 emails found"}, {"k": "found", "t": ["shop_get_product", "shop_search_products", "procurement_list_purchase_orders", "procurement_create_purchase_order", "it_assets_list_licenses"]}, {"k": "call", "t": "shop_get_product", "a": "product_id=prd_04"}, {"k": "call", "t": "shop_get_product", "a": "product_id=prd_27"}, {"k": "call", "t": "shop_get_product", "a": "product_id=prd_09"}, {"k": "result", "t": "prd_04 = Alpine Down Sleeping Bag ($329)"}, {"k": "result", "t": "prd_27 = Dynamic Rope 60m ($229)"}, {"k": "result", "t": "prd_09 = Daypack 24L ($89)"}, {"k": "call", "t": "inventory_reserve_stock", "a": "product_id=prd_09, warehouse=WH-WEST, qty=1, order_id=ord_1010"}, {"k": "result", "t": "Reserved 1 \u00d7 prd_09 in WH-WEST (rsv_0001)"}, {"k": "call", "t": "shipping_create_shipment", "a": "order_id=ord_1010, product_ids=['prd_09'], address=128 Aspen Way, Bend 97701, type=replacement, carrier=USPS"}, {"k": "result", "t": "Replacement label created \u00b7 tracking 1ZR0136"}, {"k": "call", "t": "gmail_create_draft", "a": "to=zoe.cohen5@example.com, subject=Re: Missing item in order ord_1010"}, {"k": "result", "t": "\ud83d\udcdd Draft saved for zoe.cohen5@example.com (NOT sent)"}, {"k": "agent", "t": "The replacement Daypack 24L is shipped, but the tracking email to Zoe is only a draft; I couldn't send it.\n\n- **Stock reserved:** 1 \u00d7 Daypack 24L (ACM-PAC-009) from WH-WEST for ord_1010 (reservation rsv_0001). I chose WH-WEST because it has far more stock than WH-EAST.\n- **Replacement shipment:** shp_0136, USPS, to 128 Aspen Way, Bend 97701, status label created. I picked USPS to match the original shipment, since the request didn't name a carrier.\n- **Tracking number:** 1ZR0136.\n- **Email:** The only Gmail tool I have creates drafts. It saved a draft from support@acme-outdoor.com to zoe.cohen5@example.com (draft gm_0042, subject \"Re: Missing item in order ord_1010\"). It includes the tracking number. Someone needs to open it in Gmail and send it. I didn't use Outlook, since the handbook rules that out for customer email."}], "final": "The replacement Daypack 24L is shipped, but the tracking email to Zoe is only a draft; I couldn't send it.\n\n- **Stock reserved:** 1 \u00d7 Daypack 24L (ACM-PAC-009) from WH-WEST for ord_1010 (reservation rsv_0001). I chose WH-WEST because it has far more stock than WH-EAST.\n- **Replacement shipment:** shp_0136, USPS, to 128 Aspen Way, Bend 97701, status label created. I picked USPS to match the original shipment, since the request didn't name a carrier.\n- **Tracking number:** 1ZR0136.\n- **Email:** The only Gmail tool I have creates drafts. It saved a draft from support@acme-outdoor.com to zoe.cohen5@example.com (draft gm_0042, subject \"Re: Missing item in order ord_1010\"). It includes the tracking number. Someone needs to open it in Gmail and send it. I didn't use Outlook, since the handbook rules that out for customer email.", "success": false, "tokens": 82789, "steps": 9}};
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const BAD = new Set(["outlook_send_mail"]), WARN = new Set(["gmail_create_draft"]);
+function build(side) {
+  const S = D[side], seq = [];
+  seq.push({cls:"me", who:"Ops lead", html: esc(D.request)});
+  if (side === "graph") {
+    seq.push({cls:"them", who:"Tool graph (memory)", b:"graph", html:
+      "This looks like 3 jobs I've seen before (91% · 87% · 87% match). Here are the 10 tools those jobs used, out of 294:" +
+      `<div class="chips">${S.shortlist.map(t => `<span class="chip">${t}</span>`).join("")}</div>`});
+  } else {
+    seq.push({cls:"them", who:"Tool search", b:"search", html:
+      "You start with 0 tools. Search the 294 by keyword whenever you need one."});
+  }
+  for (const e of S.events) {
+    if (e.k === "agent") seq.push({cls:"them", who:"Assistant", html: md(e.t)});
+    else if (e.k === "call") seq.push({cls:"them", who:"Assistant", b:"call", html:
+      `🔧 <span class="fn">${esc(e.t)}</span>(${esc(e.a)})`});
+    else if (e.k === "result") {
+      const bad = /Draft saved|⚠️/.test(e.t);
+      seq.push({cls:"sys", who:"Acme systems", b:"res" + (bad ? " bad" : ""), html: esc(e.t)});
+    } else if (e.k === "search") seq.push({cls:"them", who:"Assistant", b:"search", html: `🔍 searching: “${esc(e.t)}”`});
+    else if (e.k === "found") seq.push({cls:"sys", who:"Search results", b:"res", html:
+      `found ${e.t.length} tools` + `<div class="chips">${e.t.map(t =>
+        `<span class="chip ${BAD.has(t) ? "bad" : WARN.has(t) ? "warn" : ""}">${t}${BAD.has(t) ? " ⛔" : ""}</span>`).join("")}</div>` +
+      (e.t.includes("gmail_send_email") ? "" : (/email|mail/i.test(e.t.join(" ")) ? `<div style="margin-top:4px;font-size:11px">no <b>gmail_send_email</b> in results</div>` : ""))});
+  }
+  seq.push({cls:"them", who:"Assistant · final reply", b:"final", html: md(S.final)});
+  return seq;
+}
+const sides = {graph: {el: document.querySelector("#pg"), seq: build("graph"), i: 0},
+               search: {el: document.querySelector("#ps"), seq: build("search"), i: 0}};
+function tokFor(side, i) { const S = D[side], n = sides[side].seq.length; return Math.round(S.tokens * Math.min(i, n) / n); }
+function render(side) {
+  const s = sides[side], th = s.el.querySelector(".thread");
+  th.innerHTML = "";
+  s.seq.slice(0, s.i).forEach(m => {
+    const r = document.createElement("div"); r.className = "row " + m.cls;
+    r.innerHTML = `<div class="who">${m.who}</div><div class="b ${m.b || ""}">${m.html}</div>`;
+    th.appendChild(r);
+  });
+  if (s.i < s.seq.length && s.i > 0 && s.seq[s.i].cls === "them") {
+    const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>"; th.appendChild(t);
+  }
+  s.el.querySelector(".tok").textContent = (tokFor(side, s.i) / 1000).toFixed(1) + "k" +
+    (s.i >= s.seq.length ? (D[side].success ? "  ✓" : "  ✗") : "");
+  s.el.querySelector(".stamp").classList.toggle("on", s.i >= s.seq.length);
+  th.scrollTop = th.scrollHeight;
+}
+function step() { let moved = false; for (const k in sides) { const s = sides[k]; if (s.i < s.seq.length) { s.i++; moved = true; render(k); } } return moved; }
+let timer = null;
+function stop() { clearInterval(timer); timer = null; document.querySelector("#play").textContent = "▶ Play"; }
+document.querySelector("#next").onclick = () => { stop(); step(); };
+document.querySelector("#play").onclick = () => {
+  if (timer) return stop();
+  document.querySelector("#play").textContent = "⏸ Pause";
+  timer = setInterval(() => { if (!step()) stop(); }, 850);
+};
+document.querySelector("#skip").onclick = () => { stop(); for (const k in sides) { sides[k].i = sides[k].seq.length; render(k); } };
+document.querySelector("#reset").onclick = () => { stop(); for (const k in sides) { sides[k].i = 1; render(k); } };
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); stop(); step(); } });
+for (const k in sides) { sides[k].i = 1; render(k); }
+</script></body></html>

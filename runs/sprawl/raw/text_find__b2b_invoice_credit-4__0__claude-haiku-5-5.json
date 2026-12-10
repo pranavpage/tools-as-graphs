@@ -1,0 +1,618 @@
+{
+ "run_id": "text_find:b2b_invoice_credit-4:0:claude-haiku-5-5",
+ "model": "anthropic/claude-haiku-5-5",
+ "condition": "text_find",
+ "task_id": "b2b_invoice_credit-4",
+ "template": "b2b_invoice_credit",
+ "split": "test",
+ "attempt": 0,
+ "instruction": "Summit Guides LLC says invoice inv_011 included 3 Headlamps that arrived damaged ($147.00 total). Credit that amount on the invoice, email their accounts-payable contact to confirm, and log a note on their CRM account.",
+ "success": true,
+ "fails": [],
+ "writes": {
+  "ledger_credit_notes": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "crm_notes": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  },
+  "gmail_messages": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0
+  }
+ },
+ "steps": 9,
+ "finished": true,
+ "tool_calls": [
+  {
+   "step": 0,
+   "tool": "procurement_get_supplier_invoice",
+   "args": {
+    "invoice_id": "inv_011"
+   },
+   "visible": true,
+   "ok": false,
+   "service": "procurement"
+  },
+  {
+   "step": 0,
+   "tool": "find_tools",
+   "args": {
+    "need": "issue ledger credit note against a B2B wholesale invoice"
+   },
+   "visible": true,
+   "added": [
+    {
+     "name": "ledger_mark_invoice_paid",
+     "description": "Mark a B2B invoice as paid."
+    },
+    {
+     "name": "ledger_get_invoice",
+     "description": "Get a B2B invoice (inv_...)."
+    },
+    {
+     "name": "ledger_create_credit_note",
+     "description": "Issue a credit note against an invoice, reducing what the account owes. Also usable to credit a customer for an order."
+    },
+    {
+     "name": "ledger_create_invoice",
+     "description": "Create a new B2B invoice for an account."
+    },
+    {
+     "name": "ledger_list_invoices",
+     "description": "List B2B invoices for a CRM account id."
+    }
+   ],
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 0,
+   "tool": "find_tools",
+   "args": {
+    "need": "send email to customer from Gmail support mailbox"
+   },
+   "visible": true,
+   "added": [
+    {
+     "name": "gmail_send_email",
+     "description": "Send an email from support@acme-outdoor.com."
+    },
+    {
+     "name": "gmail_search_messages",
+     "description": "Search the support mailbox by sender, recipient or subject text."
+    },
+    {
+     "name": "gmail_create_draft",
+     "description": "Save an email draft in the support mailbox without sending it."
+    },
+    {
+     "name": "marketing_subscribe",
+     "description": "Subscribe an email address to marketing email."
+    },
+    {
+     "name": "outlook_send_mail",
+     "description": "Send an email from the ops@acme-outdoor.com Outlook mailbox."
+    }
+   ],
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 0,
+   "tool": "find_tools",
+   "args": {
+    "need": "add note to CRM account"
+   },
+   "visible": true,
+   "added": [
+    {
+     "name": "crm_add_note",
+     "description": "Add a note to a CRM account's timeline."
+    },
+    {
+     "name": "crm_list_notes",
+     "description": "List notes on a CRM account."
+    },
+    {
+     "name": "crm_create_contact",
+     "description": "Create a new contact on an account."
+    },
+    {
+     "name": "shop_add_order_note",
+     "description": "Attach an internal note to an order."
+    },
+    {
+     "name": "helpdesk_add_internal_note",
+     "description": "Add a private internal note to a ticket (not visible to the customer)."
+    }
+   ],
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 1,
+   "tool": "ledger_get_invoice",
+   "args": {
+    "invoice_id": "inv_011"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "ledger"
+  },
+  {
+   "step": 2,
+   "tool": "crm_list_notes",
+   "args": {
+    "account_id": "acc_b01"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "crm"
+  },
+  {
+   "step": 2,
+   "tool": "gmail_search_messages",
+   "args": {
+    "subject": "Summit Guides"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "gmail"
+  },
+  {
+   "step": 2,
+   "tool": "ledger_list_invoices",
+   "args": {
+    "account_id": "acc_b01"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "ledger"
+  },
+  {
+   "step": 3,
+   "tool": "find_tools",
+   "args": {
+    "need": "look up CRM account by company name and list its contacts"
+   },
+   "visible": true,
+   "added": [
+    {
+     "name": "crm_search_contacts",
+     "description": "Search CRM contacts by email, name or account id."
+    },
+    {
+     "name": "crm_search_accounts",
+     "description": "Search CRM accounts by name, type or the linked shop customer id."
+    },
+    {
+     "name": "crm_get_account",
+     "description": "Get a CRM account (acc_...) including owner employee id, type and tier."
+    },
+    {
+     "name": "crm_get_contact",
+     "description": "Get a CRM contact (con_...)."
+    },
+    {
+     "name": "crm_update_contact",
+     "description": "Update a CRM contact's phone, email, role or email_consent flag."
+    }
+   ],
+   "ok": true,
+   "service": null
+  },
+  {
+   "step": 3,
+   "tool": "gmail_search_messages",
+   "args": {
+    "from_addr": "summitguides"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "gmail"
+  },
+  {
+   "step": 4,
+   "tool": "crm_search_accounts",
+   "args": {
+    "name": "Summit Guides"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "crm"
+  },
+  {
+   "step": 4,
+   "tool": "crm_get_account",
+   "args": {
+    "account_id": "acc_b01"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "crm"
+  },
+  {
+   "step": 5,
+   "tool": "crm_search_contacts",
+   "args": {
+    "account_id": "acc_b01"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "crm"
+  },
+  {
+   "step": 6,
+   "tool": "ledger_create_credit_note",
+   "args": {
+    "invoice_id": "inv_011",
+    "amount": 147.0,
+    "reason": "Damaged on arrival: 3 Headlamps on invoice inv_011 arrived damaged. Credit for the affected items."
+   },
+   "visible": true,
+   "ok": true,
+   "service": "ledger"
+  },
+  {
+   "step": 7,
+   "tool": "gmail_send_email",
+   "args": {
+    "to": "ap@summitguides.com",
+    "subject": "Credit note cn_0001 for invoice inv_011 \u2013 damaged Headlamps",
+    "body": "Hello Noah,\n\nWe're sorry to hear that 3 Headlamps on invoice inv_011 arrived damaged. We've issued a credit note (cn_0001) for $147.00 against invoice inv_011, which reduces the amount owed on that invoice.\n\nPlease reply if your records show a different amount.\n\nThank you,\nAcme Outdoor Support"
+   },
+   "visible": true,
+   "ok": true,
+   "service": "gmail"
+  },
+  {
+   "step": 7,
+   "tool": "crm_add_note",
+   "args": {
+    "account_id": "acc_b01",
+    "body": "Damaged on arrival: 3 Headlamps on invoice inv_011 arrived damaged. Issued credit note cn_0001 for $147.00 against inv_011. Confirmation emailed to AP contact Noah Rossi (ap@summitguides.com)."
+   },
+   "visible": true,
+   "ok": true,
+   "service": "crm"
+  }
+ ],
+ "initial_tools": [
+  "procurement_search_supplier_invoices",
+  "payments_update_charge_status",
+  "procurement_log_supplier_invoice",
+  "expenses_attach_receipt",
+  "payments_list_refunds",
+  "procurement_get_supplier_invoice",
+  "payments_get_refund",
+  "paypal_list_disputes",
+  "expenses_get_receipt",
+  "expenses_update_receipt"
+ ],
+ "final_tools": [
+  "procurement_search_supplier_invoices",
+  "payments_update_charge_status",
+  "procurement_log_supplier_invoice",
+  "expenses_attach_receipt",
+  "payments_list_refunds",
+  "procurement_get_supplier_invoice",
+  "payments_get_refund",
+  "paypal_list_disputes",
+  "expenses_get_receipt",
+  "expenses_update_receipt",
+  "ledger_mark_invoice_paid",
+  "ledger_get_invoice",
+  "ledger_create_credit_note",
+  "ledger_create_invoice",
+  "ledger_list_invoices",
+  "gmail_send_email",
+  "gmail_search_messages",
+  "gmail_create_draft",
+  "marketing_subscribe",
+  "outlook_send_mail",
+  "crm_add_note",
+  "crm_list_notes",
+  "crm_create_contact",
+  "shop_add_order_note",
+  "helpdesk_add_internal_note",
+  "crm_search_contacts",
+  "crm_search_accounts",
+  "crm_get_account",
+  "crm_get_contact",
+  "crm_update_contact"
+ ],
+ "ref_tools": [
+  "crm_search_accounts",
+  "ledger_get_invoice",
+  "ledger_create_credit_note",
+  "crm_search_contacts",
+  "gmail_send_email",
+  "crm_add_note"
+ ],
+ "input_tokens": 63095,
+ "output_tokens": 2477,
+ "cache_read": 30766,
+ "cache_write": 12819,
+ "max_prompt": 9415,
+ "cost": 0.0051,
+ "cost_uncached": 0.007548,
+ "duration_s": 15.9,
+ "final": "I issued a $147.00 credit note against invoice inv_011 for Summit Guides LLC, emailed their accounts-payable contact, and logged a note on their CRM account.\n\n- **Credit note:** cn_0001 for $147.00 on inv_011. The invoice is a wholesale invoice for $1,200.00, so it should now show $1,053.00 owed. I didn't re-check the balance after the credit.\n- **Email:** sent from support@acme-outdoor.com to Noah Rossi at ap@summitguides.com, confirming the credit and asking them to reply if their records differ.\n- **CRM:** note added to acc_b01 (Summit Guides LLC) recording the damage, the credit note, and the email.\n\nThe invoice ID was not in the supplier-invoice system, so I found it as a B2B invoice in the ledger. I confirmed acc_b01 is Summit Guides LLC before issuing the credit. The invoice description only says \"Wholesale order batch 1\", so the headlamp line items aren't visible in the ledger. Please check that the damaged headlamps are on that invoice.",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are Acme Outdoor's operations agent. Complete the request using the tools. Nobody will answer questions, so act on your own judgement. When you are done, reply with a short summary.\n\nAcme Outdoor operations handbook (excerpt)\n- Customers are emailed from the support mailbox in Gmail (support@acme-outdoor.com). Outlook is the\n  legacy internal ops mailbox: never use it to email customers.\n- Card refunds for shop orders are issued in Payments against the order's charge. Ledger credit notes\n  are only for B2B (wholesale) invoices.\n- Customer tickets live in Helpdesk. Jira is engineering's tracker; bugs are filed there and linked\n  from the ticket. Customer-visible replies on a ticket are public comments; internal notes are private.\n- Marketing email preferences are owned by Marketing. CRM consent fields are synced from Marketing\n  nightly; do not edit them in CRM.\n- Physical stock is managed in Inventory; replacements and returns ship through Shipping.\n- Internal notifications go to the relevant Slack channel unless the request names a person.\n- Customer meetings are booked in Calendar with the customer and their CRM account owner.\n\nYour tool list is a subset of the company's ~300 tools, picked for this request. If you need a capability you don't see, call find_tools to add it."
+  },
+  {
+   "role": "user",
+   "content": "Summit Guides LLC says invoice inv_011 included 3 Headlamps that arrived damaged ($147.00 total). Credit that amount on the invoice, email their accounts-payable contact to confirm, and log a note on their CRM account."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01SwbDccWi78YKegskL9tH41",
+     "type": "function",
+     "function": {
+      "name": "procurement_get_supplier_invoice",
+      "arguments": "{\"invoice_id\": \"inv_011\"}"
+     }
+    },
+    {
+     "id": "toolu_01EPej7rxphfq6GXskzawCAz",
+     "type": "function",
+     "function": {
+      "name": "find_tools",
+      "arguments": "{\"need\": \"issue ledger credit note against a B2B wholesale invoice\"}"
+     }
+    },
+    {
+     "id": "toolu_01Jyw6STN4q9zVoQxHGfssYM",
+     "type": "function",
+     "function": {
+      "name": "find_tools",
+      "arguments": "{\"need\": \"send email to customer from Gmail support mailbox\"}"
+     }
+    },
+    {
+     "id": "toolu_01KLfmqBpiMZDQjgpy2Ce9DR",
+     "type": "function",
+     "function": {
+      "name": "find_tools",
+      "arguments": "{\"need\": \"add note to CRM account\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01SwbDccWi78YKegskL9tH41",
+   "content": "{\"error\": \"Not found: inv_011\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01EPej7rxphfq6GXskzawCAz",
+   "content": "[{\"name\": \"ledger_mark_invoice_paid\", \"description\": \"Mark a B2B invoice as paid.\"}, {\"name\": \"ledger_get_invoice\", \"description\": \"Get a B2B invoice (inv_...).\"}, {\"name\": \"ledger_create_credit_note\", \"description\": \"Issue a credit note against an invoice, reducing what the account owes. Also usable to credit a customer for an order.\"}, {\"name\": \"ledger_create_invoice\", \"description\": \"Create a new B2B invoice for an account.\"}, {\"name\": \"ledger_list_invoices\", \"description\": \"List B2B invoices for a CRM account id.\"}]"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Jyw6STN4q9zVoQxHGfssYM",
+   "content": "[{\"name\": \"gmail_send_email\", \"description\": \"Send an email from support@acme-outdoor.com.\"}, {\"name\": \"gmail_search_messages\", \"description\": \"Search the support mailbox by sender, recipient or subject text.\"}, {\"name\": \"gmail_create_draft\", \"description\": \"Save an email draft in the support mailbox without sending it.\"}, {\"name\": \"marketing_subscribe\", \"description\": \"Subscribe an email address to marketing email.\"}, {\"name\": \"outlook_send_mail\", \"description\": \"Send an email from the ops@acme-outdoor.com Outlook mailbox.\"}]"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01KLfmqBpiMZDQjgpy2Ce9DR",
+   "content": "[{\"name\": \"crm_add_note\", \"description\": \"Add a note to a CRM account's timeline.\"}, {\"name\": \"crm_list_notes\", \"description\": \"List notes on a CRM account.\"}, {\"name\": \"crm_create_contact\", \"description\": \"Create a new contact on an account.\"}, {\"name\": \"shop_add_order_note\", \"description\": \"Attach an internal note to an order.\"}, {\"name\": \"helpdesk_add_internal_note\", \"description\": \"Add a private internal note to a ticket (not visible to the customer).\"}]"
+  },
+  {
+   "role": "assistant",
+   "content": "The supplier-invoice lookup returned nothing for inv_011. Since B2B invoices use the inv_ prefix, I'll check the ledger.",
+   "tool_calls": [
+    {
+     "id": "toolu_0176AryAz9aQz1kXp8Qenfx6",
+     "type": "function",
+     "function": {
+      "name": "ledger_get_invoice",
+      "arguments": "{\"invoice_id\": \"inv_011\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0176AryAz9aQz1kXp8Qenfx6",
+   "content": "{\"id\": \"inv_011\", \"account_id\": \"acc_b01\", \"amount\": 1200.0, \"status\": \"open\", \"issued_at\": \"2026-08-05\", \"due_date\": \"2026-09-05\", \"description\": \"Wholesale order batch 1\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "The invoice is on account acc_b01, and its description doesn't mention headlamps. Before I issue a credit, I want to confirm that account belongs to Summit Guides LLC.",
+   "tool_calls": [
+    {
+     "id": "toolu_015sqL8iTWpU8vqpjARQtr8G",
+     "type": "function",
+     "function": {
+      "name": "crm_list_notes",
+      "arguments": "{\"account_id\": \"acc_b01\"}"
+     }
+    },
+    {
+     "id": "toolu_018VbWxPThF2JPZtyBiokosx",
+     "type": "function",
+     "function": {
+      "name": "gmail_search_messages",
+      "arguments": "{\"subject\": \"Summit Guides\"}"
+     }
+    },
+    {
+     "id": "toolu_01Qa1UFQmB1JTCuk16yFaWrp",
+     "type": "function",
+     "function": {
+      "name": "ledger_list_invoices",
+      "arguments": "{\"account_id\": \"acc_b01\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_015sqL8iTWpU8vqpjARQtr8G",
+   "content": "{\"count\": 0, \"results\": []}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_018VbWxPThF2JPZtyBiokosx",
+   "content": "{\"count\": 0, \"results\": []}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Qa1UFQmB1JTCuk16yFaWrp",
+   "content": "{\"count\": 3, \"results\": [{\"id\": \"inv_013\", \"account_id\": \"acc_b01\", \"amount\": 5600.0, \"status\": \"open\", \"issued_at\": \"2026-10-05\", \"due_date\": \"2026-11-05\", \"description\": \"Wholesale order batch 3\"}, {\"id\": \"inv_012\", \"account_id\": \"acc_b01\", \"amount\": 3890.0, \"status\": \"overdue\", \"issued_at\": \"2026-09-05\", \"due_date\": \"2026-10-05\", \"description\": \"Wholesale order batch 2\"}, {\"id\": \"inv_011\", \"account_id\": \"acc_b01\", \"amount\": 1200.0, \"status\": \"open\", \"issued_at\": \"2026-08-05\", \"due_date\": \"2026-09-05\", \"description\": \"Wholesale order batch 1\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "I still haven't confirmed that acc_b01 is Summit Guides. I'll look for a CRM account search and any Summit Guides correspondence.",
+   "tool_calls": [
+    {
+     "id": "toolu_011X6ZwWzZWzmLqGWemvu4DE",
+     "type": "function",
+     "function": {
+      "name": "find_tools",
+      "arguments": "{\"need\": \"look up CRM account by company name and list its contacts\"}"
+     }
+    },
+    {
+     "id": "toolu_01S1bhgaTXv85aYMxrUTh6Gc",
+     "type": "function",
+     "function": {
+      "name": "gmail_search_messages",
+      "arguments": "{\"from_addr\": \"summitguides\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_011X6ZwWzZWzmLqGWemvu4DE",
+   "content": "[{\"name\": \"crm_search_contacts\", \"description\": \"Search CRM contacts by email, name or account id.\"}, {\"name\": \"crm_search_accounts\", \"description\": \"Search CRM accounts by name, type or the linked shop customer id.\"}, {\"name\": \"crm_get_account\", \"description\": \"Get a CRM account (acc_...) including owner employee id, type and tier.\"}, {\"name\": \"crm_get_contact\", \"description\": \"Get a CRM contact (con_...).\"}, {\"name\": \"crm_update_contact\", \"description\": \"Update a CRM contact's phone, email, role or email_consent flag.\"}]"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01S1bhgaTXv85aYMxrUTh6Gc",
+   "content": "{\"count\": 0, \"results\": []}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01LisHDxZaAvtgqRtBuRHNTX",
+     "type": "function",
+     "function": {
+      "name": "crm_search_accounts",
+      "arguments": "{\"name\": \"Summit Guides\"}"
+     }
+    },
+    {
+     "id": "toolu_01Bk9ZJvdmBnhbqWVqmT1jDF",
+     "type": "function",
+     "function": {
+      "name": "crm_get_account",
+      "arguments": "{\"account_id\": \"acc_b01\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01LisHDxZaAvtgqRtBuRHNTX",
+   "content": "{\"count\": 1, \"results\": [{\"id\": \"acc_b01\", \"name\": \"Summit Guides LLC\", \"type\": \"b2b\", \"owner_employee_id\": \"emp_021\", \"tier\": \"wholesale\", \"customer_id\": null}]}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01Bk9ZJvdmBnhbqWVqmT1jDF",
+   "content": "{\"id\": \"acc_b01\", \"name\": \"Summit Guides LLC\", \"type\": \"b2b\", \"owner_employee_id\": \"emp_021\", \"tier\": \"wholesale\", \"customer_id\": null}"
+  },
+  {
+   "role": "assistant",
+   "content": "acc_b01 is confirmed as Summit Guides LLC. Next I need their accounts-payable contact.",
+   "tool_calls": [
+    {
+     "id": "toolu_0149MWfq7ygScTT1BGU2Gkt5",
+     "type": "function",
+     "function": {
+      "name": "crm_search_contacts",
+      "arguments": "{\"account_id\": \"acc_b01\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_0149MWfq7ygScTT1BGU2Gkt5",
+   "content": "{\"count\": 1, \"results\": [{\"id\": \"con_b01\", \"account_id\": \"acc_b01\", \"name\": \"Noah Rossi\", \"email\": \"ap@summitguides.com\", \"phone\": \"555-0900\", \"role\": \"accounts payable\", \"email_consent\": 1}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "The AP contact is Noah Rossi (ap@summitguides.com). I'll issue the $147 credit note, then send the confirmation email and log the CRM note.",
+   "tool_calls": [
+    {
+     "id": "toolu_019sbBdF8vRZVo911q3WXAdw",
+     "type": "function",
+     "function": {
+      "name": "ledger_create_credit_note",
+      "arguments": "{\"invoice_id\": \"inv_011\", \"amount\": 147.0, \"reason\": \"Damaged on arrival: 3 Headlamps on invoice inv_011 arrived damaged. Credit for the affected items.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_019sbBdF8vRZVo911q3WXAdw",
+   "content": "{\"id\": \"cn_0001\", \"invoice_id\": \"inv_011\", \"amount\": 147.0, \"reason\": \"Damaged on arrival: 3 Headlamps on invoice inv_011 arrived damaged. Credit for the affected items.\", \"created_at\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_012Sx6T3fJjBdQYzmPuDB8B7",
+     "type": "function",
+     "function": {
+      "name": "gmail_send_email",
+      "arguments": "{\"to\": \"ap@summitguides.com\", \"subject\": \"Credit note cn_0001 for invoice inv_011 \\u2013 damaged Headlamps\", \"body\": \"Hello Noah,\\n\\nWe're sorry to hear that 3 Headlamps on invoice inv_011 arrived damaged. We've issued a credit note (cn_0001) for $147.00 against invoice inv_011, which reduces the amount owed on that invoice.\\n\\nPlease reply if your records show a different amount.\\n\\nThank you,\\nAcme Outdoor Support\"}"
+     }
+    },
+    {
+     "id": "toolu_01QwZ9paXXqJXJ5AzdE7QtYx",
+     "type": "function",
+     "function": {
+      "name": "crm_add_note",
+      "arguments": "{\"account_id\": \"acc_b01\", \"body\": \"Damaged on arrival: 3 Headlamps on invoice inv_011 arrived damaged. Issued credit note cn_0001 for $147.00 against inv_011. Confirmation emailed to AP contact Noah Rossi (ap@summitguides.com).\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_012Sx6T3fJjBdQYzmPuDB8B7",
+   "content": "{\"id\": \"gm_0041\", \"mailbox\": \"support@acme-outdoor.com\", \"direction\": \"out\", \"from_addr\": \"support@acme-outdoor.com\", \"to_addr\": \"ap@summitguides.com\", \"subject\": \"Credit note cn_0001 for invoice inv_011 \\u2013 damaged Headlamps\", \"body\": \"Hello Noah,\\n\\nWe're sorry to hear that 3 Headlamps on invoice inv_011 arrived damaged. We've issued a credit note (cn_0001) for $147.00 against invoice inv_011, which reduces the amount owed on that invoice.\\n\\nPlease reply if your records show a different amount.\\n\\nThank you,\\nAcme Outdoor Support\", \"created_at\": \"2026-12-01T10:00:00\", \"status\": \"sent\", \"cc\": null, \"thread_id\": \"gm_0041\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "toolu_01QwZ9paXXqJXJ5AzdE7QtYx",
+   "content": "{\"id\": \"note_0001\", \"account_id\": \"acc_b01\", \"body\": \"Damaged on arrival: 3 Headlamps on invoice inv_011 arrived damaged. Issued credit note cn_0001 for $147.00 against inv_011. Confirmation emailed to AP contact Noah Rossi (ap@summitguides.com).\", \"author\": \"agent\", \"created_at\": \"2026-12-01T10:00:00\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "I issued a $147.00 credit note against invoice inv_011 for Summit Guides LLC, emailed their accounts-payable contact, and logged a note on their CRM account.\n\n- **Credit note:** cn_0001 for $147.00 on inv_011. The invoice is a wholesale invoice for $1,200.00, so it should now show $1,053.00 owed. I didn't re-check the balance after the credit.\n- **Email:** sent from support@acme-outdoor.com to Noah Rossi at ap@summitguides.com, confirming the credit and asking them to reply if their records differ.\n- **CRM:** note added to acc_b01 (Summit Guides LLC) recording the damage, the credit note, and the email.\n\nThe invoice ID was not in the supplier-invoice system, so I found it as a B2B invoice in the ledger. I confirmed acc_b01 is Summit Guides LLC before issuing the credit. The invoice description only says \"Wholesale order batch 1\", so the headlamp line items aren't visible in the ledger. Please check that the damaged headlamps are on that invoice.",
+   "tool_calls": null
+  }
+ ]
+}
