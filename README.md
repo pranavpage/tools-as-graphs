@@ -1,8 +1,11 @@
 # Tools as Graphs
 
-**Agents with hundreds of tools waste tokens finding the right ones, and sometimes don't find them at all. We
-keep a graph of which tools past jobs used, in [Relate](https://github.com/relatedb/relate), and hand the agent the
-right ones up front. The graph learns from every job.**
+**Agents with hundreds of tools waste tokens hunting for the right ones every time. We give them a memory of
+which tools each kind of job needed, kept as a small graph in [Relate](https://github.com/relatedb/relate) on your
+own machine, so from the second time on they skip the search.**
+
+📖 **New here?** Read the [plain-language explainer](docs/explainer.html) (download and open in a browser) or the
+[submission summary](SUBMISSION.md).
 
 ## The problem
 
