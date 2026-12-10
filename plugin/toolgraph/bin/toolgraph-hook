@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs the toolgraph hook with this repo's Python env (override with TOOLGRAPH_PYTHON).
+REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
+PY="${TOOLGRAPH_PYTHON:-$REPO/.venv/bin/python}"
+cd "$REPO" && PYTHONPATH="$REPO" exec "$PY" -m toolgraph.hook "$@"

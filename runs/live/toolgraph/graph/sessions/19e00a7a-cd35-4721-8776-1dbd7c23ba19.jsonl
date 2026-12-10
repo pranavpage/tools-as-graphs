@@ -1,0 +1,10 @@
+{"type": "prompt", "prompt": "Hey there! Hope your week is going well. I'm picking up a case from Grace Moreau (grace.moreau51@example.com). She emailed to say the Trailblazer 2P Tent never made it into her box for order ord_1123, so she's still waiting on it.\n\nCould you help me get her sorted? Here's what I need:\n\n1. Check which warehouses currently have the Trailblazer 2P Tent in stock, and reserve one unit from a warehouse that has it.\n2. Ship that unit to Grace as a replacement for order ord_1123.\n3. Once it's shipped, send Grace an email at grace.moreau51@example.com with the tracking number.\n\nLet me know once each step is done, and pass along the tracking number when you have it. Thanks so much, I really appreciate the help!", "ts": 1796881267.1401331, "suggested": ["mcp__acme__shop_get_order", "mcp__acme__shop_list_order_items", "mcp__acme__shop_get_product", "mcp__acme__shop_get_customer_by_email", "mcp__acme__inventory_list_stock", "mcp__acme__inventory_reserve_stock", "mcp__acme__shipping_create_shipment", "mcp__acme__gmail_send_email"], "matches": [0.925, 0.913, 0.901], "broken": []}
+{"type": "call", "tool": "mcp__acme__shop_get_order", "ok": true, "error": "", "ts": 1796881271.2118359}
+{"type": "call", "tool": "mcp__acme__shop_list_order_items", "ok": true, "error": "", "ts": 1796881271.37471}
+{"type": "call", "tool": "mcp__acme__shop_get_customer_by_email", "ok": true, "error": "", "ts": 1796881271.536882}
+{"type": "call", "tool": "mcp__acme__shop_search_products", "ok": true, "error": "", "ts": 1796881271.6350029}
+{"type": "call", "tool": "mcp__acme__inventory_list_stock", "ok": true, "error": "", "ts": 1796881272.9056199}
+{"type": "call", "tool": "mcp__acme__inventory_reserve_stock", "ok": true, "error": "", "ts": 1796881274.228024}
+{"type": "call", "tool": "mcp__acme__shipping_create_shipment", "ok": true, "error": "", "ts": 1796881276.042558}
+{"type": "call", "tool": "mcp__acme__gmail_send_email", "ok": true, "error": "", "ts": 1796881277.686987}
+{"type": "stop", "job_id": "19e00a7a-cd35-4721-8776-1dbd7c23ba19:1", "signal": 1.0, "ts": 1796881279.921602}

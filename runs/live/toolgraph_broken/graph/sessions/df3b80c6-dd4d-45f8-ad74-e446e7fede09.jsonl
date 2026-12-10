@@ -1,0 +1,11 @@
+{"type": "prompt", "prompt": "Hi there! Hope your day is going well. I've got a case from Jonah Fischer (jonah.fischer72@example.com) who emailed us saying the Down Puffy Jacket never made it into his order, ord_1178. Could you look into that for me? First, please check which warehouse has the Down Puffy Jacket in stock and reserve one unit from that location. Once it's reserved, go ahead and ship it out to Jonah as a replacement for order ord_1178. When the shipment is set up, send Jonah an email at jonah.fischer72@example.com with the tracking number so he knows where his jacket is. Thanks so much, I really appreciate the help!", "ts": 1796881248.745729, "suggested": ["mcp__acme__shop_get_order", "mcp__acme__shop_list_order_items", "mcp__acme__shop_search_products", "mcp__acme__shop_get_customer_by_email", "mcp__acme__inventory_get_stock", "mcp__acme__inventory_reserve_stock", "mcp__acme__shipping_create_shipment", "mcp__acme__gmail_send_email"], "matches": [0.927, 0.911, 0.907], "broken": []}
+{"type": "call", "tool": "mcp__acme__shop_get_order", "ok": true, "error": "", "ts": 1796881252.123057}
+{"type": "call", "tool": "mcp__acme__shop_list_order_items", "ok": true, "error": "", "ts": 1796881252.376107}
+{"type": "call", "tool": "mcp__acme__shop_search_products", "ok": true, "error": "", "ts": 1796881252.434499}
+{"type": "call", "tool": "mcp__acme__shop_get_customer_by_email", "ok": true, "error": "", "ts": 1796881252.526491}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881254.22785}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881254.369687}
+{"type": "call", "tool": "mcp__acme__inventory_reserve_stock", "ok": true, "error": "", "ts": 1796881256.95117}
+{"type": "call", "tool": "mcp__acme__shipping_create_shipment", "ok": true, "error": "", "ts": 1796881258.248002}
+{"type": "call", "tool": "mcp__acme__gmail_send_email", "ok": true, "error": "", "ts": 1796881260.360893}
+{"type": "stop", "job_id": "df3b80c6-dd4d-45f8-ad74-e446e7fede09:1", "signal": 1.0, "ts": 1796881263.082695}

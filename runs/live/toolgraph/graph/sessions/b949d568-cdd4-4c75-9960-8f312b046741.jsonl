@@ -1,0 +1,12 @@
+{"type": "prompt", "prompt": "Hi there! Hope your day is going well. I've got a case from Jonah Fischer (jonah.fischer72@example.com) who emailed us saying the Down Puffy Jacket never made it into his order, ord_1178. Could you look into that for me? First, please check which warehouse has the Down Puffy Jacket in stock and reserve one unit from that location. Once it's reserved, go ahead and ship it out to Jonah as a replacement for order ord_1178. When the shipment is set up, send Jonah an email at jonah.fischer72@example.com with the tracking number so he knows where his jacket is. Thanks so much, I really appreciate the help!", "ts": 1796881230.721138, "suggested": ["mcp__acme__shop_get_order", "mcp__acme__shop_list_order_items", "mcp__acme__shop_get_product", "mcp__acme__shop_get_customer_by_email", "mcp__acme__inventory_list_stock", "mcp__acme__inventory_reserve_stock", "mcp__acme__shipping_create_shipment", "mcp__acme__gmail_send_email"], "matches": [0.927, 0.911], "broken": []}
+{"type": "call", "tool": "mcp__acme__shop_get_order", "ok": true, "error": "", "ts": 1796881234.0179598}
+{"type": "call", "tool": "mcp__acme__shop_list_order_items", "ok": true, "error": "", "ts": 1796881234.192821}
+{"type": "call", "tool": "mcp__acme__shop_get_customer_by_email", "ok": true, "error": "", "ts": 1796881234.2978969}
+{"type": "call", "tool": "mcp__acme__shop_get_product", "ok": true, "error": "", "ts": 1796881235.579009}
+{"type": "call", "tool": "mcp__acme__shop_get_product", "ok": true, "error": "", "ts": 1796881235.734093}
+{"type": "call", "tool": "mcp__acme__shop_get_product", "ok": true, "error": "", "ts": 1796881235.824321}
+{"type": "call", "tool": "mcp__acme__inventory_list_stock", "ok": true, "error": "", "ts": 1796881237.0430331}
+{"type": "call", "tool": "mcp__acme__inventory_reserve_stock", "ok": true, "error": "", "ts": 1796881239.642352}
+{"type": "call", "tool": "mcp__acme__shipping_create_shipment", "ok": true, "error": "", "ts": 1796881241.7535071}
+{"type": "call", "tool": "mcp__acme__gmail_send_email", "ok": true, "error": "", "ts": 1796881244.2065768}
+{"type": "stop", "job_id": "b949d568-cdd4-4c75-9960-8f312b046741:1", "signal": 1.0, "ts": 1796881247.289602}

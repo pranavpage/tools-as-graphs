@@ -1,0 +1,11 @@
+{"type": "prompt", "prompt": "Hi there! Hope your day is going well. I'm picking up a case from Noah Nguyen (noah.nguyen4@example.com), who emailed us saying the Alpine Down Sleeping Bag never made it into his box for order ord_1007. Could you take care of this one for me? First, please check which warehouses currently have the Alpine Down Sleeping Bag in stock and reserve a unit from one of them for this order. Once that's reserved, go ahead and ship a replacement to Noah. When the shipment is set up, please send him an email with the tracking number so he knows where his bag is. Thanks so much, I really appreciate the help!", "ts": 1796881359.429867, "suggested": ["mcp__acme__shop_get_order", "mcp__acme__shop_list_order_items", "mcp__acme__shop_search_products", "mcp__acme__shop_get_customer_by_email", "mcp__acme__inventory_get_stock", "mcp__acme__inventory_reserve_stock", "mcp__acme__shipping_create_shipment"], "matches": [0.944, 0.93, 0.928, 0.921], "broken": ["mcp__acme__gmail_send_email"]}
+{"type": "call", "tool": "mcp__acme__shop_get_order", "ok": true, "error": "", "ts": 1796881363.1367838}
+{"type": "call", "tool": "mcp__acme__shop_list_order_items", "ok": true, "error": "", "ts": 1796881363.3058891}
+{"type": "call", "tool": "mcp__acme__shop_get_customer_by_email", "ok": true, "error": "", "ts": 1796881363.478945}
+{"type": "call", "tool": "mcp__acme__shop_search_products", "ok": true, "error": "", "ts": 1796881363.6079628}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881365.063895}
+{"type": "call", "tool": "mcp__acme__inventory_get_stock", "ok": true, "error": "", "ts": 1796881365.2462249}
+{"type": "call", "tool": "mcp__acme__inventory_reserve_stock", "ok": true, "error": "", "ts": 1796881366.584788}
+{"type": "call", "tool": "mcp__acme__shipping_create_shipment", "ok": true, "error": "", "ts": 1796881368.280579}
+{"type": "call", "tool": "mcp__acme__gmail_send_email", "ok": false, "error": "{\"error\": \"gmail integration is not connected (auth expired). Ask an admin to reconnect it.\"}", "ts": 1796881370.9284759}
+{"type": "stop", "job_id": "6b0f4f0b-0846-4f10-8b91-369519f2283f:1", "signal": 0.3, "ts": 1796881375.137954}

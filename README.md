@@ -1,7 +1,7 @@
 # Tools as Graphs (Relate hackathon)
 
 Show an agent only the few tools it is likely to need, picked from a graph of past runs.
-Checkpoints: [`runs/v0.1/REPORT.md`](runs/v0.1/REPORT.md) (is there a gap?), [`runs/v0.2/REPORT.md`](runs/v0.2/REPORT.md) (graph vs text shortlists on held-out tasks), [`runs/v0.3/REPORT.md`](runs/v0.3/REPORT.md) (277 tools), [`runs/v0.4/REPORT.md`](runs/v0.4/REPORT.md) (DeepSeek V4.1 Flash) and [`runs/sprawl/REPORT.md`](runs/sprawl/REPORT.md) (our 294-tool MCP sprawl bench vs Anthropic tool search).
+Checkpoints: [`runs/v0.1/REPORT.md`](runs/v0.1/REPORT.md) (is there a gap?), [`runs/v0.2/REPORT.md`](runs/v0.2/REPORT.md) (graph vs text shortlists on held-out tasks), [`runs/v0.3/REPORT.md`](runs/v0.3/REPORT.md) (277 tools), [`runs/v0.4/REPORT.md`](runs/v0.4/REPORT.md) (DeepSeek V4.1 Flash) [`runs/sprawl/REPORT.md`](runs/sprawl/REPORT.md) (our 294-tool MCP sprawl bench vs Anthropic tool search) and [`runs/live/REPORT.md`](runs/live/REPORT.md) (live-updating graph as a Claude Code plugin).
 
 **Where it stands (MCP sprawl bench, our own 294-tool benchmark):** graph shortlist + `find_tools` beats Anthropic's built-in BM25 tool search by +28 pts success (97% vs 69%) with 59% fewer input tokens. It matches all tools (−3 pts, not significant) with 92% fewer tokens. On repeated workflows it needs no search at all; on unseen workflows it's roughly level with search. See [`runs/sprawl/REPORT.md`](runs/sprawl/REPORT.md) and [`sprawl/`](sprawl/).
 
@@ -13,17 +13,11 @@ Checkpoints: [`runs/v0.1/REPORT.md`](runs/v0.1/REPORT.md) (is there a gap?), [`r
 
 [`docs/graph-vs-search-chat.html`](docs/graph-vs-search-chat.html) replays one real job from the sprawl bench as two phone chats: the graph shortlist finishes it with 10 tools, while Anthropic's built-in tool search never finds the Gmail "send" tool. Open the file in a browser. (It's built for Conductor's artifact viewer; it also works standalone, just without the theme colors.)
 
-## Next: a live-updating graph
+## Live-updating graph in Claude Code (PoC)
 
-So far the graph is built **once**, from a batch of practice runs, and then frozen for testing. The more interesting version learns as it goes: after each successful job, add that job and the tools it used to the graph straight away. The next similar job then gets the shortcut.
+[`runs/live/REPORT.md`](runs/live/REPORT.md). A Claude Code plugin ([`plugin/toolgraph/`](plugin/toolgraph/)), made only of hooks, keeps a local Relate graph that starts empty. After every job it adds the job and the tools it used. On the next similar request it preloads those tools in one `ToolSearch select:`, passes on argument values that never change, and warns about tools that keep failing. In real Claude Code with Haiku 5.5 and 294 MCP tools, it learns each recurring job from the second time it sees it, and cuts tool searches by ~28%. Token savings are small (−15% tokens and −5% cost on a 5-ticket daily queue, noisy), because Claude Code's own tool search already shows every tool name. During a simulated Gmail outage it stopped retrying, told the agent which integration to reconnect, and recovered by itself afterwards. All requests and feedback come from pretend users (Haiku).
 
-What to measure, on a stream of jobs where **similar kinds of jobs keep recurring** (the realistic case):
-- How many successful examples of a job type it takes before the graph's shortlist covers it (on our bench, 2–3 seemed enough).
-- How success, tokens and search calls change over the stream, against Anthropic's tool search, which doesn't learn.
-- What happens when a brand-new kind of job appears (it should fall back to `find_tools`), and when tools are renamed or retired (old links need to fade).
-- Which success signal to trust before adding a job (checker, user feedback, no errors).
-
-Not built yet.
+Demo for a video: [`demo/README.md`](demo/README.md) (`demo/claude.sh 1`, `2`, … in your own Claude Code).
 
 ## Setup (v0.1)
 

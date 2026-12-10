@@ -1,0 +1,12 @@
+{"type": "prompt", "prompt": "Hi there! Hope your day's going well. I'm picking up a case from Mei Garcia (mei.garcia27@example.com). She emailed to say the Camp Chair never made it into her box for order ord_1066. Could you look into that order and find a warehouse that currently has the Camp Chair in stock? Once you've found one, please reserve a unit for her replacement and get it shipped out. After that, send her an email with the tracking number so she knows where things stand. Thanks so much for taking care of this one!", "ts": 1796881155.133482, "suggested": ["mcp__acme__shop_get_order", "mcp__acme__shop_list_order_items", "mcp__acme__shop_get_product", "mcp__acme__inventory_list_stock", "mcp__acme__shop_get_customer_by_email", "mcp__acme__inventory_reserve_stock", "mcp__acme__shipping_create_shipment", "mcp__acme__gmail_send_email"], "matches": [0.921], "broken": []}
+{"type": "call", "tool": "mcp__acme__shop_get_order", "ok": true, "error": "", "ts": 1796881157.757528}
+{"type": "call", "tool": "mcp__acme__shop_list_order_items", "ok": true, "error": "", "ts": 1796881157.9254332}
+{"type": "call", "tool": "mcp__acme__shop_get_customer_by_email", "ok": true, "error": "", "ts": 1796881158.0493052}
+{"type": "call", "tool": "mcp__acme__shop_get_product", "ok": true, "error": "", "ts": 1796881159.487485}
+{"type": "call", "tool": "mcp__acme__shop_get_product", "ok": true, "error": "", "ts": 1796881159.6269062}
+{"type": "call", "tool": "mcp__acme__shop_get_product", "ok": true, "error": "", "ts": 1796881159.7342982}
+{"type": "call", "tool": "mcp__acme__inventory_list_stock", "ok": true, "error": "", "ts": 1796881160.561057}
+{"type": "call", "tool": "mcp__acme__inventory_reserve_stock", "ok": true, "error": "", "ts": 1796881162.914463}
+{"type": "call", "tool": "mcp__acme__shipping_create_shipment", "ok": true, "error": "", "ts": 1796881164.076849}
+{"type": "call", "tool": "mcp__acme__gmail_send_email", "ok": true, "error": "", "ts": 1796881166.12172}
+{"type": "stop", "job_id": "e8c5440f-0371-4ccf-9839-eff6cafd5dca:1", "signal": 1.0, "ts": 1796881168.9109042}
